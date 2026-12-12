@@ -1,0 +1,7 @@
+{
+  "scenarios": [
+    { "id": "booked", "name": "Approved, flight and hotel booked", "description": "The line manager approves; flight and hotel are booked.", "variables": { "destination": "Hamburg" }, "taskResults": { "Task_ApproveTrip": { "approved": true }, "Task_BookFlight": { "flightBookingId": "FL-4711" }, "Task_BookHotel": { "hotelBookingId": "HO-0815" } } },
+    { "id": "rejected", "name": "Rejected", "description": "The line manager rejects the trip; nothing is booked.", "variables": { "destination": "Hamburg" }, "taskResults": { "Task_ApproveTrip": { "approved": false } } },
+    { "id": "no-hotel", "name": "Approved, but no hotel available", "description": "The flight is booked, then no hotel is available: the engine cancels the flight.", "variables": { "destination": "Hamburg" }, "taskResults": { "Task_ApproveTrip": { "approved": true }, "Task_BookFlight": { "flightBookingId": "FL-4711" } } }
+  ]
+}

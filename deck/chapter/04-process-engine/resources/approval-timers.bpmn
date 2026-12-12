@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:zeebe="http://camunda.org/schema/zeebe/1.0" xmlns:modeler="http://camunda.org/schema/modeler/1.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="Definitions_ApprovalTimers" targetNamespace="http://bpmn.io/schema/bpmn" modeler:executionPlatform="Camunda Cloud" modeler:executionPlatformVersion="8.8.0">
+  <bpmn:process id="approval-timers" name="Trip approval with timers" isExecutable="true">
+    <bpmn:startEvent id="StartEvent_TripRequested" name="Trip requested">
+      <bpmn:outgoing>Flow_RequestedToApprove</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:userTask id="Task_ApproveTrip" name="Approve trip">
+      <bpmn:extensionElements>
+        <zeebe:userTask />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_RequestedToApprove</bpmn:incoming>
+      <bpmn:outgoing>Flow_ApproveToDecided</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:endEvent id="EndEvent_TripDecided" name="Trip decided">
+      <bpmn:incoming>Flow_ApproveToDecided</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:boundaryEvent id="BoundaryEvent_ApprovalOverdue" name="2 days" cancelActivity="false" attachedToRef="Task_ApproveTrip">
+      <bpmn:outgoing>Flow_OverdueToRemind</bpmn:outgoing>
+      <bpmn:timerEventDefinition id="TimerEventDefinition_ApprovalOverdue">
+        <bpmn:timeDuration xsi:type="bpmn:tFormalExpression">P2D</bpmn:timeDuration>
+      </bpmn:timerEventDefinition>
+    </bpmn:boundaryEvent>
+    <bpmn:serviceTask id="Task_RemindApprover" name="Remind approver">
+      <bpmn:extensionElements>
+        <zeebe:taskDefinition type="trip.remindApprover" retries="3" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_OverdueToRemind</bpmn:incoming>
+      <bpmn:outgoing>Flow_RemindToReminded</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:endEvent id="EndEvent_ApproverReminded" name="Approver reminded">
+      <bpmn:incoming>Flow_RemindToReminded</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:boundaryEvent id="BoundaryEvent_DeputyTakesOver" name="5 days" attachedToRef="Task_ApproveTrip">
+      <bpmn:outgoing>Flow_TimeoutToDeputy</bpmn:outgoing>
+      <bpmn:timerEventDefinition id="TimerEventDefinition_DeputyTakesOver">
+        <bpmn:timeDuration xsi:type="bpmn:tFormalExpression">P5D</bpmn:timeDuration>
+      </bpmn:timerEventDefinition>
+    </bpmn:boundaryEvent>
+    <bpmn:userTask id="Task_DecideAsDeputy" name="Decide as deputy">
+      <bpmn:extensionElements>
+        <zeebe:userTask />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_TimeoutToDeputy</bpmn:incoming>
+      <bpmn:outgoing>Flow_DeputyToDecided</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:endEvent id="EndEvent_DecidedByDeputy" name="Decided by deputy">
+      <bpmn:incoming>Flow_DeputyToDecided</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="Flow_RequestedToApprove" sourceRef="StartEvent_TripRequested" targetRef="Task_ApproveTrip" />
+    <bpmn:sequenceFlow id="Flow_ApproveToDecided" sourceRef="Task_ApproveTrip" targetRef="EndEvent_TripDecided" />
+    <bpmn:sequenceFlow id="Flow_OverdueToRemind" sourceRef="BoundaryEvent_ApprovalOverdue" targetRef="Task_RemindApprover" />
+    <bpmn:sequenceFlow id="Flow_RemindToReminded" sourceRef="Task_RemindApprover" targetRef="EndEvent_ApproverReminded" />
+    <bpmn:sequenceFlow id="Flow_TimeoutToDeputy" sourceRef="BoundaryEvent_DeputyTakesOver" targetRef="Task_DecideAsDeputy" />
+    <bpmn:sequenceFlow id="Flow_DeputyToDecided" sourceRef="Task_DecideAsDeputy" targetRef="EndEvent_DecidedByDeputy" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_ApprovalTimers">
+    <bpmndi:BPMNPlane id="BPMNPlane_ApprovalTimers" bpmnElement="approval-timers">
+      <bpmndi:BPMNShape id="StartEvent_TripRequested_di" bpmnElement="StartEvent_TripRequested">
+        <dc:Bounds x="152" y="82" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="129" y="125" width="82" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_ApproveTrip_di" bpmnElement="Task_ApproveTrip">
+        <dc:Bounds x="240" y="60" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="EndEvent_TripDecided_di" bpmnElement="EndEvent_TripDecided">
+        <dc:Bounds x="560" y="82" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="543" y="125" width="70" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_DecideAsDeputy_di" bpmnElement="Task_DecideAsDeputy">
+        <dc:Bounds x="410" y="170" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="EndEvent_DecidedByDeputy_di" bpmnElement="EndEvent_DecidedByDeputy">
+        <dc:Bounds x="560" y="192" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="546" y="235" width="64" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_RemindApprover_di" bpmnElement="Task_RemindApprover">
+        <dc:Bounds x="410" y="280" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="EndEvent_ApproverReminded_di" bpmnElement="EndEvent_ApproverReminded">
+        <dc:Bounds x="560" y="302" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="549" y="345" width="58" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="BoundaryEvent_ApprovalOverdue_di" bpmnElement="BoundaryEvent_ApprovalOverdue">
+        <dc:Bounds x="252" y="122" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="206" y="160" width="40" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="BoundaryEvent_DeputyTakesOver_di" bpmnElement="BoundaryEvent_DeputyTakesOver">
+        <dc:Bounds x="312" y="122" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="354" y="160" width="40" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_RequestedToApprove_di" bpmnElement="Flow_RequestedToApprove">
+        <di:waypoint x="188" y="100" />
+        <di:waypoint x="240" y="100" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_ApproveToDecided_di" bpmnElement="Flow_ApproveToDecided">
+        <di:waypoint x="360" y="100" />
+        <di:waypoint x="560" y="100" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_TimeoutToDeputy_di" bpmnElement="Flow_TimeoutToDeputy">
+        <di:waypoint x="330" y="158" />
+        <di:waypoint x="330" y="210" />
+        <di:waypoint x="410" y="210" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_DeputyToDecided_di" bpmnElement="Flow_DeputyToDecided">
+        <di:waypoint x="510" y="210" />
+        <di:waypoint x="560" y="210" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_OverdueToRemind_di" bpmnElement="Flow_OverdueToRemind">
+        <di:waypoint x="270" y="158" />
+        <di:waypoint x="270" y="320" />
+        <di:waypoint x="410" y="320" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_RemindToReminded_di" bpmnElement="Flow_RemindToReminded">
+        <di:waypoint x="510" y="320" />
+        <di:waypoint x="560" y="320" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

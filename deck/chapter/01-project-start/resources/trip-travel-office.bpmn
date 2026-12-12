@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Definitions_TripTravelOffice" targetNamespace="http://bpmn.io/schema/bpmn">
+  <bpmn:process id="trip-travel-office" name="Business trip: travel office view" isExecutable="false">
+    <bpmn:startEvent id="StartEvent_ApprovedRequest" name="Approved request&#10;by email">
+      <bpmn:outgoing>Flow_RequestToTypeUp</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="MessageEventDefinition_ApprovedRequest" />
+    </bpmn:startEvent>
+    <bpmn:task id="Task_TypeUpRequest" name="Type up request">
+      <bpmn:incoming>Flow_RequestToTypeUp</bpmn:incoming>
+      <bpmn:incoming>Flow_AskToTypeUp</bpmn:incoming>
+      <bpmn:outgoing>Flow_TypeUpToComplete</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="Gateway_DetailsComplete" name="Complete?">
+      <bpmn:incoming>Flow_TypeUpToComplete</bpmn:incoming>
+      <bpmn:outgoing>Flow_CompleteToFlight</bpmn:outgoing>
+      <bpmn:outgoing>Flow_IncompleteToAsk</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="Task_AskForDetails" name="Ask for missing details">
+      <bpmn:incoming>Flow_IncompleteToAsk</bpmn:incoming>
+      <bpmn:outgoing>Flow_AskToTypeUp</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Task_BookFlight" name="Book flight">
+      <bpmn:incoming>Flow_CompleteToFlight</bpmn:incoming>
+      <bpmn:outgoing>Flow_FlightToHotel</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Task_BookHotel" name="Book hotel">
+      <bpmn:incoming>Flow_FlightToHotel</bpmn:incoming>
+      <bpmn:outgoing>Flow_HotelToSent</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="EndEvent_DocumentsSent" name="Documents sent">
+      <bpmn:incoming>Flow_HotelToSent</bpmn:incoming>
+      <bpmn:messageEventDefinition id="MessageEventDefinition_DocumentsSent" />
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="Flow_RequestToTypeUp" sourceRef="StartEvent_ApprovedRequest" targetRef="Task_TypeUpRequest" />
+    <bpmn:sequenceFlow id="Flow_TypeUpToComplete" sourceRef="Task_TypeUpRequest" targetRef="Gateway_DetailsComplete" />
+    <bpmn:sequenceFlow id="Flow_CompleteToFlight" name="Yes" sourceRef="Gateway_DetailsComplete" targetRef="Task_BookFlight" />
+    <bpmn:sequenceFlow id="Flow_IncompleteToAsk" name="No" sourceRef="Gateway_DetailsComplete" targetRef="Task_AskForDetails" />
+    <bpmn:sequenceFlow id="Flow_AskToTypeUp" sourceRef="Task_AskForDetails" targetRef="Task_TypeUpRequest" />
+    <bpmn:sequenceFlow id="Flow_FlightToHotel" sourceRef="Task_BookFlight" targetRef="Task_BookHotel" />
+    <bpmn:sequenceFlow id="Flow_HotelToSent" sourceRef="Task_BookHotel" targetRef="EndEvent_DocumentsSent" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_TripTravelOffice">
+    <bpmndi:BPMNPlane id="BPMNPlane_TripTravelOffice" bpmnElement="trip-travel-office">
+      <bpmndi:BPMNShape id="StartEvent_ApprovedRequest_di" bpmnElement="StartEvent_ApprovedRequest">
+        <dc:Bounds x="152" y="122" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="121" y="165" width="98" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_TypeUpRequest_di" bpmnElement="Task_TypeUpRequest">
+        <dc:Bounds x="238" y="100" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_DetailsComplete_di" bpmnElement="Gateway_DetailsComplete" isMarkerVisible="true">
+        <dc:Bounds x="388" y="115" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="382" y="94" width="62" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_AskForDetails_di" bpmnElement="Task_AskForDetails">
+        <dc:Bounds x="363" y="200" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_BookFlight_di" bpmnElement="Task_BookFlight">
+        <dc:Bounds x="488" y="100" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_BookHotel_di" bpmnElement="Task_BookHotel">
+        <dc:Bounds x="638" y="100" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="EndEvent_DocumentsSent_di" bpmnElement="EndEvent_DocumentsSent">
+        <dc:Bounds x="788" y="122" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="761" y="165" width="90" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_RequestToTypeUp_di" bpmnElement="Flow_RequestToTypeUp">
+        <di:waypoint x="188" y="140" />
+        <di:waypoint x="238" y="140" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_TypeUpToComplete_di" bpmnElement="Flow_TypeUpToComplete">
+        <di:waypoint x="338" y="140" />
+        <di:waypoint x="388" y="140" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_CompleteToFlight_di" bpmnElement="Flow_CompleteToFlight">
+        <di:waypoint x="438" y="140" />
+        <di:waypoint x="488" y="140" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="451" y="122" width="24" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_IncompleteToAsk_di" bpmnElement="Flow_IncompleteToAsk">
+        <di:waypoint x="413" y="165" />
+        <di:waypoint x="413" y="200" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="419" y="175" width="20" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_AskToTypeUp_di" bpmnElement="Flow_AskToTypeUp">
+        <di:waypoint x="363" y="240" />
+        <di:waypoint x="288" y="240" />
+        <di:waypoint x="288" y="180" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_FlightToHotel_di" bpmnElement="Flow_FlightToHotel">
+        <di:waypoint x="588" y="140" />
+        <di:waypoint x="638" y="140" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_HotelToSent_di" bpmnElement="Flow_HotelToSent">
+        <di:waypoint x="738" y="140" />
+        <di:waypoint x="788" y="140" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

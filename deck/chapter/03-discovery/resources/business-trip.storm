@@ -1,0 +1,28 @@
+title Business trip: Big Picture
+level big-picture
+line [[287, 0], [287, 333]] (dashed) (color #335DE5)
+line [[731, 0], [731, 333]] (dashed) (color #335DE5)
+note **Trip approval** [137, 12] (color #335DE5) (size 170x24) (align center middle)
+note **Booking and travel** [509, 12] (color #335DE5) (size 200x24) (align center middle)
+note **Expense reimbursement** [881, 12] (color #335DE5) (size 220x24) (align center middle)
+note **Idea:** remind after two days, deputy decides after five [65, 80.5] (color #00E676) (size 130x86)
+event Trip requested [65, 190]
+actor Traveller [65, 262.5] (id actor_traveller) (on Trip requested)
+event Trip approved [209, 190]
+note Pivotal Event [209, 145] (color #1D1D1D) (size 120x22) (align center middle) (on Trip approved)
+hotspot Line manager away. Who approves? [209, 80.5] (on Trip approved)
+event Trip rejected [209, 288]
+event Flight booked [365, 190]
+actor Travel office [365, 262.5] (on Flight booked)
+event Hotel booked [509, 190]
+hotspot Hotel full, flight paid. Who cancels? [509, 80.5] (on Hotel booked)
+event Hotel booking failed [509, 288]
+event Trip completed [653, 190]
+note Pivotal Event [653, 145] (color #1D1D1D) (size 120x22) (align center middle) (on Trip completed)
+event Flight cancelled [653, 288]
+event Expense report submitted [809, 190]
+actor Traveller [809, 262.5] (id actor_traveller_3) (on Expense report submitted)
+hotspot Why does reimbursement take so long? [809, 80.5] (on Expense report submitted)
+event Expenses reimbursed [953, 190]
+note Pivotal Event [953, 145] (color #1D1D1D) (size 120x22) (align center middle) (on Expenses reimbursed)
+actor Finance [953, 262.5] (on Expenses reimbursed)

@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Definitions_TripTraveller" targetNamespace="http://bpmn.io/schema/bpmn">
+  <bpmn:process id="trip-traveller" name="Business trip: traveller view" isExecutable="false">
+    <bpmn:startEvent id="StartEvent_TripNeeded" name="Trip needed">
+      <bpmn:outgoing>Flow_NeededToRequest</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:task id="Task_RequestTrip" name="Request trip">
+      <bpmn:incoming>Flow_NeededToRequest</bpmn:incoming>
+      <bpmn:outgoing>Flow_RequestToWait</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Task_WaitForApproval" name="Wait for approval">
+      <bpmn:incoming>Flow_RequestToWait</bpmn:incoming>
+      <bpmn:outgoing>Flow_WaitToTrip</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Task_GoOnTrip" name="Go on the trip">
+      <bpmn:incoming>Flow_WaitToTrip</bpmn:incoming>
+      <bpmn:outgoing>Flow_TripToMoneyBack</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="EndEvent_MoneyBack" name="Money back">
+      <bpmn:incoming>Flow_TripToMoneyBack</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="Flow_NeededToRequest" sourceRef="StartEvent_TripNeeded" targetRef="Task_RequestTrip" />
+    <bpmn:sequenceFlow id="Flow_RequestToWait" sourceRef="Task_RequestTrip" targetRef="Task_WaitForApproval" />
+    <bpmn:sequenceFlow id="Flow_WaitToTrip" sourceRef="Task_WaitForApproval" targetRef="Task_GoOnTrip" />
+    <bpmn:sequenceFlow id="Flow_TripToMoneyBack" sourceRef="Task_GoOnTrip" targetRef="EndEvent_MoneyBack" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_TripTraveller">
+    <bpmndi:BPMNPlane id="BPMNPlane_TripTraveller" bpmnElement="trip-traveller">
+      <bpmndi:BPMNShape id="StartEvent_TripNeeded_di" bpmnElement="StartEvent_TripNeeded">
+        <dc:Bounds x="152" y="122" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="136" y="165" width="68" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_RequestTrip_di" bpmnElement="Task_RequestTrip">
+        <dc:Bounds x="238" y="100" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_WaitForApproval_di" bpmnElement="Task_WaitForApproval">
+        <dc:Bounds x="388" y="100" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_GoOnTrip_di" bpmnElement="Task_GoOnTrip">
+        <dc:Bounds x="538" y="100" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="EndEvent_MoneyBack_di" bpmnElement="EndEvent_MoneyBack">
+        <dc:Bounds x="688" y="122" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="671" y="165" width="70" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_NeededToRequest_di" bpmnElement="Flow_NeededToRequest">
+        <di:waypoint x="188" y="140" />
+        <di:waypoint x="238" y="140" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_RequestToWait_di" bpmnElement="Flow_RequestToWait">
+        <di:waypoint x="338" y="140" />
+        <di:waypoint x="388" y="140" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_WaitToTrip_di" bpmnElement="Flow_WaitToTrip">
+        <di:waypoint x="488" y="140" />
+        <di:waypoint x="538" y="140" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_TripToMoneyBack_di" bpmnElement="Flow_TripToMoneyBack">
+        <di:waypoint x="638" y="140" />
+        <di:waypoint x="688" y="140" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

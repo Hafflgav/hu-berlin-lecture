@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Definitions_TripIt" targetNamespace="http://bpmn.io/schema/bpmn">
+  <bpmn:process id="trip-it" name="Business trip: IT view" isExecutable="false">
+    <bpmn:startEvent id="StartEvent_FormReceived" name="Request form&#10;received">
+      <bpmn:outgoing>Flow_FormToInbox</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:task id="Task_CheckInbox" name="Check inbox">
+      <bpmn:incoming>Flow_FormToInbox</bpmn:incoming>
+      <bpmn:outgoing>Flow_InboxToExcel</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Task_CopyToExcel" name="Copy into&#10;spreadsheet">
+      <bpmn:incoming>Flow_InboxToExcel</bpmn:incoming>
+      <bpmn:outgoing>Flow_ExcelToWeeks</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:intermediateCatchEvent id="Event_WeeksPass" name="Weeks pass">
+      <bpmn:incoming>Flow_ExcelToWeeks</bpmn:incoming>
+      <bpmn:outgoing>Flow_WeeksToExport</bpmn:outgoing>
+      <bpmn:timerEventDefinition id="TimerEventDefinition_WeeksPass" />
+    </bpmn:intermediateCatchEvent>
+    <bpmn:task id="Task_ExportToAccounting" name="Export to accounting">
+      <bpmn:incoming>Flow_WeeksToExport</bpmn:incoming>
+      <bpmn:outgoing>Flow_ExportToEnd</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="EndEvent_RecordExported" name="Record exported">
+      <bpmn:incoming>Flow_ExportToEnd</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="Flow_FormToInbox" sourceRef="StartEvent_FormReceived" targetRef="Task_CheckInbox" />
+    <bpmn:sequenceFlow id="Flow_InboxToExcel" sourceRef="Task_CheckInbox" targetRef="Task_CopyToExcel" />
+    <bpmn:sequenceFlow id="Flow_ExcelToWeeks" sourceRef="Task_CopyToExcel" targetRef="Event_WeeksPass" />
+    <bpmn:sequenceFlow id="Flow_WeeksToExport" sourceRef="Event_WeeksPass" targetRef="Task_ExportToAccounting" />
+    <bpmn:sequenceFlow id="Flow_ExportToEnd" sourceRef="Task_ExportToAccounting" targetRef="EndEvent_RecordExported" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_TripIt">
+    <bpmndi:BPMNPlane id="BPMNPlane_TripIt" bpmnElement="trip-it">
+      <bpmndi:BPMNShape id="StartEvent_FormReceived_di" bpmnElement="StartEvent_FormReceived">
+        <dc:Bounds x="152" y="122" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="131" y="165" width="78" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_CheckInbox_di" bpmnElement="Task_CheckInbox">
+        <dc:Bounds x="238" y="100" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_CopyToExcel_di" bpmnElement="Task_CopyToExcel">
+        <dc:Bounds x="388" y="100" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_WeeksPass_di" bpmnElement="Event_WeeksPass">
+        <dc:Bounds x="538" y="122" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="521" y="165" width="70" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_ExportToAccounting_di" bpmnElement="Task_ExportToAccounting">
+        <dc:Bounds x="624" y="100" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="EndEvent_RecordExported_di" bpmnElement="EndEvent_RecordExported">
+        <dc:Bounds x="774" y="122" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="746" y="165" width="92" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_FormToInbox_di" bpmnElement="Flow_FormToInbox">
+        <di:waypoint x="188" y="140" />
+        <di:waypoint x="238" y="140" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_InboxToExcel_di" bpmnElement="Flow_InboxToExcel">
+        <di:waypoint x="338" y="140" />
+        <di:waypoint x="388" y="140" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_ExcelToWeeks_di" bpmnElement="Flow_ExcelToWeeks">
+        <di:waypoint x="488" y="140" />
+        <di:waypoint x="538" y="140" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_WeeksToExport_di" bpmnElement="Flow_WeeksToExport">
+        <di:waypoint x="574" y="140" />
+        <di:waypoint x="624" y="140" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_ExportToEnd_di" bpmnElement="Flow_ExportToEnd">
+        <di:waypoint x="724" y="140" />
+        <di:waypoint x="774" y="140" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

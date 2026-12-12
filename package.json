@@ -1,0 +1,37 @@
+{
+  "name": "hu-berlin-lecture",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=22.22.0"
+  },
+  "scripts": {
+    "dev": "portless",
+    "dev:app": "slidev deck/slides.md --port ${PORT:-3030} --remote --bind 127.0.0.1",
+    "dev:profile": "SLIDEV_PROFILE_EDIT=1 npm run dev:app",
+    "build": "slidev build deck/slides.md --out ../dist",
+    "export": "slidev export deck/slides.md",
+    "stamp:ids": "slide-ids --stamp --entry deck/slides.md",
+    "check:ids": "slide-ids --check --entry deck/slides.md",
+    "preverify": "npm run check:ids",
+    "verify": "SLIDEV_PROFILE=none slidev-validator --rendered",
+    "preverify:ci": "npm run check:ids",
+    "verify:ci": "SLIDEV_PROFILE=none slidev-validator --rendered",
+    "preverify:source": "npm run check:ids",
+    "verify:source": "SLIDEV_PROFILE=none slidev-validator"
+  },
+  "dependencies": {
+    "@miragon/slidev-toolkit": "2.10.0",
+    "@miragon/slidev-speaker-profiles": "0.3.6",
+    "@slidev/cli": "53.2.1",
+    "slidev-addon-diagram-js": "2.18.0",
+    "vue": "3.5.46"
+  },
+  "devDependencies": {
+    "@miragon/slidev-validator": "0.10.0",
+    "portless": "0.18.1"
+  },
+  "overrides": {
+    "magic-string@1.4.3": "1.4.2"
+  }
+}

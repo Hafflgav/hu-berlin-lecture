@@ -1,0 +1,21 @@
+{
+  "extraKnownMarketplaces": {
+    "miragon-slidev": {
+      "source": {
+        "source": "github",
+        "repo": "Miragon/brand-toolbox"
+      },
+      "autoUpdate": true
+    },
+    "slidev-plugins": {
+      "source": {
+        "source": "github",
+        "repo": "slidevjs/slidev"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "miragon-slidev@miragon-slidev": true,
+    "slidev@slidev-plugins": true
+  }
+}
