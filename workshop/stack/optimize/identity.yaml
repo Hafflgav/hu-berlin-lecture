@@ -1,0 +1,114 @@
+# Management Identity for the Optimize stack: creates the Keycloak realm, the Optimize client
+# and the user demo / demo with access to Optimize.
+#
+# Derived from camunda/camunda-distributions, docker-compose/versions/camunda-8.10/.identity/application.yaml
+# (Apache-2.0, see ../../NOTICE). Changes: only the Identity and Optimize presets are kept, resource
+# permissions are off, the demo values are written in place instead of read from a .env file.
+identity:
+  url: "http://localhost:8084"
+  flags:
+    multi-tenancy: "false"
+    resource-permissions: "false"
+
+  authProvider:
+    issuer-url: "http://localhost:18080/auth/realms/camunda-platform"
+    backend-url: "http://host.docker.internal:18080/auth/realms/camunda-platform"
+
+  component-presets:
+    identity:
+      apis:
+        - name: "Camunda Identity Resource Server"
+          audience: "camunda-identity-resource-server"
+          permissions:
+            - definition: read
+              description: "Read permission"
+            - definition: "read:users"
+              description: "Read users permission"
+            - definition: write
+              description: "Write permission"
+      roles:
+        - name: "ManagementIdentity"
+          description: "Provides full access to Identity"
+          permissions:
+            - audience: "camunda-identity-resource-server"
+              definition: read
+            - audience: "camunda-identity-resource-server"
+              definition: write
+    optimize:
+      applications:
+        - name: Optimize
+          id: optimize
+          type: confidential
+          secret: "demo-optimize-secret"
+          root-url: "http://localhost:8083"
+          redirect-uris:
+            - "/api/authentication/callback"
+          permissions:
+            - audience: "optimize-api"
+              definition: write:*
+      apis:
+        - name: Optimize API
+          audience: "optimize-api"
+          permissions:
+            - definition: write:*
+              description: "Write permission"
+      roles:
+        - name: "Optimize"
+          description: "Grants full access to Optimize"
+          permissions:
+            - audience: "optimize-api"
+              definition: write:*
+            - audience: "camunda-identity-resource-server"
+              definition: read:users
+
+keycloak:
+  url: "http://host.docker.internal:18080/auth"
+  setup:
+    user: "admin"
+    password: "admin"
+  init:
+    optimize:
+      secret: "demo-optimize-secret"
+  environment:
+    clients:
+      - name: Identity
+        id: "camunda-identity"
+        type: CONFIDENTIAL
+        secret: "demo-identity-secret"
+        root-url: "http://localhost:8084"
+        redirect-uris:
+          - "/auth/login-callback"
+  users:
+    - username: "demo"
+      password: "demo"
+      firstName: "Demo"
+      lastName: "User"
+      email: "demo@example.org"
+      roles:
+        - ManagementIdentity
+        - Optimize
+
+server:
+  port: 8084
+
+spring:
+  profiles:
+    active: keycloak
+  datasource:
+    url: "jdbc:postgresql://postgres:5432/keycloak"
+    username: "keycloak"
+    password: "demo-postgres-password"
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      probes:
+        enabled: true
+
+camunda:
+  identity:
+    audience: "camunda-identity-resource-server"

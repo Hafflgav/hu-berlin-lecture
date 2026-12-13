@@ -1,5 +1,7 @@
 # From vague wish to running process
 
+> **Students: the workshop starts in [`workshop/`](workshop/README.md).** Install what it lists under Requirements before the lecture and run its setup check.
+
 Slides for a guest lecture on process automation at HU Berlin by Thomas Heinrichs (Miragon), 4 January 2027.
 
 The lecture runs remotely via MS Teams and lasts three hours:
@@ -8,7 +10,7 @@ The lecture runs remotely via MS Teams and lasts three hours:
 |---|---|---|
 | Theory: from discovering a process to automating it with a process engine | about 85 min | `deck/` |
 | Break | about 10 min | |
-| Workshop: automating a process with Camunda 8 | about 85 min | `workshop/` (placeholder) |
+| Workshop: automating a process with Camunda 8 | about 85 min | `workshop/` |
 
 The audience: about 20 to 25 master's students who know BPMN and bring different amounts of coding experience. The theory part therefore keeps the core simple, shows Event Storming and t.BPM with real photos instead of doing them live, and uses two Kahoots to make joining in easy.
 
@@ -36,7 +38,7 @@ When presenting: press `p` for presenter mode and `o` for the overview. Keep the
 | `deck/slides.md` | Entry: headmatter, cover, Agenda, one import per chapter, closing |
 | `deck/chapter/NN-name/` | One folder per chapter: `NN-name.md` (the slides) and `resources/` (photos, diagrams, BPMN, Event Storming board) |
 | `kahoot.md` | Both Kahoots as plain lists, ready to be created via MCP |
-| `workshop/` | Placeholder for the Camunda 8 workshop |
+| `workshop/` | The Camunda 8 workshop: block pages, local stack, trip app, traffic generator, solutions ([README](workshop/README.md)) |
 | `CLAUDE.md` | Rules for working on this deck with Claude Code (deck-specific rules first) |
 | `slidev-validator.config.mjs` | Configuration of the brand checks (`npm run verify`) |
 
@@ -128,6 +130,8 @@ Every reused slide, text and asset, with its source and what changed. Sources ar
 
 This repository carries no licence. Its texts, diagrams and photos are published for this lecture and may not be reused without permission; this applies especially to the photos of people. Quotes and references belong to their authors.
 
+The exception is `workshop/`: it is under the MIT licence ([`workshop/LICENSE`](workshop/LICENSE)), so students may keep and reuse their code. Its stack files, derived from Camunda's Docker Compose distribution, and the Maven Wrapper are under the Apache License 2.0 ([`workshop/NOTICE`](workshop/NOTICE)).
+
 ## Placeholders
 
 Visible on the slides, so nothing incomplete goes unnoticed in a rehearsal.
@@ -138,7 +142,7 @@ Visible on the slides, so nothing incomplete goes unnoticed in a rehearsal.
 | 04, "Placeholder: when an engine paid off" | An anonymized project where a process engine paid off, or where something simpler was the better call |
 | 00, "Before we start" (Kahoot 1) | The Kahoot link: `href` points to `https://create.kahoot.it/` until the Kahoot exists |
 | 05, "Your turn" (Kahoot 2) | The same for the second Kahoot |
-| 06, "Workshop" | The workshop itself, see [`workshop/README.md`](workshop/README.md) |
+| 06, "Workshop" | The slides that introduce the workshop. The exercise itself is ready in [`workshop/`](workshop/README.md) |
 
 ## Open points
 
@@ -150,7 +154,7 @@ Visible on the slides, so nothing incomplete goes unnoticed in a rehearsal.
 6. **Wording to review.** The strategic DDD and Event Storming slides (3.1, 3.2) are written new, because the earlier lectures had no such chapter. Also check the evidence line on "Interview or collaborative modelling?" (Lübbe and Weske, 2011).
 7. **Roles and spelling.** The deck says "Line manager" for the person and "approver" for the function in BPMN. It uses Oxford spelling (organization, but traveller and modelling) and writes t.BPM, the method's own spelling.
 8. **Role title.** The speaker slide uses the briefing's "Growth & Smart Automation Lead". Older decks use other titles.
-9. **Bridge model and workshop.** Align `business-trip.bpmn` with the workshop (Camunda 8.8, job types `trip.*`), or switch to the German business-trip-showcase model. For a live demo, swap the reminder timer `P2D` for `PT1M`. Rehearse the token simulation: the no-hotel scenario needs a pause point on Book hotel and a manual trigger of the error "No hotel available". On the timers slide, decide between "Decide as deputy" and "Hand over to deputy".
+9. **Bridge model and workshop.** The workshop runs the same model with the same ids and job types (`trip.*`) on Camunda 8.10; the deck's `business-trip.bpmn` still declares 8.8. Raise it to 8.10 when the workshop slides get built (the workshop's own open points are in [`workshop/docs/instructor.md`](workshop/docs/instructor.md#open-points)). For a live demo, swap the reminder timer `P2D` for `PT1M`. Rehearse the token simulation: the no-hotel scenario needs a pause point on Book hotel and a manual trigger of the error "No hotel available". On the timers slide, decide between "Decide as deputy" and "Hand over to deputy".
 10. **Workshop media.** No workshop video exists, so Event Storming is shown with photos and a rendered board.
 11. **Left out on purpose.** Memes, cartoons, stock photos, the coal-mine photo and the Conway comic, for licence reasons.
 12. **Portrait.** `thomas-heinrichs.jpg` is 800 x 793 px on a blue backdrop. A larger cut-out would suit the person layout better.

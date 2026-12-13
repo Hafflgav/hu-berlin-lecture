@@ -1,0 +1,22 @@
+# Optimize login through Keycloak (via Management Identity).
+#
+# Derived from camunda/camunda-distributions, docker-compose/versions/camunda-8.10/.optimize/application-ccsm.yaml
+# (Apache-2.0, see ../../NOTICE). Change: the demo values are written in place instead of read from a .env file.
+camunda:
+  identity:
+    issuer: "http://localhost:18080/auth/realms/camunda-platform"
+    issuerBackendUrl: "http://host.docker.internal:18080/auth/realms/camunda-platform"
+    clientId: optimize
+    clientSecret: "demo-optimize-secret"
+    audience: optimize-api
+    baseUrl: http://identity:8084
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      probes:
+        enabled: true

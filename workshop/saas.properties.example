@@ -1,0 +1,13 @@
+# Only for the SaaS fallback (docs/0-setup-saas.md). Copy this file to saas.properties in this folder
+# and fill in the values of your API client. Git ignores saas.properties, so your secret stays on your laptop.
+#
+# Where to find the values: Camunda Hub > Environments > Clusters > your cluster > API > Create new client,
+# with the scope "Orchestration Cluster API". Copy the credentials right away: the client secret is not shown again.
+#   cluster-id     CAMUNDA_CLUSTER_ID
+#   region         CAMUNDA_CLUSTER_REGION
+#   client-id      ZEEBE_CLIENT_ID
+#   client-secret  ZEEBE_CLIENT_SECRET
+camunda.client.cloud.cluster-id=
+camunda.client.cloud.region=
+camunda.client.auth.client-id=
+camunda.client.auth.client-secret=

@@ -4,7 +4,8 @@ dist/
 *.log
 .screenshots/
 playwright-report/
-/.idea/
+.idea/
+*.iml
 .claude/logs/
 
 # Secrets / credentials — never commit. The release-please GitHub App private
@@ -16,3 +17,10 @@ playwright-report/
 *.key
 *.p12
 *.pfx
+
+# Workshop: Maven builds, the backups of the catch-up command, and files that may hold credentials
+# (the SaaS client, a Maven settings file with a proxy login), wherever they are put
+workshop/**/target/
+workshop/.catch-up-backup/
+saas.properties
+empty-settings.xml

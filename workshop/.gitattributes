@@ -1,0 +1,4 @@
+# The Maven wrapper scripts must keep their line endings, or they break on the other system.
+mvnw eol=lf
+*.cmd eol=crlf
+*.sh eol=lf

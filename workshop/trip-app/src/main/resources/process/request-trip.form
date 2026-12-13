@@ -1,0 +1,194 @@
+{
+  "components": [
+    {
+      "text": "# Request a business trip\nYour line manager approves the trip. After that, the flight and the hotel are booked for you.",
+      "type": "text",
+      "layout": {
+        "row": "Row_Intro",
+        "columns": null
+      },
+      "id": "Text_Intro"
+    },
+    {
+      "label": "Your name",
+      "type": "textfield",
+      "layout": {
+        "row": "Row_Person",
+        "columns": 8
+      },
+      "id": "Field_Employee",
+      "key": "employee",
+      "validate": {
+        "required": true
+      }
+    },
+    {
+      "label": "Department",
+      "type": "select",
+      "layout": {
+        "row": "Row_Person",
+        "columns": 8
+      },
+      "id": "Field_Department",
+      "key": "department",
+      "values": [
+        {
+          "label": "Engineering",
+          "value": "Engineering"
+        },
+        {
+          "label": "Finance",
+          "value": "Finance"
+        },
+        {
+          "label": "Marketing",
+          "value": "Marketing"
+        },
+        {
+          "label": "People",
+          "value": "People"
+        },
+        {
+          "label": "Sales",
+          "value": "Sales"
+        }
+      ],
+      "validate": {
+        "required": true
+      }
+    },
+    {
+      "label": "Destination",
+      "type": "select",
+      "layout": {
+        "row": "Row_Trip",
+        "columns": 8
+      },
+      "id": "Field_Destination",
+      "key": "destination",
+      "searchable": true,
+      "values": [
+        {
+          "label": "Amsterdam",
+          "value": "Amsterdam"
+        },
+        {
+          "label": "Barcelona",
+          "value": "Barcelona"
+        },
+        {
+          "label": "Copenhagen",
+          "value": "Copenhagen"
+        },
+        {
+          "label": "Hamburg",
+          "value": "Hamburg"
+        },
+        {
+          "label": "Lisbon",
+          "value": "Lisbon"
+        },
+        {
+          "label": "London",
+          "value": "London"
+        },
+        {
+          "label": "Madrid",
+          "value": "Madrid"
+        },
+        {
+          "label": "Munich",
+          "value": "Munich"
+        },
+        {
+          "label": "Paris",
+          "value": "Paris"
+        },
+        {
+          "label": "Prague",
+          "value": "Prague"
+        },
+        {
+          "label": "Vienna",
+          "value": "Vienna"
+        },
+        {
+          "label": "Zurich",
+          "value": "Zurich"
+        }
+      ],
+      "validate": {
+        "required": true
+      }
+    },
+    {
+      "label": "Travel class",
+      "type": "radio",
+      "layout": {
+        "row": "Row_Trip",
+        "columns": 8
+      },
+      "id": "Field_TravelClass",
+      "key": "travelClass",
+      "values": [
+        {
+          "label": "Economy",
+          "value": "Economy"
+        },
+        {
+          "label": "Business",
+          "value": "Business"
+        }
+      ],
+      "defaultValue": "Economy",
+      "validate": {
+        "required": true
+      }
+    },
+    {
+      "label": "Nights",
+      "type": "number",
+      "layout": {
+        "row": "Row_Costs",
+        "columns": 8
+      },
+      "id": "Field_Nights",
+      "key": "nights",
+      "defaultValue": 2,
+      "decimalDigits": 0,
+      "validate": {
+        "required": true,
+        "min": 1,
+        "max": 14
+      }
+    },
+    {
+      "label": "Estimated costs",
+      "type": "number",
+      "layout": {
+        "row": "Row_Costs",
+        "columns": 8
+      },
+      "id": "Field_EstimatedCosts",
+      "key": "estimatedCosts",
+      "description": "Flight and hotel together",
+      "decimalDigits": 0,
+      "appearance": {
+        "suffixAdorner": "EUR"
+      },
+      "validate": {
+        "required": true,
+        "min": 0
+      }
+    }
+  ],
+  "type": "default",
+  "id": "request-trip",
+  "executionPlatform": "Camunda Cloud",
+  "executionPlatformVersion": "8.10.0",
+  "exporter": {
+    "name": "Camunda Modeler",
+    "version": "5.54.0"
+  },
+  "schemaVersion": 19
+}

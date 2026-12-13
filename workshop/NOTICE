@@ -1,0 +1,26 @@
+Third-party material in workshop/
+
+Everything in workshop/ is under the MIT licence (LICENSE), except the files below. They are under
+the Apache License, Version 2.0, whose text is in LICENSE-APACHE-2.0.txt.
+
+1. The stack files are derived from Camunda's Docker Compose distribution:
+
+   camunda/camunda-distributions, https://github.com/camunda/camunda-distributions
+   commit cfa66e6d8c4ebbc6607e1ad9eedb6904f414a7c4, folder docker-compose/versions/camunda-8.10
+
+   This file                                  Derived from
+   stack/docker-compose.yaml                  docker-compose.yaml, configuration/application-h2.yaml
+   stack/docker-compose-optimize.yaml         docker-compose-full.yaml, configuration/application-h2.yaml
+   stack/optimize/identity.yaml               .identity/application.yaml
+   stack/optimize/optimize-ccsm.yaml          .optimize/application-ccsm.yaml
+   stack/optimize/optimize-environment.yaml   .optimize/environment-config.yaml
+
+   The header of each file says what was changed.
+
+2. mvnw, mvnw.cmd and .mvn/wrapper/maven-wrapper.properties are the Apache Maven Wrapper 3.3.4 of the
+   Apache Software Foundation (https://maven.apache.org/tools/wrapper/), unchanged.
+
+The Docker images the stack files start are not part of this repository. They come from Camunda,
+Elastic and the Docker Official Images (postgres) under their own licences. The Camunda images may be
+used free of charge for development and testing, which is why Operate, Tasklist and Optimize show
+"Non-production license" and "Non-commercial license" badges.

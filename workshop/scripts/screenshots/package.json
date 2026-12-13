@@ -1,0 +1,14 @@
+{
+  "name": "workshop-screenshots",
+  "private": true,
+  "type": "module",
+  "description": "Maintainers only: regenerates the screenshots and model pictures in docs/img.",
+  "scripts": {
+    "shoot": "bash shoot-all.sh",
+    "render-bpmn": "node render-bpmn.mjs"
+  },
+  "devDependencies": {
+    "bpmn-js": "18.33.1",
+    "playwright": "1.66.0"
+  }
+}

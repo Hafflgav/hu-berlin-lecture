@@ -1,0 +1,21 @@
+# Same targets as the trip app: the local stack by default, a SaaS cluster with the profile "saas".
+spring:
+  application:
+    name: traffic-generator
+  profiles:
+    default: local
+  main:
+    web-application-type: none
+    banner-mode: off
+
+camunda:
+  client:
+    # gRPC, for the same reason as in the trip app: no lost jobs after a restart
+    prefer-rest-over-grpc: false
+
+logging:
+  level:
+    root: WARN
+    io.miragon.workshop: INFO
+    # warns about credentials over plain gRPC, although the local stack needs none
+    io.camunda.client.impl.CamundaCallCredentials: ERROR

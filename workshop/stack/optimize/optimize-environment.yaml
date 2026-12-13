@@ -1,0 +1,30 @@
+# Optimize reads the engine's records from Elasticsearch (indices zeebe-record-*).
+#
+# Derived from camunda/camunda-distributions, docker-compose/versions/camunda-8.10/.optimize/environment-config.yaml
+# (Apache-2.0, see ../../NOTICE). Changes: e-mail alerts are off (no mail server in this stack), the public
+# API settings are left out.
+es:
+  connection:
+    nodes:
+      - host: "elasticsearch"
+        httpPort: 9200
+  settings:
+    index:
+      number_of_replicas: 0
+
+zeebe:
+  enabled: true
+
+enterprise: false
+
+security:
+  auth:
+    cookie:
+      same-site:
+        enabled: false
+
+ui:
+  logoutHidden: true
+
+email:
+  enabled: false

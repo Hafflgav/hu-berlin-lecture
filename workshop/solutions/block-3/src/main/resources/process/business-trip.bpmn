@@ -1,0 +1,207 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:zeebe="http://camunda.org/schema/zeebe/1.0" xmlns:modeler="http://camunda.org/schema/modeler/1.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="Definitions_BusinessTrip" targetNamespace="http://bpmn.io/schema/bpmn" modeler:executionPlatform="Camunda Cloud" modeler:executionPlatformVersion="8.10.0" exporter="Camunda Modeler" exporterVersion="5.54.0">
+  <bpmn:error id="Error_NoHotelAvailable" name="No hotel available" errorCode="NO_HOTEL_AVAILABLE" />
+  <bpmn:process id="business-trip" name="Business trip" isExecutable="true">
+    <bpmn:startEvent id="StartEvent_TripRequested" name="Trip requested">
+      <bpmn:extensionElements>
+        <zeebe:formDefinition formId="request-trip" />
+      </bpmn:extensionElements>
+      <bpmn:outgoing>Flow_RequestedToApprove</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:userTask id="Task_ApproveTrip" name="Approve trip">
+      <bpmn:extensionElements>
+        <zeebe:userTask />
+        <zeebe:formDefinition formId="approve-trip" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_RequestedToApprove</bpmn:incoming>
+      <bpmn:outgoing>Flow_ApproveToDecision</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:boundaryEvent id="BoundaryEvent_ApprovalOverdue" name="2 days" cancelActivity="false" attachedToRef="Task_ApproveTrip">
+      <bpmn:outgoing>Flow_OverdueToRemind</bpmn:outgoing>
+      <bpmn:timerEventDefinition id="TimerEventDefinition_ApprovalOverdue">
+        <bpmn:timeDuration xsi:type="bpmn:tFormalExpression">P2D</bpmn:timeDuration>
+      </bpmn:timerEventDefinition>
+    </bpmn:boundaryEvent>
+    <bpmn:serviceTask id="Task_RemindApprover" name="Remind approver">
+      <bpmn:extensionElements>
+        <zeebe:taskDefinition type="trip.remindApprover" retries="3" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_OverdueToRemind</bpmn:incoming>
+      <bpmn:outgoing>Flow_RemindToReminded</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:endEvent id="EndEvent_ApproverReminded" name="Approver reminded">
+      <bpmn:incoming>Flow_RemindToReminded</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:exclusiveGateway id="Gateway_TripApproved" name="Approved?" default="Flow_TripRejected">
+      <bpmn:incoming>Flow_ApproveToDecision</bpmn:incoming>
+      <bpmn:outgoing>Flow_TripApproved</bpmn:outgoing>
+      <bpmn:outgoing>Flow_TripRejected</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:endEvent id="EndEvent_TripRejected" name="Trip rejected">
+      <bpmn:incoming>Flow_TripRejected</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:serviceTask id="Task_BookFlight" name="Book flight">
+      <bpmn:extensionElements>
+        <zeebe:taskDefinition type="trip.bookFlight" retries="3" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_TripApproved</bpmn:incoming>
+      <bpmn:outgoing>Flow_FlightToHotel</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:boundaryEvent id="BoundaryEvent_CompensateFlight" attachedToRef="Task_BookFlight">
+      <bpmn:compensateEventDefinition id="CompensateEventDefinition_CompensateFlight" />
+    </bpmn:boundaryEvent>
+    <bpmn:serviceTask id="Task_CancelFlight" name="Cancel flight" isForCompensation="true">
+      <bpmn:extensionElements>
+        <zeebe:taskDefinition type="trip.cancelFlight" retries="3" />
+      </bpmn:extensionElements>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="Task_BookHotel" name="Book hotel">
+      <bpmn:extensionElements>
+        <zeebe:taskDefinition type="trip.bookHotel" retries="3" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_FlightToHotel</bpmn:incoming>
+      <bpmn:outgoing>Flow_HotelToBooked</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:boundaryEvent id="BoundaryEvent_NoHotel" name="No hotel available" attachedToRef="Task_BookHotel">
+      <bpmn:outgoing>Flow_NoHotelToCancelled</bpmn:outgoing>
+      <bpmn:errorEventDefinition id="ErrorEventDefinition_NoHotel" errorRef="Error_NoHotelAvailable" />
+    </bpmn:boundaryEvent>
+    <bpmn:endEvent id="EndEvent_TripBooked" name="Trip booked">
+      <bpmn:incoming>Flow_HotelToBooked</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:endEvent id="EndEvent_TripCancelled" name="Trip cancelled">
+      <bpmn:incoming>Flow_NoHotelToCancelled</bpmn:incoming>
+      <bpmn:compensateEventDefinition id="CompensateEventDefinition_UndoBookings" />
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="Flow_RequestedToApprove" sourceRef="StartEvent_TripRequested" targetRef="Task_ApproveTrip" />
+    <bpmn:sequenceFlow id="Flow_ApproveToDecision" sourceRef="Task_ApproveTrip" targetRef="Gateway_TripApproved" />
+    <bpmn:sequenceFlow id="Flow_TripApproved" name="Yes" sourceRef="Gateway_TripApproved" targetRef="Task_BookFlight">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=approved</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_TripRejected" name="No" sourceRef="Gateway_TripApproved" targetRef="EndEvent_TripRejected" />
+    <bpmn:sequenceFlow id="Flow_FlightToHotel" sourceRef="Task_BookFlight" targetRef="Task_BookHotel" />
+    <bpmn:sequenceFlow id="Flow_HotelToBooked" sourceRef="Task_BookHotel" targetRef="EndEvent_TripBooked" />
+    <bpmn:sequenceFlow id="Flow_OverdueToRemind" sourceRef="BoundaryEvent_ApprovalOverdue" targetRef="Task_RemindApprover" />
+    <bpmn:sequenceFlow id="Flow_RemindToReminded" sourceRef="Task_RemindApprover" targetRef="EndEvent_ApproverReminded" />
+    <bpmn:sequenceFlow id="Flow_NoHotelToCancelled" sourceRef="BoundaryEvent_NoHotel" targetRef="EndEvent_TripCancelled" />
+    <bpmn:association id="Association_CancelFlight" associationDirection="One" sourceRef="BoundaryEvent_CompensateFlight" targetRef="Task_CancelFlight" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_BusinessTrip">
+    <bpmndi:BPMNPlane id="BPMNPlane_BusinessTrip" bpmnElement="business-trip">
+      <bpmndi:BPMNShape id="StartEvent_TripRequested_di" bpmnElement="StartEvent_TripRequested">
+        <dc:Bounds x="152" y="182" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="130" y="225" width="80" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_ApproveTrip_di" bpmnElement="Task_ApproveTrip">
+        <dc:Bounds x="240" y="160" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_TripApproved_di" bpmnElement="Gateway_TripApproved" isMarkerVisible="true">
+        <dc:Bounds x="395" y="175" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="392" y="232" width="56" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_BookFlight_di" bpmnElement="Task_BookFlight">
+        <dc:Bounds x="500" y="160" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_BookHotel_di" bpmnElement="Task_BookHotel">
+        <dc:Bounds x="660" y="160" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="EndEvent_TripBooked_di" bpmnElement="EndEvent_TripBooked">
+        <dc:Bounds x="822" y="182" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="809" y="225" width="62" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="EndEvent_TripRejected_di" bpmnElement="EndEvent_TripRejected">
+        <dc:Bounds x="822" y="82" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="805" y="125" width="70" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_RemindApprover_di" bpmnElement="Task_RemindApprover">
+        <dc:Bounds x="240" y="300" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="EndEvent_ApproverReminded_di" bpmnElement="EndEvent_ApproverReminded">
+        <dc:Bounds x="392" y="322" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="365" y="365" width="90" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_CancelFlight_di" bpmnElement="Task_CancelFlight">
+        <dc:Bounds x="500" y="300" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="EndEvent_TripCancelled_di" bpmnElement="EndEvent_TripCancelled">
+        <dc:Bounds x="822" y="322" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="802" y="365" width="76" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="BoundaryEvent_ApprovalOverdue_di" bpmnElement="BoundaryEvent_ApprovalOverdue">
+        <dc:Bounds x="272" y="222" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="298" y="264" width="34" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="BoundaryEvent_CompensateFlight_di" bpmnElement="BoundaryEvent_CompensateFlight">
+        <dc:Bounds x="532" y="222" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="BoundaryEvent_NoHotel_di" bpmnElement="BoundaryEvent_NoHotel">
+        <dc:Bounds x="692" y="222" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="726" y="264" width="100" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_RequestedToApprove_di" bpmnElement="Flow_RequestedToApprove">
+        <di:waypoint x="188" y="200" />
+        <di:waypoint x="240" y="200" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_ApproveToDecision_di" bpmnElement="Flow_ApproveToDecision">
+        <di:waypoint x="340" y="200" />
+        <di:waypoint x="395" y="200" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_TripApproved_di" bpmnElement="Flow_TripApproved">
+        <di:waypoint x="445" y="200" />
+        <di:waypoint x="500" y="200" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="463" y="182" width="19" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_TripRejected_di" bpmnElement="Flow_TripRejected">
+        <di:waypoint x="420" y="175" />
+        <di:waypoint x="420" y="100" />
+        <di:waypoint x="822" y="100" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="428" y="134" width="15" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_FlightToHotel_di" bpmnElement="Flow_FlightToHotel">
+        <di:waypoint x="600" y="200" />
+        <di:waypoint x="660" y="200" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_HotelToBooked_di" bpmnElement="Flow_HotelToBooked">
+        <di:waypoint x="760" y="200" />
+        <di:waypoint x="822" y="200" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_OverdueToRemind_di" bpmnElement="Flow_OverdueToRemind">
+        <di:waypoint x="290" y="258" />
+        <di:waypoint x="290" y="300" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_RemindToReminded_di" bpmnElement="Flow_RemindToReminded">
+        <di:waypoint x="340" y="340" />
+        <di:waypoint x="392" y="340" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_NoHotelToCancelled_di" bpmnElement="Flow_NoHotelToCancelled">
+        <di:waypoint x="710" y="258" />
+        <di:waypoint x="710" y="340" />
+        <di:waypoint x="822" y="340" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Association_CancelFlight_di" bpmnElement="Association_CancelFlight">
+        <di:waypoint x="550" y="258" />
+        <di:waypoint x="550" y="300" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

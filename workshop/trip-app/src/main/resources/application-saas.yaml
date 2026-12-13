@@ -1,0 +1,11 @@
+# Profile "saas": a cluster in Camunda 8 SaaS. The credentials come from saas.properties
+# (copy workshop/saas.properties.example). That file is ignored by Git: never commit it.
+spring:
+  config:
+    import:
+      - optional:file:./saas.properties
+      - optional:file:../saas.properties
+      - optional:file:./workshop/saas.properties
+camunda:
+  client:
+    mode: saas

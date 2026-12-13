@@ -1,0 +1,89 @@
+# Camunda 8.10 for the workshop, light variant (the default).
+#
+# One container runs the engine (Zeebe), Operate, Tasklist and the REST API, with H2 as its storage.
+# Log in to Operate and Tasklist with demo / demo. The API needs no credentials.
+#
+#   docker compose up -d --wait     start (returns once the engine is healthy)
+#   docker compose down             stop, keep the data
+#   docker compose down -v          stop and delete all data
+#
+# For local development only, never for production.
+# Derived from camunda/camunda-distributions, docker-compose/versions/camunda-8.10/docker-compose.yaml and
+# configuration/application-h2.yaml (Apache-2.0, see ../NOTICE). Changes: Connectors left out, the engine
+# configuration inlined below (orchestration-config), ports published on localhost only, versions pinned
+# in this file, no .env file.
+name: camunda-workshop
+
+services:
+  # One-shot helper: makes the H2 data volume writable for the engine's user.
+  camunda-data-init:
+    image: camunda/camunda:8.10.13
+    user: "0:0"
+    entrypoint: ["/bin/sh", "-c", "chown -R 1001:1001 /usr/local/camunda/camunda-data && chmod 775 /usr/local/camunda/camunda-data"]
+    volumes:
+      - camunda-data:/usr/local/camunda/camunda-data
+    restart: "no"
+
+  # Zeebe + Operate + Tasklist + REST API
+  orchestration:
+    image: camunda/camunda:8.10.13
+    ports:
+      # on localhost only: the API needs no credentials, so nobody else on your network may reach it
+      - "127.0.0.1:8080:8080"   # Operate, Tasklist, REST API (/v2)
+      - "127.0.0.1:26500:26500" # gRPC
+      - "127.0.0.1:9600:9600"   # health and metrics
+    mem_limit: 1g
+    restart: on-failure
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c 'exec 3<>/dev/tcp/127.0.0.1/9600 && echo -e \"GET /actuator/health/status HTTP/1.1\r\nHost: localhost\r\n\r\n\" >&3 && head -n 1 <&3 | grep -q 200'"]
+      interval: 2s
+      retries: 60
+      start_period: 30s
+    volumes:
+      - camunda:/usr/local/camunda/data
+      - camunda-data:/usr/local/camunda/camunda-data
+    configs:
+      - source: orchestration-config
+        target: /usr/local/camunda/config/application.yaml
+    depends_on:
+      camunda-data-init:
+        condition: service_completed_successfully
+
+volumes:
+  camunda:
+  camunda-data:
+
+configs:
+  orchestration-config:
+    content: |
+      management.endpoints.configprops.show-values: always
+      camunda:
+        backup:
+          webapps:
+            enabled: false
+        system:
+          cpu-thread-count: "3"
+          io-thread-count: "3"
+        security:
+          authentication:
+            method: "basic"
+            unprotectedApi: true
+          authorizations:
+            enabled: false
+          initialization:
+            users:
+              - username: "demo"
+                password: "demo"
+                name: "Demo User"
+                email: "demo@example.org"
+            defaultRoles.admin.users:
+              - "demo"
+        data:
+          secondary-storage:
+            type: rdbms
+            rdbms:
+              url: jdbc:h2:file:./camunda-data/h2db
+              username: sa
+              password:
+              flushInterval: PT0.5S
+              queueSize: 1000

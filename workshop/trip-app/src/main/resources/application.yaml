@@ -1,0 +1,36 @@
+# Settings for both targets. Without a profile the app connects to the local stack
+# (application-local.yaml). Start it with the profile "saas" to use a SaaS cluster instead.
+spring:
+  application:
+    name: trip-app
+  profiles:
+    default: local
+  main:
+    # The app only runs job workers. It opens no web server, so port 8080 stays free for Camunda.
+    web-application-type: none
+    banner-mode: off
+
+camunda:
+  client:
+    # Talk to the engine over gRPC. With the default (REST), a job that becomes available in the
+    # first seconds after you stop the app can be handed to the stopped app and stay invisible
+    # for the job timeout (5 minutes). Over gRPC the engine notices at once that the app is gone.
+    prefer-rest-over-grpc: false
+    # You deploy the process from the Desktop Modeler. Set this to true (or start the app with
+    # --camunda.client.deployment.enabled=true) to let the app deploy src/main/resources/process instead.
+    deployment:
+      enabled: false
+    worker:
+      defaults:
+        # When a job fails, the engine waits 10 seconds before it hands the job out again.
+        # Without this line it would retry at once.
+        retry-backoff: PT10S
+
+logging:
+  level:
+    root: WARN
+    io.miragon.workshop: INFO
+    # one line per job worker: "Starting job worker: ... with type trip.bookFlight ..."
+    io.camunda.client.jobhandling.JobWorkerManager: INFO
+    # warns about credentials over plain gRPC, although the local stack needs none
+    io.camunda.client.impl.CamundaCallCredentials: ERROR
