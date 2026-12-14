@@ -1,6 +1,6 @@
 # Block 3: no hotel
 
-> **Time:** 10 minutes · **Tools:** Desktop Modeler, Tasklist, Operate · **Code:** none
+> **Tools:** the Modeler, Tasklist, Operate · **Code:** none
 
 In the lecture, nobody cancelled the flight when the hotel fell through: the way back was nowhere written down. Here you model it, and the engine runs it.
 
@@ -38,7 +38,7 @@ Save with Ctrl+S (macOS: Cmd+S).
 
 ### 3. Deploy version 3
 
-Click the rocket and **Deploy project**. Operate now lists *Business trip* in version 3.
+Deploy as in block 1: **Deploy** in the Deploy view, or in VS Code the rocket at the top right of the editor. Operate now lists *Business trip* in version 3.
 
 ### 4. Cancel the stuck trip
 
@@ -66,7 +66,7 @@ In Camunda 8, a compensation event without an activity reference starts every co
 
 ## Self-check
 
-- [ ] The Modeler shows `0` errors and `0` warnings.
+- [ ] The **Lint** counts on the canvas show `0` errors and `0` warnings.
 - [ ] Operate lists *Business trip* in version 3.
 - [ ] The stuck trip from block 2 is canceled; its flight was not cancelled.
 - [ ] The new Paris trip has completed in *Trip cancelled*, and *Cancel flight* has run.
@@ -92,7 +92,7 @@ The error is defined in the model; if you replaced the file, it may be gone. Cho
 ./mvnw -pl trip-app antrun:run@catch-up -Dblock=3
 ```
 
-This puts the solution model and the finished hotel worker of block 2 into the app. Restart the app. Close `business-trip.bpmn` in the Modeler without saving, open it again, deploy the project and go on with step 4.
+This puts the solution model and the finished hotel worker of block 2 into the app. Restart the app. Close `business-trip.bpmn` in the Modeler without saving, open it again, deploy it and go on with step 4.
 
 ## Next
 

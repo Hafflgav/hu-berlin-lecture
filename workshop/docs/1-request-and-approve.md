@@ -1,6 +1,6 @@
 # Block 1: request and approve
 
-> **Time:** 18 minutes · **Tools:** Desktop Modeler, Tasklist, Operate · **Code:** none
+> **Tools:** the Modeler, Tasklist, Operate · **Code:** none
 
 In the lecture, the trip lived in e-mails and spreadsheets: nobody knew where it was, and a failed booking was simply forgotten. Here the engine keeps every trip, and you watch it do so.
 
@@ -14,24 +14,24 @@ In the lecture, the trip lived in e-mails and spreadsheets: nobody knew where it
 
 ### 1. Fix the warning
 
-In the Modeler, click the problem counter `0 1` in the status bar. The Problems tab names the culprit:
+The **Lint** counts at the bottom of the canvas show one warning, and *Approve trip* carries an orange mark. Hover over the mark to read the warning; VS Code also lists it under **View > Problems**:
 
-![A user task should have a defined form](img/1-modeler-warning.png)
+![The warning on Approve trip, on the canvas and in the Problems view](img/1-modeler-warning.png)
 
-The approver needs a form that shows the trip and lets them decide. It already exists: `approve-trip.form` in the same folder. Link it:
+`Element of type <bpmn:UserTask> must have one extension element of type <zeebe:FormDefinition>`: the user task has no form. The approver needs a form that shows the trip and lets them decide. It already exists: `approve-trip.form` in the same folder. Link it:
 
 1. Click the task **Approve trip**.
 2. In the properties panel on the right, open **Form**.
 3. Set **Type** to *Camunda Form* and **Form ID** to `approve-trip`. Leave **Binding** at *latest*.
 4. Save with Ctrl+S (macOS: Cmd+S).
 
-![The approval form linked to the user task](img/1-modeler-form.png)
+![The form approve-trip linked to Approve trip in the properties panel, with its preview on the canvas](img/1-modeler-form.png)
 
-The counter now shows `0 0`. Curious what the form looks like? Open `approve-trip.form` in the Modeler; its ID is in the form's properties.
+As soon as the form is linked, the Modeler shows a preview of it on the canvas: this is what the approver gets in Tasklist. Close it with the **×** at its top right. The **Lint** counts now show `0` and `0`.
 
 ### 2. Deploy version 2
 
-Click the rocket and **Deploy project** again. Operate now shows *Business trip* in version 2. New trips use version 2; trips that already run stay on the version they started with.
+Click **Deploy** in the Deploy view again. In VS Code, the rocket at the top right of the editor (**Deploy Diagram**) does the same in one click. The forms are on the engine since block 0, so the process alone is enough. Operate now shows *Business trip* in version 2. New trips use version 2; trips that already run stay on the version they started with.
 
 ### 3. Request a trip
 
@@ -73,7 +73,7 @@ The badge **Waiting** sits on *Approve trip*, and the **Variables** tab shows wh
 
 ## Self-check
 
-- [ ] The Modeler shows `0` errors and `0` warnings.
+- [ ] The **Lint** counts on the canvas show `0` errors and `0` warnings.
 - [ ] Operate lists *Business trip* in version 2.
 - [ ] The approval task says who wants to travel where, with the values from your start form.
 - [ ] Your first trip has completed *Book flight*, has a variable `flightBookingId` and an incident on *Book hotel*.
@@ -100,7 +100,7 @@ Operate shows a change after a second or two. Reload the page. On the **Processe
 ./mvnw -pl trip-app antrun:run@catch-up -Dblock=1
 ```
 
-This replaces `business-trip.bpmn` with the solution, which has the form linked. If the file is open in the Modeler, close it without saving and open it again. Then deploy the project and go on with step 3.
+This replaces `business-trip.bpmn` with the solution, which has the form linked. If the file is open in the Modeler, close it without saving and open it again. Then deploy it as in step 2 and go on with step 3.
 
 ## Next
 

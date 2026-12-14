@@ -1,12 +1,12 @@
 # Block 0: check in
 
-> **Time:** 7 minutes · **Tools:** Docker, your IDE, Desktop Modeler · **Code:** none, you only run it
+> **Tools:** Docker, your IDE with the Modeler · **Code:** none, you only run it
 
 ## Goals
 
 - The engine runs on your laptop, and you can log in to Operate and Tasklist.
 - The trip app runs and has registered its four job workers with the engine.
-- The Desktop Modeler is connected to the engine and has deployed the process.
+- The Modeler in your IDE has deployed the process and its two forms to the engine.
 
 All commands run in the `workshop` folder. On Windows, write `.\mvnw.cmd` where it says `./mvnw`.
 
@@ -20,7 +20,7 @@ docker compose -f stack/docker-compose.yaml up -d --wait
 
 After about 30 seconds the command ends with `Container camunda-workshop-orchestration-1 Healthy`. This light stack is one container: the engine (Zeebe) together with Operate, Tasklist and the REST API on port 8080, and the gRPC API on port 26500, which the trip app uses.
 
-Do you want Optimize in block 4, and does your laptop have 16 GB of RAM? Then start the stack with Optimize instead. It contains everything the light stack has:
+Do you want Optimize in block 4? Then start the stack with Optimize instead. It contains everything the light stack has:
 
 ```bash
 docker compose -f stack/docker-compose-optimize.yaml up -d --wait
@@ -53,44 +53,56 @@ Starting job worker: bookFlightWorker#bookFlight with type trip.bookFlight on cl
 
 and the same for `trip.bookHotel`, `trip.cancelFlight` and `trip.remindApprover`. Keep the app running.
 
-### 4. Open the process in the Desktop Modeler
+### 4. Open the process in the Modeler
 
-In the Modeler, choose **File > Open File** and open `trip-app/src/main/resources/process/business-trip.bpmn`.
+In your IDE, open `trip-app/src/main/resources/process/business-trip.bpmn`. It opens as a diagram in the Modeler, with the properties panel on the right. In VS Code, the Modeler stays off while the status bar shows **Restricted Mode**: click it and trust the folder.
 
-![The process in the Desktop Modeler, connected to the local engine](img/0-modeler-project.png)
+![The process in the Modeler in VS Code](img/0-modeler-project.png)
 
-Look at the status bar at the bottom:
+- `Camunda 8 (8.10.0)` in the status bar at the bottom is the engine version the Modeler checks your model against.
+- The **Lint** counts at the bottom of the canvas show `0` errors and `1` warning. The rules come with the workshop, in `.camunda/.bpmnlintrc`. The warning is your task in block 1. Ignore it for now.
 
-- The blue folder icon on the left says *This file is part of a project*. The folder holds a file `camunda.json`, so the Modeler treats the process and its two forms as one project and deploys them together.
-- `Camunda 8.10` is the engine version the Modeler checks your model against.
-- `c8run (local)` with a green tick is the connection to your engine at `http://localhost:8080`. It is the Modeler's default connection, so you do not have to set anything up.
-- `0` errors, `1` warning. The warning is your task in block 1. Ignore it for now.
+The file opens as XML text? See [Troubleshooting](troubleshooting.md#modeler).
 
 ### 5. Deploy the process
 
-Click the rocket in the status bar. The Modeler offers to deploy the whole project:
+Open the **Deploy** view: in VS Code, click the rocket in the activity bar on the left (it shows while a diagram is open); in IntelliJ, open the tool window **BPMN Modeler** on the right and its tab **Deploy**.
 
-![Deploy project: 3 files will be deployed](img/0-modeler-deploy.png)
+1. At the top, choose the target `local`. It comes with the workshop, in `.camunda/deployment-targets.json`, and points to your engine at `http://localhost:8080`, without login.
+2. Next to **Include additional files**, click **+** and tick `approve-trip.form` and `request-trip.form` (in VS Code, type `form` to shorten the list). Confirm with **OK**. The engine needs the two forms once; later versions of the process find them by their ID.
+3. Click **Deploy**.
 
-Click **Deploy project**. A message confirms it:
+The view reports `Deployment 'business-trip' succeeded.`:
 
-![Project deployed](img/0-modeler-deployed.png)
+![The Deploy view with the target local, both forms and the success message](img/0-modeler-deploy.png)
 
-The three files are the process and its two forms. In Operate, **Processes** now lists *Business trip* in version 1.
+In the picture, the sections **Connection** and **Authentication** are folded away: they only show what the target `local` fills in. In Operate, **Processes** now lists *Business trip* in version 1. Did you deploy in the setup check already? It stays version 1: the engine keeps a file that has not changed, and only adds the two forms.
+
+<details>
+<summary>Using the Camunda Desktop Modeler instead</summary>
+
+Open the same file with **File > Open File**. The folder holds a file `camunda.json`, so the Desktop Modeler treats the process and its two forms as one project. Its default connection, `c8run (local)` in the status bar, points to your engine. Click the rocket in the status bar and **Deploy project**: it deploys all three files. In the blocks, use **Deploy project** wherever they say to deploy, and the problem counter in the status bar wherever they mention the **Lint** counts.
+</details>
 
 ## Self-check
 
 - [ ] The stack is healthy: `docker compose -f stack/docker-compose.yaml ps` shows the orchestration container as `healthy`.
 - [ ] The app log shows four job workers: `trip.bookFlight`, `trip.bookHotel`, `trip.cancelFlight`, `trip.remindApprover`.
-- [ ] The Modeler status bar shows `c8run (local)` with a green tick.
+- [ ] The Deploy view reported `Deployment 'business-trip' succeeded.`, with both forms under **Include additional files**.
 - [ ] Operate lists *Business trip*, version 1.
 
 ## Hints
 
 <details>
-<summary>The connection in the status bar is not green</summary>
+<summary>The deploy fails</summary>
 
-Click `c8run (local)` and check the connection: Target **Camunda 8 Self-Managed**, **Connection URL** `http://localhost:8080/v2`, **Authentication** None. Is the stack running and healthy? Port 8080 must not be taken by another program; see [Troubleshooting](troubleshooting.md).
+Is the stack running and healthy? Check the target: `local` is chosen, **REST Endpoint** under **Connection** reads `http://localhost:8080`, and **Method** under **Authentication** is None. Port 8080 must not be taken by another program; see [Troubleshooting](troubleshooting.md#docker-and-the-stack).
+</details>
+
+<details>
+<summary>The target local is not in the list</summary>
+
+The Modeler finds it in the folder `.camunda` of the workshop, searching from the diagram up to the folder you opened in your IDE. Open the `workshop` folder, not `trip-app` alone.
 </details>
 
 <details>

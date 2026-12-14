@@ -63,12 +63,22 @@ async function pickProcess(page) {
     await page.waitForTimeout(2000);
     await page.getByText('Create new', { exact: true }).click();
     await page.locator('li[role=menuitem]', { hasText: 'Report' }).first().click();
-    await page.locator('.cds--modal-container input[role=combobox]').first().click();
-    await page.getByRole('option', { name: PROCESS }).click();
-    await page.keyboard.press('Escape');
+    const modal = page.locator('.cds--modal-container', { hasText: 'Create new report' });
+    await modal.locator('input[role=combobox]').first().click();
+    // The process list is a multi-select. A click while it still loads gets lost, and the report then has no
+    // data source: tick the process until its checkbox shows it.
+    const option = page.getByRole('option', { name: PROCESS });
+    const ticked = async () => (await option.locator('.cds--checkbox-label').getAttribute('data-contained-checkbox-state')) === 'true';
+    for (let attempt = 1; !(await ticked()); attempt++) {
+      if (attempt > 3) throw new Error(`Could not pick ${PROCESS} for the report`);
+      await option.click();
+      await page.waitForTimeout(1000);
+    }
+    await modal.getByText('Create new report', { exact: true }).click(); // closes the list, keeps the pick
     await page.getByRole('button', { name: 'Blank report' }).click();
     await page.getByRole('link', { name: 'Create report' }).click();
     await page.waitForLoadState('networkidle');
+    await page.getByText(PROCESS, { exact: true }).first().waitFor(); // the new report's data source
     await page.waitForTimeout(1500);
     await page.locator('main input[type=text]').first().fill('Cancelled trips by destination');
     await (await setupDropdown(page, 'View')).click();

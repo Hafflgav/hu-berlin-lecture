@@ -14,8 +14,8 @@ For pairs who finish early. Each extra stands on its own; pick what interests yo
 
 The start form only offers cities the airline knows. A trip that comes from somewhere else, say an old system, can carry any value. Start one from the Modeler:
 
-1. With `business-trip.bpmn` open, click the play icon **Start current diagram** in the status bar at the bottom.
-2. Paste these variables into **Variables** and click **Deploy & run**:
+1. With `business-trip.bpmn` open, go to the **Deploy** view and open its tab **Start Instance**. **Process Definition Key** already says `business-trip`.
+2. Click **...** next to **Payload**, choose `atlantis-trip.json` and click **Start Instance**: the view reports *Process instance started successfully*. The file lies in `.camunda/payloads/` and holds this trip:
 
    ```json
    { "employee": "Alex Example", "department": "Finance", "destination": "Atlantis", "travelClass": "Economy", "nights": 2, "estimatedCosts": 700 }
@@ -86,7 +86,7 @@ The boundary timer on *Approve trip* reminds the approver after 2 days. Nobody w
 
 1. In the Modeler, select the timer event *2 days* on *Approve trip*.
 2. In the properties panel, under **Timer**, **Type** is *Duration*. Change **Value** from `P2D` to `PT1M`, an ISO 8601 duration of one minute. Rename the event to `1 minute`.
-3. Save and deploy the project.
+3. Save and deploy, as in block 3.
 4. Request a trip in Tasklist, and do not approve it.
 
 After one minute, the app logs `Reminder sent: the trip of ... still waits for approval`. In Operate, the trip has passed *Remind approver* and *Approver reminded*, and still waits in *Approve trip*: the timer does not interrupt the task (its circle is dashed). Approve the trip, and it goes on as usual.

@@ -18,11 +18,11 @@ Sorted by where it hurts. Each entry names the symptom first, then the fix. All 
 
 - **`--wait` never ends, or the container is `unhealthy`**
 
-  Look at the log: `docker compose -f stack/docker-compose.yaml logs orchestration --tail 50`. Most often Docker has too little memory. Give it at least 2 GB for the light stack and 6 GB with Optimize in **Docker Desktop > Settings > Resources**. On Windows, Docker Desktop usually runs on WSL 2, and that page has no memory setting: WSL 2 gives Docker half of your RAM, which is enough on a laptop with 8 GB (light stack) or 16 GB (with Optimize). To give it more, put the two lines `[wsl2]` and `memory=6GB` into the file `%UserProfile%\.wslconfig`, run `wsl --shutdown` and start Docker Desktop again. The stack with Optimize needs 2 to 4 minutes to become healthy; that is normal.
+  Look at the log: `docker compose -f stack/docker-compose.yaml logs orchestration --tail 50`. Most often Docker has too little memory: give it more in **Docker Desktop > Settings > Resources**. On Windows, Docker Desktop usually runs on WSL 2, and that page has no memory setting: WSL 2 gives Docker half of your RAM unless the file `%UserProfile%\.wslconfig` says otherwise. Create that file if it is missing (saved as `.wslconfig`, not `.wslconfig.txt`), with the line `[wsl2]` and below it `memory=<n>GB`, where `<n>` is more than half of your RAM. Run `wsl --shutdown` and start Docker Desktop again. The stack with Optimize needs 2 to 4 minutes to become healthy; that is normal.
 
 - **Start over with an empty engine**
 
-  `docker compose -f stack/docker-compose.yaml down -v` deletes all trips and deployments (`-v` removes the data volumes). Start the stack again and deploy the project from the Modeler.
+  `docker compose -f stack/docker-compose.yaml down -v` deletes all trips and deployments (`-v` removes the data volumes). Start the stack again and deploy the process with both forms, as in [block 0](0-setup.md#5-deploy-the-process).
 
 - **Switching between the light stack and the stack with Optimize**
 
@@ -56,17 +56,33 @@ Sorted by where it hurts. Each entry names the symptom first, then the fix. All 
 
 ## Modeler
 
-- **The status bar shows no green connection, or the deploy fails with `Connection refused`**
+- **The `.bpmn` file opens as XML text, or there is no Deploy view**
 
-  Click the connection in the status bar and check it: Target **Camunda 8 Self-Managed**, **Connection URL** `http://localhost:8080/v2`, **Authentication** None. Is the stack running?
+  The BPMN Modeler is missing or disabled: install it as in the [requirements](../README.md#requirements). In VS Code, the Modeler is off in Restricted Mode: if the status bar shows **Restricted Mode**, click it and trust the folder (or run **Workspaces: Manage Workspace Trust** from the Command Palette). Then right-click the file, choose **Open With...** and pick **BPMN Modeler**; the rocket of the Deploy view only shows while a diagram is open. In IntelliJ, the Deploy view is the tab **Deploy** of the tool window **BPMN Modeler**.
+
+- **The deploy fails**
+
+  Is the stack running and healthy? Check the target in the Deploy view: `local` is chosen, **REST Endpoint** reads `http://localhost:8080` (nothing after the port), and **Method** is None. Without a target, the view fills in an address for Camunda 7, which does not work here.
+
+- **The target `local` is not in the list**
+
+  The Modeler reads it from `.camunda/deployment-targets.json`, searching from the diagram's folder up to the folder you opened in your IDE. Open the `workshop` folder, not `trip-app` alone. In VS Code, **Miragon BPMN Modeler: Switch Deployment Target** in the Command Palette reads the file again.
 
 - **The trip has a `FORM_NOT_FOUND` incident at *Approve trip***
 
-  The form was not deployed. That happens if you open `business-trip.bpmn` from somewhere else than `trip-app/src/main/resources/process/`: without `camunda.json` next to it, the Modeler deploys the process alone. Open the file from that folder and deploy the whole project, then click **Retry** on the incident: the task appears in Tasklist with its form.
+  The form is not on the engine, for example after you started over with `down -v`. Deploy again with both forms under **Include additional files**, as in [block 0](0-setup.md#5-deploy-the-process). Then click **Retry** on the incident: the task appears in Tasklist with its form.
 
 - **I saved, but the engine still runs the old model**
 
-  Saving does not deploy. Click the rocket and **Deploy project**; Operate shows the new version number. Trips that already run stay on their version.
+  Saving does not deploy. Click **Deploy** in the Deploy view; Operate shows the new version number. Trips that already run stay on their version.
+
+- **IntelliJ opens a `.form` file as a GUI form, or as plain text**
+
+  IntelliJ's own UI Designer claims files ending in `.form`. You do not need to open the forms: the Modeler previews the linked form when you select *Approve trip*. To read one anyway, right-click it, choose **Override File Type** and pick **JSON**.
+
+- **Desktop Modeler: the connection in the status bar is not green**
+
+  Click the connection and check it: Target **Camunda 8 Self-Managed**, **Connection URL** `http://localhost:8080/v2`, **Authentication** None. Open `business-trip.bpmn` from `trip-app/src/main/resources/process/`: only there does `camunda.json` make **Deploy project** send the two forms along.
 
 ## Tasklist and Operate
 

@@ -1,6 +1,6 @@
 # Block 2: book the hotel
 
-> **Time:** 20 minutes · **Tools:** your IDE, Desktop Modeler, Tasklist, Operate · **Code:** about 10 lines of Java
+> **Tools:** your IDE, the Modeler, Tasklist, Operate · **Code:** about 10 lines of Java
 
 A job worker can answer the engine in three ways, and picking the right one is most of the craft:
 
@@ -119,7 +119,7 @@ The app still runs the old code: the new incident message again starts with `jav
 ./mvnw -pl trip-app antrun:run@catch-up -Dblock=2
 ```
 
-This puts the finished `BookHotelWorker.java` into the app, and the process of block 1 with the form linked. Restart the app. If `business-trip.bpmn` is open in the Modeler, close it without saving and open it again. Did you not deploy version 2 in block 1? Then deploy the project now. Go on with step 5, or with step 6 if you have no trip with an incident from block 1.
+This puts the finished `BookHotelWorker.java` into the app, and the process of block 1 with the form linked. Restart the app. If `business-trip.bpmn` is open in the Modeler, close it without saving and open it again. Did you not deploy version 2 in block 1? Then deploy it now, as in block 1. Go on with step 5, or with step 6 if you have no trip with an incident from block 1.
 
 ## Next
 

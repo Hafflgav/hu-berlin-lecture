@@ -16,7 +16,7 @@ camunda:
     # first seconds after you stop the app can be handed to the stopped app and stay invisible
     # for the job timeout (5 minutes). Over gRPC the engine notices at once that the app is gone.
     prefer-rest-over-grpc: false
-    # You deploy the process from the Desktop Modeler. Set this to true (or start the app with
+    # You deploy the process from the BPMN Modeler in your IDE. Set this to true (or start the app with
     # --camunda.client.deployment.enabled=true) to let the app deploy src/main/resources/process instead.
     deployment:
       enabled: false

@@ -10,7 +10,7 @@ This repo is the guest lecture "From vague wish to running process" (process aut
 - **Placeholders stay visible on the slide** (title "Placeholder: …", body "To be filled in by Thomas: …") and are listed in `README.md`.
 - **`deck/chapter/00-welcome/` has no `section` slide on purpose**: the speaker intro, Miragon and the first Kahoot sit before the first chapter, so the Agenda keeps six chapters with previews.
 - **No code on slides.** The lecture explains job workers without code; code belongs to the workshop.
-- **Photos**: only from Miragon sources, metadata (EXIF/GPS) stripped, no stock photos with strangers. Record every reused slide or asset in the provenance table of `README.md`.
+- **Photos**: only from Miragon sources, metadata (EXIF/GPS) stripped, no stock photos with strangers.
 - The toolkit is the npm package in `node_modules/@miragon/slidev-toolkit/` (the `packages/toolkit/` paths below refer to the template's source repo). There is no `scripts/shot.mjs`: screenshot slides with `npx slidev export deck/slides.md --format png --range <n> --output <dir>`.
 - Kahoot questions live in `kahoot.md`; the `<QuizTime>` links are placeholders until the Kahoots exist.
 

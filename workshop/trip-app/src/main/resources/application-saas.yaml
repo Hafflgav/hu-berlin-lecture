@@ -9,3 +9,7 @@ spring:
 camunda:
   client:
     mode: saas
+    # With SaaS the app deploys the process and its two forms each time it starts: no deployment
+    # target to set up in the IDE. The engine skips files that have not changed.
+    deployment:
+      enabled: true

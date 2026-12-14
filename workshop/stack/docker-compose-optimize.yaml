@@ -1,7 +1,7 @@
-# Camunda 8.10 for the workshop, variant with Optimize (optional, needs about 6 GB for Docker).
+# Camunda 8.10 for the workshop, variant with Optimize (optional).
 #
 # The engine is configured exactly as in docker-compose.yaml (same ports, demo / demo, API without
-# credentials), so the trip app and the Desktop Modeler connect the same way. On top, the engine
+# credentials), so the trip app and the BPMN Modeler connect the same way. On top, the engine
 # exports its records to Elasticsearch, and Optimize reads them from there. Optimize has no basic
 # login: it signs you in through Keycloak, also with demo / demo.
 #

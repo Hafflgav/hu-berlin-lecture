@@ -1,0 +1,11 @@
+{
+  "targets": [
+    {
+      "name": "local",
+      "engine": "c8",
+      "endpoint": "http://localhost:8080",
+      "tenantId": "",
+      "auth": { "type": "none" }
+    }
+  ]
+}

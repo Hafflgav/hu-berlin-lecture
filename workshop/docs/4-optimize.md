@@ -1,6 +1,6 @@
 # Block 4: a month of trips
 
-> **Time:** 14 minutes · **Tools:** Optimize · **Code:** none
+> **Tools:** Optimize · **Code:** none
 
 In the lecture, nobody had an overview: which trips fail, where they wait, and why. One trip in Operate cannot tell you that. A month of trips can, and Optimize shows them in one place.
 
@@ -136,5 +136,5 @@ There is nothing to catch up: this block changes no code and no model. If Optimi
 
 ## Next
 
-- [Extras](extras.md) for the time that is left.
+- [Extras](extras.md), if you want more.
 - After the debrief: [what the generator builds in](../traffic-generator/PATTERNS.md).
