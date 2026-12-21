@@ -9,7 +9,7 @@ note **Idea:** remind after two days, deputy decides after five [65, 80.5] (colo
 event Trip requested [65, 190]
 actor Traveller [65, 262.5] (id actor_traveller) (on Trip requested)
 event Trip approved [209, 190]
-note Pivotal Event [209, 145] (color #1D1D1D) (size 120x22) (align center middle) (on Trip approved)
+note Pivotal event [209, 145] (color #1D1D1D) (size 120x22) (align center middle) (on Trip approved)
 hotspot Line manager away. Who approves? [209, 80.5] (on Trip approved)
 event Trip rejected [209, 288]
 event Flight booked [365, 190]
@@ -18,11 +18,11 @@ event Hotel booked [509, 190]
 hotspot Hotel full, flight paid. Who cancels? [509, 80.5] (on Hotel booked)
 event Hotel booking failed [509, 288]
 event Trip completed [653, 190]
-note Pivotal Event [653, 145] (color #1D1D1D) (size 120x22) (align center middle) (on Trip completed)
+note Pivotal event [653, 145] (color #1D1D1D) (size 120x22) (align center middle) (on Trip completed)
 event Flight cancelled [653, 288]
 event Expense report submitted [809, 190]
 actor Traveller [809, 262.5] (id actor_traveller_3) (on Expense report submitted)
 hotspot Why does reimbursement take so long? [809, 80.5] (on Expense report submitted)
 event Expenses reimbursed [953, 190]
-note Pivotal Event [953, 145] (color #1D1D1D) (size 120x22) (align center middle) (on Expenses reimbursed)
+note Pivotal event [953, 145] (color #1D1D1D) (size 120x22) (align center middle) (on Expenses reimbursed)
 actor Finance [953, 262.5] (on Expenses reimbursed)

@@ -1,14 +1,15 @@
 ---
 id: s-9bc476a9
 layout: person
-name: Thomas Heinrichs
-role: Growth & Smart Automation Lead · Miragon
-photo: /resources/00-welcome/thomas-heinrichs.jpg
+title: Hi, I'm **Thomas**
 eyebrow: Your speaker today
 accent: blue
+speakers:
+  - name: Thomas Heinrichs
+    role: Growth & Smart Automation Lead · Miragon
+    photo: /resources/00-welcome/thomas-heinrichs.jpg
+    bio: I lead the Solution Architecture squad at Miragon in Augsburg, train teams and speak at BPM events. I'm also a Camunda Champion.
 ---
-
-I lead the Solution Architecture squad at Miragon in Augsburg. Camunda Champion, trainer and speaker in the DACH BPM community.
 
 ---
 id: s-ebd4dd1d
@@ -21,12 +22,12 @@ imageAlt: A Miragon colleague in a green sweater leads a workshop and holds up a
 side: right
 ---
 
-We speed up process automation by building the know-how **inside the team**, not a dependency on us.
+We speed up process automation by building the know-how **in our clients' teams**, so they don't depend on us.
 
 - Solution architecture and socio-technical analysis
-- AI-supported process automation, open to any technology
+- AI-supported automation, open to any technology
 - Platform engineering for process engines
-- Our own tooling that speeds up delivery
+- Our own tools, one of which you will use today
 
 ---
 id: s-61543049
@@ -38,9 +39,9 @@ accent: blue
 
 <CardGrid cols="3">
 
-<MediaCard title="Training and workshops" image="/resources/00-welcome/trainings.jpg" image-alt="A laptop on a training table, a hand on the keyboard, a notebook and a pen beside it" image-fit="crop" accent="blue">Hands-on training in BPMN, process engines and discovery.</MediaCard>
+<MediaCard title="Training and workshops" image="/resources/00-welcome/trainings.jpg" image-alt="A laptop on a training table, a hand on the keyboard, a notebook and a pen beside it" image-fit="crop" accent="blue">We teach BPMN, process engines and discovery, hands-on.</MediaCard>
 
-<MediaCard title="Consulting" image="/resources/00-welcome/consulting.jpg" image-alt="Two people seen from behind follow a presentation on a large screen" image-fit="crop" accent="blue-mid">From process discovery to architecture and tool choice.</MediaCard>
+<MediaCard title="Consulting" image="/resources/00-welcome/consulting.jpg" image-alt="Two people seen from behind follow a presentation on a large screen" image-fit="crop" accent="blue-mid">We start with the problem, then help the team choose architecture and tools.</MediaCard>
 
 <MediaCard title="Professional services" image="/resources/00-welcome/services.jpg" image-alt="Two laptops side by side, one showing a BPMN model in the browser and one a development environment, hands on the keyboard" image-fit="crop" accent="blue">We build and run process platforms with the team that owns them.</MediaCard>
 

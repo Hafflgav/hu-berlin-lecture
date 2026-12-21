@@ -20,7 +20,7 @@ eyebrow: 01 · Project start
 accent: blue
 ---
 
-In our projects, it usually starts with one of these sentences.
+Which one you hear depends on who you ask.
 
 <CardGrid cols="2">
 
@@ -30,7 +30,7 @@ In our projects, it usually starts with one of these sentences.
 
 <Card title="IT" accent="blue" icon="i-lucide-server">“Data model first, then we can talk about the process.”</Card>
 
-<Card title="Case worker" accent="blue-mid" icon="i-lucide-clipboard-list">“We've always done it this way.”</Card>
+<Card title="Case workers" accent="blue-mid" icon="i-lucide-clipboard-list">“We've always done it this way.”</Card>
 
 </CardGrid>
 
@@ -54,13 +54,13 @@ tabs:
 
 <Bpmn bpmnFilePath="/resources/01-project-start/trip-traveller.bpmn" role="img" aria-label="The traveller's view of the business trip as BPMN: a few steps in a straight line, without loops"></Bpmn>
 
-<Bpmn bpmnFilePath="/resources/01-project-start/trip-travel-office.bpmn" role="img" aria-label="The travel office's view as BPMN: requests are typed up, checked and sent back when details are missing"></Bpmn>
+<Bpmn bpmnFilePath="/resources/01-project-start/trip-travel-office.bpmn" role="img" aria-label="The travel office's view as BPMN: approved requests are typed up, missing details are asked for, then flight and hotel are booked"></Bpmn>
 
 <Bpmn bpmnFilePath="/resources/01-project-start/trip-it.bpmn" role="img" aria-label="The IT view as BPMN: an inbox, a spreadsheet and a timer that marks weeks passing"></Bpmn>
 
 ::lead::
 
-Every department has documented the process, just each in its own way.
+All three describe the same process. None of them shows all of it.
 
 ---
 id: s-070266ba
@@ -76,14 +76,14 @@ height: 22rem
 ---
 
 - Many people, no big picture
-- Legacy without interfaces
+- Old systems without an API
 - Excel and email as glue
 - No one can track a request
 
 ---
 id: s-6c578bc6
 layout: compare
-title: What AI changes, and what stays
+title: Can't we just use AI for this?
 eyebrow: 01 · Project start
 accent: blue
 leftTitle: What AI changes
@@ -96,15 +96,15 @@ AI changes the tools. **The organizational work remains.**
 
 - Receipts and emails become data
 - More steps can be automated
-- Drafts come fast, wrong ones too
-- Results become probabilistic
+- Drafts come fast but can be wrong
+- Some results become probabilistic
 
 ::right::
 
 - A goal and an accountable owner
 - A process worth automating
 - Shared understanding of the work
-- Review of what AI produces
+- Someone who checks the result
 
 ---
 id: s-a034789e
