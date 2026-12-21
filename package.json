@@ -21,15 +21,15 @@
     "verify:source": "SLIDEV_PROFILE=none slidev-validator"
   },
   "dependencies": {
-    "@miragon/slidev-toolkit": "2.10.0",
-    "@miragon/slidev-speaker-profiles": "0.3.6",
-    "@slidev/cli": "53.2.1",
-    "slidev-addon-diagram-js": "2.18.0",
-    "vue": "3.5.46"
+    "@miragon/slidev-speaker-profiles": "0.3.7",
+    "@miragon/slidev-toolkit": "2.16.0",
+    "@slidev/cli": "53.5.2",
+    "slidev-addon-diagram-js": "2.19.2",
+    "vue": "3.5.48"
   },
   "devDependencies": {
-    "@miragon/slidev-validator": "0.10.0",
-    "portless": "0.18.1"
+    "@miragon/slidev-validator": "0.11.2",
+    "portless": "0.19.0"
   },
   "overrides": {
     "magic-string@1.4.3": "1.4.2"
