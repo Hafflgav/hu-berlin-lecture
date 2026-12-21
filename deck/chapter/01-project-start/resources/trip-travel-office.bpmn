@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Definitions_TripTravelOffice" targetNamespace="http://bpmn.io/schema/bpmn">
   <bpmn:process id="trip-travel-office" name="Business trip: travel office view" isExecutable="false">
-    <bpmn:startEvent id="StartEvent_ApprovedRequest" name="Approved request&#10;by email">
+    <bpmn:startEvent id="StartEvent_ApprovedRequest" name="Approval email&#10;received">
       <bpmn:outgoing>Flow_RequestToTypeUp</bpmn:outgoing>
       <bpmn:messageEventDefinition id="MessageEventDefinition_ApprovedRequest" />
     </bpmn:startEvent>

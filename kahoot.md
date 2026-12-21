@@ -5,7 +5,7 @@ Two Kahoots for the theory part of "From vague wish to running process". Neither
 ## How Thomas uses them
 
 - **Kahoot 1, "What do you bring?"**, runs right after the Miragon intro (slide "Before we start" in 00-welcome). It is a poll without points. Thomas reads the answers live and tailors the workshop after the break: how much code to show, how much BPMN to recap and how much engine background to give.
-- **Kahoot 2, "Process engine, yes or no?"**, opens the wrap-up (slide "Your turn" in 05-wrap-up). Six cases from practice, each answered with "Yes, a process engine" or "No, something simpler". The next slide, "The answers", walks through the same six cases with their reasons, so its table and this file must stay in sync.
+- **Kahoot 2, "Process engine, yes or no?"**, opens the wrap-up (slide "Your turn" in 05-wrap-up). Six typical cases, each answered with "Yes, a process engine" or "No, something simpler". The next slide, "The answers", walks through the same six cases with their reasons, so its table and this file must stay in sync.
 - Thomas starts both from a second browser tab and shares the Kahoot host screen in the call. The students join at kahoot.it with their phones.
 - Once a Kahoot exists, replace the placeholder link `https://create.kahoot.it/` in the `href` of its quiz slide with the real start link.
 
@@ -27,7 +27,7 @@ The Poll question type may need a paid Kahoot plan. Fallback if the account has 
 
 ### Question 1
 
-Have you written code before?
+Do you write code?
 
 - Regularly
 - A little
@@ -37,7 +37,7 @@ Why: Tells Thomas how much code the workshop can assume.
 
 ### Question 2
 
-Have you used BPMN outside of your courses?
+Have you used BPMN outside your courses?
 
 - Yes
 - No
@@ -48,8 +48,8 @@ Why: Tells Thomas whether to recap the basics or go straight to executable model
 
 Have you ever worked with a process engine?
 
-- Camunda
-- Another one
+- Yes, Camunda
+- Yes, another one
 - Not yet
 
 Why: Tells Thomas how much engine background to give before the Camunda 8 workshop.
@@ -63,12 +63,12 @@ Why: Tells Thomas how much engine background to give before the Camunda 8 worksh
 
 ### Question 1
 
-A loan application needs a review, a credit check and weeks of waiting for documents. Process engine?
+A loan application goes through a review, a credit check and weeks of waiting for documents. Process engine?
 
 - Yes, a process engine (correct)
 - No, something simpler
 
-Why: People, deadlines, audit trail. The case runs for weeks and waits for decisions.
+Why: It waits for people and documents. That takes weeks, and the bank needs an audit trail.
 
 ### Question 2
 
@@ -77,7 +77,7 @@ Every night, a database table is exported to a file. Process engine?
 - Yes, a process engine
 - No, something simpler (correct)
 
-Why: A script or batch job. No people, no waiting, nothing to undo.
+Why: A script or batch job is enough. It never waits for anyone, and there is nothing to undo.
 
 ### Question 3
 
@@ -95,16 +95,16 @@ A web form sends a single confirmation email when someone submits it. Process en
 - Yes, a process engine
 - No, something simpler (correct)
 
-Why: Short, one system. Nothing to wait for, nothing to undo.
+Why: One step, nothing to wait for. The web app sends the email itself.
 
 ### Question 5
 
-Leave requests are already covered by the HR software you use. Process engine?
+The HR software you use already handles leave requests. Process engine?
 
 - Yes, a process engine
 - No, something simpler (correct)
 
-Why: Standard product covers it. A generic subdomain: buy it, don't build it.
+Why: A standard product covers it. Leave requests are a generic subdomain, the same in most companies.
 
 ### Question 6
 
@@ -113,6 +113,6 @@ An insurance claim waits for an external assessor, with deadlines and reminders.
 - Yes, a process engine (correct)
 - No, something simpler
 
-Why: Timers, escalation, outside party. The engine reminds and escalates when a deadline passes.
+Why: It needs reminders and escalation. The engine's timers trigger both when the assessor misses a deadline.
 
-Optional: the question to drop if time runs short. Then also remove its row from "The answers" and set `questions="5"` on the quiz slide and change "Six cases" to "Five cases" in its text.
+Optional: the question to drop if time runs short. Then also remove its row from "The answers" and set `questions="5"` on the quiz slide and change "Six typical cases" to "Five typical cases" in its text.

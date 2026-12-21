@@ -15,14 +15,14 @@ Discover the process together before anyone builds it.
 ---
 id: s-0d8fa76f
 layout: excalidraw
-title: From wish to candidate
+title: Our path through discovery
 eyebrow: 03 · Discovery
 accent: blue
 diagram: resources/03-discovery/discovery-path.excalidraw.svg
 alt: "The discovery path from left to right: a vague wish leads to Strategic DDD with three bounded contexts, then to a Big Picture Event Storming board, and one cluster of that board is zoomed into a t.BPM process model that yields automation candidates."
 ---
 
-In our projects, three methods turn a **vague wish** into processes worth automating.
+Three methods take you from a **vague wish** to processes worth automating.
 
 ---
 id: s-70b4cbba
@@ -32,10 +32,10 @@ eyebrow: 03 · Discovery
 accent: blue
 ---
 
-Pure documentation has the **shortest half-life** in process management.
+Many process models are made like this, and they **go out of date** fast.
 
 - Someone shares a screen and types into the tool
-- Everyone else watches, few join in
+- Most people watch, a few join in
 - One loud voice describes most of the process
 - The model differs from how the work really runs
 
@@ -50,10 +50,10 @@ accent: blue
 
 ::left::
 
-**Interview and tool**
+**Interview plus modelling tool**
 
 - One person models, others dictate
-- Changes cost clicks and courage
+- To change something, you interrupt
 - The modeller owns the model
 
 ::right::
@@ -61,12 +61,12 @@ accent: blue
 **Collaborative workshop**
 
 - Everyone models together
-- A correction is moving a card
+- To change something, you move a card
 - The team owns the model
 
 ::legend::
 
-Lübbe and Weske (HPI, CAiSE 2011) compared one-to-one sessions: tangible models brought more reflection and corrections than interviews. Groups were not tested.
+Luebbe & Weske (HPI, CAiSE 2011) compared one-to-one sessions: with tangible models, people reviewed and corrected more than in an interview. Groups were not tested.
 
 ---
 id: s-578086cd
@@ -87,13 +87,13 @@ eyebrow: 03 · Discovery
 accent: blue
 ---
 
-**A shared language comes first.**
+The prototype was close, but the business did not **recognize it**.
 
 <StepList>
 <Step label="No direct line">business and IT never talked to each other</Step>
 <Step label="Specification">IT built a prototype from the written spec</Step>
-<Step label="Joint workshop">the process logic turned out almost identical</Step>
-<Step label="Different words">“Check application” was “Pre-entry” in daily work</Step>
+<Step label="Joint workshop">the real process had almost the same logic as the prototype</Step>
+<Step label="Different words">the prototype said “Check application”, the business “Pre-entry”</Step>
 </StepList>
 
 ---
@@ -116,11 +116,11 @@ eyebrow: 03 · Discovery
 accent: blue
 ---
 
-After Eric Evans (2003): a **ubiquitous language** is the one language business and IT share, in every conversation, in the model and in the software.
+In a **ubiquitous language** (Eric Evans, 2003), business and IT use the same words: in conversation, in the model and in the software.
 
 <CardGrid cols="3">
 
-<Card title="Shared" accent="blue" icon="i-lucide-messages-square">Business and IT use the same words. At the insurer, they did not.</Card>
+<Card title="Shared" accent="blue" icon="i-lucide-messages-square">Business and IT agree on one word per concept. The insurer had two.</Card>
 
 <Card title="Precise" accent="blue-mid" icon="i-lucide-crosshair">Every term has exactly one meaning, and everyone uses it that way.</Card>
 
@@ -136,12 +136,12 @@ eyebrow: 03 · Discovery
 accent: blue
 ---
 
-A **bounded context** is a part of the model with its own purpose, where every word has exactly one meaning.
+A **bounded context** is where one model applies and every word has one meaning.
 
 | Word | Trip approval | Booking and travel | Expense reimbursement |
 |---|---|---|---|
-| **Trip** | A request to decide | An itinerary to book | A stack of receipts |
-| **Approved** | The line manager said yes | Does not occur | Receipts accepted |
+| **Trip** | A request to decide on | An itinerary to book | A stack of receipts |
+| **Approved** | The line manager said yes | Not used here | Receipts accepted |
 | **Cost** | An estimate | The booked price | Money paid back |
 
 **Where a word changes its meaning, you have found a context boundary.**
@@ -154,7 +154,7 @@ eyebrow: 03 · Discovery
 accent: blue
 ---
 
-Not every part of the business deserves custom software.
+A business has three kinds of subdomain. Not all deserve custom software.
 
 <CardGrid cols="3">
 
@@ -168,7 +168,7 @@ Business trip: nobody's core, unless you sell travel.
 
 <Card title="Supporting" accent="blue-mid" icon="i-lucide-wrench">
 
-Needed, but no edge. **Build lean or adapt.**
+You need it, but it wins no customers. **Build lean or adapt.**
 
 Business trip: the approval with your own rules.
 
@@ -184,7 +184,7 @@ Business trip: booking and accounting.
 
 </CardGrid>
 
-For the business trip, that means **your own process model on an off-the-shelf engine.**
+For the business trip, use **your own process model on an off-the-shelf engine.**
 
 ---
 id: s-b919797d
@@ -201,18 +201,18 @@ The whole story on one wall.
 ---
 id: s-9f0a92a3
 layout: content-image
-title: One wall, all voices
+title: Start with the events
 eyebrow: 03 · Discovery
 accent: blue
 image: /resources/03-discovery/es-wall.jpg
 imageAlt: "A workshop participant, seen from behind, reads orange event sticky notes on a window."
 ---
 
-People rarely argue about “Trip approved”, but at length about “Trip approval”.
+People rarely argue about “Trip approved”: it either happened or it did not.
 
 - Events on orange stickies, along one timeline
-- Everyone writes, nobody holds the pen alone
-- A dispute becomes a hotspot, not a debate
+- Everyone has a pen and writes at the same time
+- A dispute gets a pink hotspot, and you move on
 - Invented by Alberto Brandolini in 2013
 
 ---
@@ -225,7 +225,7 @@ accent: blue
 
 <SplitView ratio="1/2">
 <template #visual>
-<Figure src="resources/03-discovery/es-floor.jpg" alt="About twenty orange event sticky notes with handwritten events, scattered on a wooden floor." max-height="290px" caption="Phase 1: no order yet."></Figure>
+<Figure src="resources/03-discovery/es-floor.jpg" alt="About twenty orange event sticky notes with handwritten events, scattered on a wooden floor." max-height="290px" caption="After step 1: no order yet."></Figure>
 </template>
 
 <StepList>
@@ -233,7 +233,7 @@ accent: blue
 <Step label="Timeline">sort them, mark the pivotal events</Step>
 <Step label="People and systems">who acts, what they use</Step>
 <Step label="Hotspots and ideas">name problems and fixes</Step>
-<Step label="Bounded contexts">cut where words change meaning</Step>
+<Step label="Bounded contexts">cut where meanings change</Step>
 </StepList>
 
 </SplitView>
@@ -244,14 +244,14 @@ layout: bpmn
 title: The business trip as a Big Picture
 eyebrow: 03 · Discovery
 accent: blue
-diagramAlt: "Big Picture Event Storming board of the business trip: ten domain events on a timeline, split by dashed lines into the contexts Trip approval, Booking and travel and Expense reimbursement, with the pivotal events Trip approved, Trip completed and Expenses reimbursed, three hotspots, an idea, four actors and the alternative events Trip rejected, Hotel booking failed and Flight cancelled."
+diagramAlt: "Big Picture Event Storming board of the business trip: ten domain events on a timeline, split by dashed lines into the contexts Trip approval, Booking and travel and Expense reimbursement, with the pivotal events Trip approved, Trip completed and Expenses reimbursed, three hotspots, an idea, the actors Traveller, Travel office and Finance, and the alternative events Trip rejected, Hotel booking failed and Flight cancelled."
 ---
 
 <EventStorming eventStormingFilePath="/resources/03-discovery/business-trip.storm" :typeCaptions="false"></EventStorming>
 
 ::caption::
 
-Three contexts, three pivotal events and hotspots like “Hotel full, flight paid. Who cancels?”
+Each context ends with a pivotal event. Hotspots mark open questions, like “Hotel full, flight paid. Who cancels?”
 
 ---
 id: s-218447e0
@@ -261,7 +261,7 @@ eyebrow: 03 · Discovery
 accent: blue
 ---
 
-Look at the policies around a hotspot, like “When the trip is approved, book the flight.” Read each aloud and ask: **how does it know?**
+Write the steps around a hotspot as when-then rules (policies): “When the trip is approved, book the flight.” Then ask: **how does the system know?**
 
 <CardGrid cols="4">
 
@@ -275,7 +275,7 @@ Look at the policies around a hotspot, like “When the trip is approved, book t
 
 </CardGrid>
 
-**If the answer needs memory, you found a process for an engine.**
+**If the answer needs memory, the process is a candidate for an engine.**
 
 ---
 id: s-f3361a75
@@ -287,7 +287,7 @@ accent: blue
 
 # **t.BPM**: BPMN you can touch
 
-One process in depth, around a table.
+Tangible business process modelling: one process, in depth.
 
 ---
 id: s-475c4fef
@@ -297,7 +297,7 @@ eyebrow: 03 · Discovery
 accent: blue
 ---
 
-<Figure src="resources/03-discovery/tbpm-table.jpg" alt="Overhead view of a table covered with yellow t.BPM tiles, round events, task cards, diamond gateways and arrows, plus pink notes, markers and a buzzer." max-height="300px" caption="Four card types: activity, event, gateway, document. The physical model **is** the shared language."></Figure>
+<Figure src="resources/03-discovery/tbpm-table.jpg" alt="Overhead view of a table covered with yellow t.BPM tiles, round events, task cards, diamond gateways and arrows, plus pink notes, markers and a buzzer." max-height="300px" caption="Four card types: activity, event, gateway, document. If two people disagree, they point at **the same card**."></Figure>
 
 ---
 id: s-a63b7f48
@@ -307,7 +307,7 @@ eyebrow: 03 · Discovery
 accent: blue
 ---
 
-The example: building a house, from “Plot acquired” to “Moved in”.
+The process in the photos: building a house, from “Plot acquired” to “Moved in”.
 
 <CardGrid cols="4">
 
@@ -315,9 +315,9 @@ The example: building a house, from “Plot acquired” to “Moved in”.
 
 <MediaCard title="2 Approach" image="/resources/03-discovery/tbpm-phase-2.jpg" image-alt="A row of four task tiles between the start and the end event." image-fit="contain" accent="blue-mid">Lay out only the happy path. Exceptions wait.</MediaCard>
 
-<MediaCard title="3 Enrich" image="/resources/03-discovery/tbpm-phase-3.jpg" image-alt="The model enriched with gateways, document tiles and role notes." image-fit="contain" accent="blue">Add roles, documents and exceptions. Cards stay movable.</MediaCard>
+<MediaCard title="3 Enrich" image="/resources/03-discovery/tbpm-phase-3.jpg" image-alt="The model enriched with gateways, document tiles and role notes." image-fit="contain" accent="blue">Add roles, documents and exceptions. You can still move every card.</MediaCard>
 
-<MediaCard title="4 Validate" image="/resources/03-discovery/tbpm-phase-4.jpg" image-alt="The finished model on the table, with a toy figure as the token." image-fit="contain" accent="blue-mid">Play it through with a token. Hidden knowledge surfaces.</MediaCard>
+<MediaCard title="4 Validate" image="/resources/03-discovery/tbpm-phase-4.jpg" image-alt="The finished model on the table, with a toy figure as the token." image-fit="contain" accent="blue-mid">Play it through with a token. Missing steps turn up here.</MediaCard>
 
 </CardGrid>
 
@@ -329,14 +329,14 @@ eyebrow: 03 · Discovery
 accent: blue
 ---
 
-Only automate a validated process. **Unchecked models become wrong software.**
+Only automate a validated process. **A wrong model becomes wrong software.**
 
 | On the table | In BPMN | In the trip |
 |---|---|---|
 | Activity card | Task | Approve trip |
 | Event card | Start, intermediate or end event | Trip requested |
 | Gateway card | Exclusive or parallel gateway | Approved? |
-| Document card | Data object | Travel request |
+| Document card | Data object | Travel request form |
 | Role | Lane | Travel office |
 | Outside party | Pool | Hotel |
 
@@ -354,7 +354,7 @@ We combine them: each one answers a different question.
 |---|---|---|
 | What happens end to end? | Big Picture Event Storming | Timeline, hotspots |
 | Who does what in one process? | t.BPM workshop | A validated model |
-| What does one expert know? | Interview | Depth, one view |
+| What does one expert know? | Interview | One view, in depth |
 | What happened in real cases? | Documents, event logs | Facts, not reasons |
 
 **One person typing while the others watch is still an interview.**
@@ -367,7 +367,7 @@ eyebrow: 03 · Discovery
 accent: blue
 ---
 
-Discovery ends with three results.
+With these three, you can decide what to automate.
 
 <CardGrid cols="3">
 

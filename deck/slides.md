@@ -67,6 +67,6 @@ eyebrow: Thank you
 contact: hello@miragon.io
 ---
 
-# First understand, then **build**.
+# Understand the process before you **automate** it.
 
-Thanks for joining.
+Write to us if a question comes up later.

@@ -20,7 +20,7 @@ eyebrow: 05 · Wrap-up
 accent: blue
 ---
 
-<QuizTime name="Process engine, yes or no?" href="https://create.kahoot.it/" join="https://kahoot.it" kicker="Kahoot quiz" questions="6">Six cases from practice. Kahoot link: placeholder.</QuizTime>
+<QuizTime name="Process engine, yes or no?" href="https://create.kahoot.it/" join="https://kahoot.it" kicker="Kahoot quiz" questions="6">Six typical cases. Kahoot link: placeholder.</QuizTime>
 
 ---
 id: s-4eb97d25
@@ -32,12 +32,12 @@ accent: blue
 
 | Case | Engine? | Why |
 |---|:--:|---|
-| Loan application over weeks | **Yes** | People, deadlines, audit trail |
-| Nightly table export | **No** | A script or batch job |
+| Loan application that takes weeks | **Yes** | It waits for people and documents |
+| Nightly table export | **No** | A script or batch job is enough |
 | Order fails at payment | **Yes** | Undo across services (saga) |
-| Web form that sends one email | **No** | Short, one system |
-| Leave request in HR software | **No** | Standard product covers it |
-| Insurance claim with assessor | **Yes** | Timers, escalation, outside party |
+| Web form that sends one email | **No** | One step, nothing to wait for |
+| Leave request in HR software | **No** | A standard product covers it |
+| Insurance claim with an assessor | **Yes** | It needs reminders and escalation |
 
 ---
 id: s-08ce6ae3
@@ -48,10 +48,10 @@ accent: blue
 ---
 
 <StepList>
-<Step label="Socio-technical">every automation also changes people and roles, so bring every perspective in early</Step>
-<Step label="Discover together">Event Storming for the big picture, t.BPM for the process</Step>
-<Step label="An engine when it pays off">the work is long-running, waits for people or events, spans systems and must be traceable</Step>
-<Step label="The model is the contract">business reads the BPMN, developers build against it, the engine runs it</Step>
+<Step label="Socio-technical">automation changes how people work, so involve them early</Step>
+<Step label="Discover together">Event Storming for the big picture, t.BPM for one process</Step>
+<Step label="An engine when it pays off">the work waits, spans systems or needs an undo</Step>
+<Step label="The model is the contract">business, developers and the engine share one BPMN file</Step>
 </StepList>
 
 ---
@@ -63,7 +63,7 @@ accent: blue
 
 # What **questions** do you have?
 
-Unmute, or type it in the chat.
+Unmute or write in the chat.
 
 ---
 id: s-2d317e22
@@ -74,4 +74,4 @@ accent: blue
 
 # Ready to **run** it yourself?
 
-10-minute break. Then: workshop with Camunda 8.
+10-minute break, then you automate the business trip with Camunda 8.
