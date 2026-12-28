@@ -38,6 +38,7 @@ When presenting: press `p` for presenter mode and `o` for the overview. Keep the
 | `deck/slides.md` | Entry: headmatter, cover, one import per chapter, closing |
 | `deck/chapter/NN-name/` | One folder per chapter: `NN-name.md` (the slides) and `resources/` (photos, diagrams, BPMN, Event Storming board) |
 | `kahoot.md` | The Kahoot questions as plain lists, ready to be created via MCP |
+| `.miragon/qr-codes.yaml` | The QR code on the closing slide: where it leads and where the images are |
 | `workshop/` | The Camunda 8 workshop: block pages, local stack, trip app, traffic generator, solutions ([README](workshop/README.md)) |
 | `CLAUDE.md` | Rules for working on this deck with Claude Code (deck-specific rules first) |
 | `slidev-validator.config.mjs` | Configuration of the brand checks (`npm run verify`) |

@@ -1,0 +1,10 @@
+# miragon-brand/qr-code: re-render with qr.mjs, never edit the SVG or PNG by hand.
+# All QR codes of this repo. "out" is relative to the repo, without extension.
+skillVersion: 1.35.0
+defaults:
+  modules: blau
+codes:
+  - id: linkedin
+    url: https://www.linkedin.com/in/thomas-heinrichs-907b0015a
+    out: deck/chapter/00-welcome/resources/linkedin-qr
+    background: weiss # sits on the coloured closing slide

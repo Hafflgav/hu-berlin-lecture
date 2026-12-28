@@ -53,9 +53,17 @@ src: ./chapter/06-workshop/06-workshop.md
 id: s-ce073f0c
 layout: closing
 eyebrow: Thank you
-contact: hello@miragon.io
 ---
+
+<SplitView ratio="1/2.1" reverse>
+<template #visual>
+<DiagramFrame padding="compact">
+<Figure src="/resources/00-welcome/linkedin-qr.png" alt="QR code that opens the LinkedIn profile of Thomas Heinrichs" caption="**Connect on LinkedIn**"></Figure>
+</DiagramFrame>
+</template>
 
 # Understand the process before you **automate** it.
 
-Write to us if a question comes up later.
+Questions later? Write to me: [thomas.heinrichs@miragon.io](mailto:thomas.heinrichs@miragon.io)
+
+</SplitView>
