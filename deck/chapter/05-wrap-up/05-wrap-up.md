@@ -67,14 +67,3 @@ kicker: Over to you
 
 <Chip icon="i-lucide-mic">Unmute and ask</Chip>
 <Chip icon="i-lucide-message-square-text">Write in the chat</Chip>
-
----
-id: s-2d317e22
-layout: hero
-eyebrow: 05 · Wrap-up
-accent: blue
----
-
-# Ready to **run** it yourself?
-
-10-minute break, then you automate the business trip with Camunda 8.

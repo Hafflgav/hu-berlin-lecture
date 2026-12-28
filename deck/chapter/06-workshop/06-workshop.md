@@ -10,7 +10,7 @@ accent: blue
 
 # Workshop: automating a process with **Camunda 8**
 
-The same business trip, now in your hands.
+10-minute break, then you run the business trip yourself.
 
 ---
 id: s-f4755297
