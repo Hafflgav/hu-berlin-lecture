@@ -406,6 +406,16 @@ With these three, you can decide what to automate.
 </CardGrid>
 
 ---
+id: s-8bd6b88e
+layout: content
+title: "Your turn: discovery"
+eyebrow: 03 · Discovery
+accent: blue
+---
+
+<QuizTime name="How do you discover a process?" href="https://create.kahoot.it/" join="https://kahoot.it" kicker="Kahoot quiz" questions="6">Six questions on Event Storming and t.BPM. Kahoot link: placeholder.</QuizTime>
+
+---
 id: s-49fd4397
 layout: hero
 eyebrow: 03 · Discovery

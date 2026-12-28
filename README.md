@@ -12,9 +12,9 @@ The lecture runs remotely via MS Teams, in three parts:
 | Break | |
 | Workshop: automating a process with Camunda 8 | `workshop/` |
 
-The audience: about 20 to 25 master's students who know BPMN and bring different amounts of coding experience. The theory part therefore keeps the core simple, shows Event Storming and t.BPM with real photos instead of doing them live, and uses a Kahoot to make joining in easy.
+The audience: about 20 to 25 master's students who know BPMN and bring different amounts of coding experience. The theory part therefore keeps the core simple, shows Event Storming and t.BPM with real photos instead of doing them live, and uses two Kahoots to make joining in easy.
 
-This is the **first draft** of the theory deck. The Kahoot link and the workshop introduction are visible placeholders on the slides (see [Placeholders](#placeholders)).
+This is the **first draft** of the theory deck. The Kahoot links and the workshop introduction are visible placeholders on the slides (see [Placeholders](#placeholders)).
 
 ## Run and present
 
@@ -29,7 +29,7 @@ npm run verify:ci  # brand and layout checks per slide (starts its own Slidev an
 npm run export     # local PDF, one page per click step
 ```
 
-When presenting: press `p` for presenter mode and `o` for the overview. Keep the Kahoot host screen in a second tab; the quiz slide says when to switch.
+When presenting: press `p` for presenter mode and `o` for the overview. Keep the Kahoot host screen in a second tab; the two quiz slides say when to switch.
 
 ## Repository layout
 
@@ -52,7 +52,7 @@ The design system is the npm package `@miragon/slidev-toolkit`; the deck only fi
 | 00 | Welcome: speaker, Miragon, Agenda | 4 | |
 | 01 | How automation projects usually start | 5 | |
 | 02 | We automate in socio-technical systems | 7 | |
-| 03 | From vague requirements to concrete processes (goals, Big Picture Event Storming, t.BPM, feature map) | 23 | Insurance story |
+| 03 | From vague requirements to concrete processes (goals, Big Picture Event Storming, t.BPM, feature map) | 24 | Insurance story; Kahoot "How do you discover a process?" |
 | 04 | When a process engine pays off (the core), and what AI changes | 14 | Token demo; Camunda 8 demo (the finished trip from [`workshop/`](workshop/README.md)) |
 | 05 | Wrap-up: Kahoot, takeaways, questions, break | 6 | Kahoot "Process engine, yes or no?" |
 | | Break | | |
@@ -76,5 +76,6 @@ Visible on the slides, so nothing incomplete goes unnoticed in a rehearsal.
 
 | Slide | What is missing |
 |---|---|
-| 05, "Your turn" | The Kahoot link: `href` points to `https://create.kahoot.it/` until the Kahoot exists |
+| 03, "Your turn: discovery" | The link of Kahoot 1: `href` points to `https://create.kahoot.it/` until the Kahoot exists |
+| 05, "Your turn" | The same for Kahoot 2 |
 | 06, "Workshop" | The slides that introduce the workshop. The exercise itself is ready in [`workshop/`](workshop/README.md) |

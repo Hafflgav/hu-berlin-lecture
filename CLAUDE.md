@@ -13,7 +13,7 @@ This repo is the guest lecture "From vague wish to running process" (process aut
 - **No code on slides.** The lecture explains job workers without code; code belongs to the workshop.
 - **Photos**: only from Miragon sources, metadata (EXIF/GPS) stripped, no stock photos with strangers. Two exceptions, both credited in `README.md`: the public domain coal mine photo in chapter 02 and the CC0 photo of the frustrated man at a laptop in chapter 03, which Thomas asked for.
 - The toolkit is the npm package in `node_modules/@miragon/slidev-toolkit/` (the `packages/toolkit/` paths below refer to the template's source repo). There is no `scripts/shot.mjs`: screenshot slides with `npx slidev export deck/slides.md --format png --range <n> --output <dir>`.
-- Kahoot questions live in `kahoot.md`; the `<QuizTime>` link is a placeholder until the Kahoot exists.
+- Kahoot questions live in `kahoot.md`; the `<QuizTime>` links are placeholders until the Kahoots exist.
 
 > This file is read automatically by Claude Code on every task.
 > It is intentionally short. **The authoring guide is the `slides` skill**, shipped by the auto-installed `miragon-slidev` Claude Code plugin (invoked as `miragon-slidev:slides`); the rendering truth is the code in `packages/toolkit/` (`styles/theme.css`, `layouts/*.vue`, `components/*.vue`).
