@@ -30,7 +30,7 @@
 
     <properties>
         <java.version>21</java.version>
-        <camunda.version>8.10.14</camunda.version>
+        <camunda.version>8.10.15</camunda.version>
         <maven-antrun-plugin.version>3.2.0</maven-antrun-plugin.version>
         <!-- spring-boot:run only does something in the two runnable modules -->
         <spring-boot.run.skip>true</spring-boot.run.skip>
