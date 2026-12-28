@@ -1,13 +1,16 @@
 # Kahoots for the guest lecture
 
-Two Kahoots for the theory part of the lecture. Neither exists yet: this file is the source for creating both later via the Kahoot MCP.
+Two Kahoots for the theory part of the lecture, created from this file via the Kahoot MCP. After a change here, update the Kahoot as well:
+
+- [HU Berlin Guest Lecture, Quiz 1: How do you discover a process?](https://create.kahoot.it/details/73acb8ef-78fd-4aee-bfa0-697bb570dea8)
+- [HU Berlin Guest Lecture, Quiz 2: Process engine, yes or no?](https://create.kahoot.it/details/22795f39-ad72-4938-a173-807487476da3)
 
 ## How Thomas uses them
 
 - **Kahoot 1, "How do you discover a process?"**, closes the discovery chapter (slide "Your turn: discovery" in 03-discovery). Six questions on what the chapter has just shown: shared language, Event Storming, context boundaries and t.BPM.
 - **Kahoot 2, "Process engine, yes or no?"**, opens the wrap-up (slide "Your turn" in 05-wrap-up). Six typical cases, each answered with "Yes, a process engine" or "No, something simpler". The next slide, "The answers", walks through the same six cases with their reasons, so its table and this file must stay in sync.
 - Thomas starts both from a second browser tab and shares the Kahoot host screen in the call. The students join at kahoot.it with their phones.
-- Once a Kahoot exists, replace the placeholder link `https://create.kahoot.it/` in the `href` of its quiz slide with the real start link, and drop "Kahoot link: placeholder." from its text.
+- The `href` of each quiz slide opens the page of its Kahoot; the quiz starts from there. If a Kahoot is created anew, its link changes: replace it on the slide and above.
 
 ## Format
 
