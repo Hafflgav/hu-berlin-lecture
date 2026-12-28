@@ -54,10 +54,10 @@ The design system is the npm package `@miragon/slidev-toolkit`; the deck only fi
 | 01 | How automation projects usually start | 5 | |
 | 02 | We automate in socio-technical systems | 7 | |
 | 03 | From vague requirements to concrete processes (goals, Big Picture Event Storming, t.BPM, feature map) | 24 | Insurance story; Kahoot "How do you discover a process?" |
-| 04 | When a process engine pays off (the core), and what AI changes | 14 | Token demo; Camunda 8 demo (the finished trip from [`workshop/`](workshop/README.md)) |
+| 04 | When a process engine pays off (the core), and what AI changes | 15 | Token demo; Camunda 8 demo (the finished trip from [`workshop/`](workshop/README.md)) |
 | 05 | Wrap-up: Kahoot, takeaways, questions | 5 | Kahoot "Process engine, yes or no?" |
 | | Break | | |
-| 06 | Workshop: automating a process with Camunda 8 | 2 | Exercise in pairs ([`workshop/`](workshop/README.md)) |
+| 06 | Workshop: automating a process with Camunda 8 | 8 | Exercise in pairs ([`workshop/`](workshop/README.md)) |
 | | Closing | 1 | |
 
 The red thread: projects start with vague wishes (01), automation changes a socio-technical system (02), so the process is discovered together first (03), and only then decided whether a process engine pays off (04). One example runs through the whole deck: a generic business trip with a request, an approval, flight and hotel bookings and expenses. Near the end of chapter 04 it runs as an executable Camunda 8 model.
