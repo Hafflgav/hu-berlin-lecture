@@ -165,7 +165,7 @@ services:
         condition: service_healthy
 
   postgres:
-    image: postgres:15-alpine3.24
+    image: postgres:19-alpine3.24
     environment:
       POSTGRES_DB: keycloak
       POSTGRES_USER: keycloak
