@@ -53,7 +53,7 @@ The design system is the npm package `@miragon/slidev-toolkit`; the deck only fi
 | 01 | How automation projects usually start | 5 | |
 | 02 | We automate in socio-technical systems | 7 | |
 | 03 | From vague requirements to concrete processes (goals, Big Picture Event Storming, t.BPM, feature map) | 23 | Insurance story |
-| 04 | When a process engine pays off (the core), and what AI changes | 13 | Token demo |
+| 04 | When a process engine pays off (the core), and what AI changes | 14 | Token demo; Camunda 8 demo (the finished trip from [`workshop/`](workshop/README.md)) |
 | 05 | Wrap-up: Kahoot, takeaways, questions, break | 6 | Kahoot "Process engine, yes or no?" |
 | | Break | | |
 | 06 | Workshop: automating a process with Camunda 8 (placeholder) | 1 | |

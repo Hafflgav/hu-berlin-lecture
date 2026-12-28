@@ -223,6 +223,28 @@ height: 360px
 For the demo, approval and booking share one model, with **compensation** when no hotel is available.
 
 ---
+id: s-e02fc51b
+layout: content
+title: Demo of Camunda 8
+eyebrow: 04 · Process engine
+accent: blue
+---
+
+The same business trip, now on a **real process engine**.
+
+<CardGrid cols="3">
+
+<Card title="Modeler" accent="blue" icon="i-lucide-workflow">Look at the BPMN file and deploy it to the engine.</Card>
+
+<Card title="Tasklist" accent="blue-mid" icon="i-lucide-clipboard-check">Request a trip in a form, then approve it as the line manager.</Card>
+
+<Card title="Operate" accent="blue" icon="i-lucide-activity">See where the trip stands, and retry a failed booking.</Card>
+
+</CardGrid>
+
+Watch for the four places: **state, retry, compensation, visibility.**
+
+---
 id: s-6c578bc6
 layout: compare
 title: So, can't we just use AI for this?
