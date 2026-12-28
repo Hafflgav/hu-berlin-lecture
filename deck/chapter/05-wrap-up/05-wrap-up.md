@@ -20,7 +20,7 @@ eyebrow: 05 · Wrap-up
 accent: blue
 ---
 
-<QuizTime name="Process engine, yes or no?" href="https://create.kahoot.it/" join="https://kahoot.it" kicker="Kahoot quiz" questions="6">Six typical cases. Kahoot link: placeholder.</QuizTime>
+<QuizTime name="Process engine, yes or no?" href="https://create.kahoot.it/details/22795f39-ad72-4938-a173-807487476da3" join="https://kahoot.it" kicker="Kahoot quiz" questions="6">Six typical cases.</QuizTime>
 
 ---
 id: s-4eb97d25

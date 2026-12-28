@@ -14,7 +14,7 @@ The lecture runs remotely via MS Teams, in three parts:
 
 The audience: about 20 to 25 master's students who know BPMN and bring different amounts of coding experience. The theory part therefore keeps the core simple, shows Event Storming and t.BPM with real photos instead of doing them live, and uses two Kahoots to make joining in easy.
 
-This is the **first draft** of the theory deck. The Kahoot links are visible placeholders on the slides (see [Placeholders](#placeholders)).
+This is the **first draft** of the theory deck.
 
 ## Run and present
 
@@ -37,7 +37,7 @@ When presenting: press `p` for presenter mode and `o` for the overview. Keep the
 |---|---|
 | `deck/slides.md` | Entry: headmatter, cover, one import per chapter, closing |
 | `deck/chapter/NN-name/` | One folder per chapter: `NN-name.md` (the slides) and `resources/` (photos, diagrams, BPMN, Event Storming board) |
-| `kahoot.md` | The Kahoot questions as plain lists, ready to be created via MCP |
+| `kahoot.md` | The questions of both Kahoots as plain lists, with the links to the Kahoots |
 | `.miragon/qr-codes.yaml` | The QR code on the closing slide: where it leads and where the images are |
 | `workshop/` | The Camunda 8 workshop: block pages, local stack, trip app, traffic generator, solutions ([README](workshop/README.md)) |
 | `CLAUDE.md` | Rules for working on this deck with Claude Code (deck-specific rules first) |
@@ -73,9 +73,4 @@ The exception is `workshop/`: it is under the MIT licence ([`workshop/LICENSE`](
 
 ## Placeholders
 
-Visible on the slides, so nothing incomplete goes unnoticed in a rehearsal.
-
-| Slide | What is missing |
-|---|---|
-| 03, "Your turn: discovery" | The link of Kahoot 1: `href` points to `https://create.kahoot.it/` until the Kahoot exists |
-| 05, "Your turn" | The same for Kahoot 2 |
+None at the moment. A new placeholder stays visible on its slide and is listed here, so nothing incomplete goes unnoticed in a rehearsal.

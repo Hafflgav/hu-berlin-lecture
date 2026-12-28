@@ -413,7 +413,7 @@ eyebrow: 03 · Discovery
 accent: blue
 ---
 
-<QuizTime name="How do you discover a process?" href="https://create.kahoot.it/" join="https://kahoot.it" kicker="Kahoot quiz" questions="6">Six questions on Event Storming and t.BPM. Kahoot link: placeholder.</QuizTime>
+<QuizTime name="How do you discover a process?" href="https://create.kahoot.it/details/73acb8ef-78fd-4aee-bfa0-697bb570dea8" join="https://kahoot.it" kicker="Kahoot quiz" questions="6">Six questions on Event Storming and t.BPM.</QuizTime>
 
 ---
 id: s-49fd4397
