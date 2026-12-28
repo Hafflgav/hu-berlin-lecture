@@ -22,7 +22,7 @@
   },
   "dependencies": {
     "@miragon/slidev-speaker-profiles": "0.3.7",
-    "@miragon/slidev-toolkit": "2.16.0",
+    "@miragon/slidev-toolkit": "3.0.1",
     "@slidev/cli": "53.5.2",
     "slidev-addon-diagram-js": "2.19.2",
     "vue": "3.5.48"
