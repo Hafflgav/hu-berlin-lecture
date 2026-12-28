@@ -34,6 +34,13 @@ updates:
       docker-compose-minor-patch:
         patterns: ['*']
         update-types: [minor, patch]
+    # No major updates here: both versions follow what the workshop's Camunda version
+    # supports, and CI does not start the Optimize stack, so it would not notice a break.
+    ignore:
+      - dependency-name: postgres
+        update-types: ['version-update:semver-major']
+      - dependency-name: elasticsearch/elasticsearch
+        update-types: ['version-update:semver-major']
 
   - package-ecosystem: github-actions
     directory: /
