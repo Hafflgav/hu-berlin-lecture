@@ -33,9 +33,9 @@
             <resource>
                 <directory>src/main/resources</directory>
             </resource>
-            <!-- The finished model from block 3. The generator turns it into its own process at start. -->
+            <!-- The finished model from block 4. The generator turns it into its own process at start. -->
             <resource>
-                <directory>${project.basedir}/../solutions/block-3/src/main/resources/process</directory>
+                <directory>${project.basedir}/../solutions/block-4/src/main/resources/process</directory>
                 <includes>
                     <include>business-trip.bpmn</include>
                 </includes>

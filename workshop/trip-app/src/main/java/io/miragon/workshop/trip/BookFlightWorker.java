@@ -9,7 +9,7 @@ import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Component;
 
 /**
- * A finished worker, as an example for block 2.
+ * A finished worker, as an example for block 3.
  *
  * <p>The service task "Book flight" has the job type {@code trip.bookFlight}. For every trip that
  * reaches the task, the engine creates a job of that type, and this method picks it up:

@@ -9,7 +9,7 @@ import java.util.Map;
 import org.junit.jupiter.api.Test;
 
 /**
- * Self-check for block 2. It calls the worker directly, without an engine:
+ * Self-check for block 3. It calls the worker directly, without an engine:
  *
  * <pre>./mvnw -pl trip-app test -Dtest=BookHotelWorkerTest</pre>
  *

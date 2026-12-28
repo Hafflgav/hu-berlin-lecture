@@ -1,4 +1,4 @@
-# Block 1: request and approve
+# Block 2: request and approve
 
 > **Tools:** the Modeler, Tasklist, Operate · **Code:** none
 
@@ -16,7 +16,7 @@ In the lecture, the trip lived in e-mails and spreadsheets: nobody knew where it
 
 The **Lint** counts at the bottom of the canvas show one warning, and *Approve trip* carries an orange mark. Hover over the mark to read the warning; VS Code also lists it under **View > Problems**:
 
-![The warning on Approve trip, on the canvas and in the Problems view](img/1-modeler-warning.png)
+![The warning on Approve trip, on the canvas and in the Problems view](img/2-modeler-warning.png)
 
 `Element of type <bpmn:UserTask> must have one extension element of type <zeebe:FormDefinition>`: the user task has no form. The approver needs a form that shows the trip and lets them decide. It already exists: `approve-trip.form` in the same folder. Link it:
 
@@ -25,22 +25,22 @@ The **Lint** counts at the bottom of the canvas show one warning, and *Approve t
 3. Set **Type** to *Camunda Form* and **Form ID** to `approve-trip`. Leave **Binding** at *latest*.
 4. Save with Ctrl+S (macOS: Cmd+S).
 
-![The form approve-trip linked to Approve trip in the properties panel, with its preview on the canvas](img/1-modeler-form.png)
+![The form approve-trip linked to Approve trip in the properties panel, with its preview on the canvas](img/2-modeler-form.png)
 
 As soon as the form is linked, the Modeler shows a preview of it on the canvas: this is what the approver gets in Tasklist. Close it with the **×** at its top right. The **Lint** counts now show `0` and `0`.
 
 ### 2. Deploy version 2
 
-Click **Deploy** in the Deploy view again. In VS Code, the rocket at the top right of the editor (**Deploy Diagram**) does the same in one click. The forms are on the engine since block 0, so the process alone is enough. Operate now shows *Business trip* in version 2. New trips use version 2; trips that already run stay on the version they started with.
+Click **Deploy** in the Deploy view again. In VS Code, the rocket at the top right of the editor (**Deploy Diagram**) does the same in one click. The forms are on the engine since block 1, so the process alone is enough. Operate now shows *Business trip* in version 2. New trips use version 2; trips that already run stay on the version they started with.
 
 ### 3. Request a trip
 
 1. In Tasklist, open **Processes** (the second icon on the left). The first time, Tasklist explains the page; click **Continue**.
 2. Click **Start process** on *Business trip*.
-3. Fill in the form. Destination is a search field: type a few letters and pick a city. Do not pick Paris yet: that comes in block 2.
+3. Fill in the form. Destination is a search field: type a few letters and pick a city. Do not pick Paris yet: that comes in block 3.
 4. Click **Start process**.
 
-![The start form in Tasklist](img/1-tasklist-start-form.png)
+![The start form in Tasklist](img/2-tasklist-start-form.png)
 
 ### 4. Approve it
 
@@ -48,7 +48,7 @@ Click **Deploy** in the Deploy view again. In VS Code, the rocket at the top rig
 2. Click **Assign to me**. Only the assignee can complete a task.
 3. Tick **I approve this trip** and click **Complete Task**.
 
-![The approval task with the linked form](img/1-tasklist-task.png)
+![The approval task with the linked form](img/2-tasklist-task.png)
 
 The form sends `approved: true` to the engine. The gateway *Approved?* reads it and sends the trip on to *Book flight*. Untick the box and the field **Why not?** appears; the trip then ends in *Trip rejected*.
 
@@ -59,15 +59,15 @@ In Operate, open **Processes** and click the key of your trip. The first time, O
 - *Book flight* is done. The trip app booked it, and the **Variables** tab (bottom right) now lists `flightBookingId`, for example `FL-7KQ2MX`.
 - *Book hotel* is not written yet: its worker throws `UnsupportedOperationException`. The engine tries three times, 10 seconds apart; watch the app log meanwhile. Then it stops trying and raises an **incident**: a red mark on *Book hotel*, and the **Incidents** tab opens by itself.
 
-![Book hotel with an incident after three attempts](img/1-operate-incident.png)
+![Book hotel with an incident after three attempts](img/2-operate-incident.png)
 
-Expand the incident row with the arrow on its left. The error message starts with `java.lang.UnsupportedOperationException: TODO Block 2: book the hotel`; **More** shows all of it. The yellow badge **Waiting** marks the step where the trip waits. Leave the incident open: you fix it in block 2.
+Expand the incident row with the arrow on its left. The error message starts with `java.lang.UnsupportedOperationException: TODO Block 3: book the hotel`; **More** shows all of it. The yellow badge **Waiting** marks the step where the trip waits. Leave the incident open: you fix it in block 3.
 
 ### 6. Leave a trip waiting
 
 Request a second trip and do **not** approve it. In Operate it waits in *Approve trip*:
 
-![A trip waiting for its approval](img/1-operate-waiting.png)
+![A trip waiting for its approval](img/2-operate-waiting.png)
 
 The badge **Waiting** sits on *Approve trip*, and the **Variables** tab shows what the requester entered. The trip can wait like this for weeks. The timer *2 days* on the task starts *Remind approver* if nobody decides within two days; the trip keeps waiting for the decision.
 
@@ -97,13 +97,13 @@ Operate shows a change after a second or two. Reload the page. On the **Processe
 ## Catch-up
 
 ```bash
-./mvnw -pl trip-app antrun:run@catch-up -Dblock=1
+./mvnw -pl trip-app antrun:run@catch-up -Dblock=2
 ```
 
 This replaces `business-trip.bpmn` with the solution, which has the form linked. If the file is open in the Modeler, close it without saving and open it again. Then deploy it as in step 2 and go on with step 3.
 
 ## Next
 
-**Using the stack with Optimize?** Start the traffic generator now, as in [block 4, step 1](4-optimize.md#1-start-the-traffic-generator), so its 300 trips are there in block 4. From then on, Operate and Tasklist also list trips and tasks of *Business trip (simulated)*: leave those alone, the generator handles them. To find your own trips in Operate, pick *Business trip* under **Name** in the filters on the left.
+**Using the stack with Optimize?** Start the traffic generator now, as in [block 5, step 1](5-optimize.md#1-start-the-traffic-generator), so its 300 trips are there in block 5. From then on, Operate and Tasklist also list trips and tasks of *Business trip (simulated)*: leave those alone, the generator handles them. To find your own trips in Operate, pick *Business trip* under **Name** in the filters on the left.
 
-[Block 2: book the hotel](2-book-the-hotel.md)
+[Block 3: book the hotel](3-book-the-hotel.md)

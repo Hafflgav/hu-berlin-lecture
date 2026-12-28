@@ -47,9 +47,9 @@ Open your cluster in Camunda Hub: the links to Operate and Tasklist are there. Y
 
 ## What is different with SaaS
 
-- **Block 0:** skip step 1, step 5 and the self-checks for the stack and the Deploy view. Do step 2 with the links from section 5, and step 3 with the profile `saas` as in section 3: that start has deployed the process.
-- **Blocks 1 to 3:** the same, except that you deploy by restarting the app. The URLs of Operate and Tasklist are those of your cluster instead of `localhost:8080`.
-- **Block 4:** Optimize is off on a new trial cluster. Enable it in Camunda Hub for your cluster. By default, a new cluster only sends variables whose names start with `business_` to Optimize, so start the traffic generator with that prefix:
+- **Block 1:** skip step 1, step 5 and the self-checks for the stack and the Deploy view. Do step 2 with the links from section 5, and step 3 with the profile `saas` as in section 3: that start has deployed the process.
+- **Blocks 2 to 4:** the same, except that you deploy by restarting the app. The URLs of Operate and Tasklist are those of your cluster instead of `localhost:8080`.
+- **Block 5:** Optimize is off on a new trial cluster. Enable it in Camunda Hub for your cluster. By default, a new cluster only sends variables whose names start with `business_` to Optimize, so start the traffic generator with that prefix:
   ```bash
   ./mvnw -pl traffic-generator spring-boot:run "-Dspring-boot.run.profiles=saas" "-Dspring-boot.run.arguments=--variable-prefix=business_"
   ```

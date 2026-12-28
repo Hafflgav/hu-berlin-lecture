@@ -1,4 +1,4 @@
-# Block 4: a month of trips
+# Block 5: a month of trips
 
 > **Tools:** Optimize · **Code:** none
 
@@ -18,7 +18,7 @@ The traffic generator plays that month: 300 trips, about what a company of a few
 
 ### 1. Start the traffic generator
 
-Skip this step if you started the generator at the end of block 1.
+Skip this step if you started the generator at the end of block 2.
 
 Open a terminal in the `workshop` folder (a second one, if your trip app runs in a terminal):
 
@@ -43,7 +43,7 @@ Open http://localhost:8083 and log in with `demo` / `demo`. The login page comes
 
 The start page counts the processes the engine runs and lists them under *Process dashboards and KPIs*:
 
-![The start page of Optimize](img/4-optimize-home.png)
+![The start page of Optimize](img/5-optimize-home.png)
 
 Optimize imports the engine's data about a minute behind. If *Business trip (simulated)* is missing, wait and reload the page.
 
@@ -51,14 +51,14 @@ Optimize imports the engine's data about a minute behind. If *Business trip (sim
 
 Click *Business trip (simulated)*. Optimize opens its instant process dashboard; it builds one for every process without any setup.
 
-![The instant dashboard: where the open trips are right now](img/4-optimize-instant.png)
+![The instant dashboard: where the open trips are right now](img/5-optimize-instant.png)
 
 - *Currently running processes* shows where the open trips are right now. The number over *Approve trip* counts the trips that wait for an approver. A number over *Book flight* counts trips that are stuck in an incident.
 - The tiles below count the trips that came in, the ones still running, the ones that ended, and the open incidents.
 
 Scroll to the bottom. *Bottlenecks in the process ended in the last 6 months* colours each step by the time the finished trips spent in it. Red is slow:
 
-![Where the finished trips spent their time](img/4-optimize-bottlenecks.png)
+![Where the finished trips spent their time](img/5-optimize-bottlenecks.png)
 
 Post in the chat: which step costs the most time, and why might that be?
 
@@ -69,13 +69,13 @@ Post in the chat: which step costs the most time, and why might that be?
 
 The heatmap now shows where steps took much longer than usual, and the table *Outliers* lists them step by step:
 
-![Task analysis: steps with outliers](img/4-optimize-heatmap.png)
+![Task analysis: steps with outliers](img/5-optimize-heatmap.png)
 
 3. In the row *Book hotel*, click **View details**.
 
 The chart shows how long the bookings took. Most took a second or two, a few took much longer; those outliers are blue. Under *Common significant variables*, Optimize names what the slow bookings have in common:
 
-![The slow hotel bookings and what they share](img/4-optimize-task-analysis.png)
+![The slow hotel bookings and what they share](img/5-optimize-task-analysis.png)
 
 Nobody told Optimize which variable to look at: it found the pattern in the data. The task analysis only counts steps that have completed.
 
@@ -89,11 +89,11 @@ Every trip without a hotel ran *Cancel flight*. Count those trips by destination
 4. Under **Report setup** on the right, set **View** to *Process instance*; **Measure** shows *Count*. Set **Group by** to *Variable* and then *destination*. Above the chart, set **Visualization** to *Bar chart*.
 5. Open **Filters**, click **Add** next to **Filter process instances** and choose **Flow node execution**. Click *Cancel flight* in the diagram, then **Add filter**:
 
-![The filter: only trips that ran Cancel flight](img/4-optimize-filter.png)
+![The filter: only trips that ran Cancel flight](img/5-optimize-filter.png)
 
 6. Click **Run**. Above the chart, Optimize says how many of the trips the filter leaves:
 
-![Cancelled trips by destination](img/4-optimize-report.png)
+![Cancelled trips by destination](img/5-optimize-report.png)
 
 Click **Save** to keep the report.
 

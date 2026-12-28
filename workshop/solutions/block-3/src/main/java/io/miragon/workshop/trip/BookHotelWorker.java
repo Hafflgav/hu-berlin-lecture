@@ -11,14 +11,14 @@ import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Component;
 
 /**
- * Books the hotel: the solution of block 2.
+ * Books the hotel: the solution of block 3.
  *
  * <p>The worker has three possible answers for the engine:
  *
  * <ul>
  *   <li>A room is booked: return the booking id. The job completes and the trip goes on.
  *   <li>No room left: throw the BPMN error {@code NO_HOTEL_AVAILABLE}. That is a business
- *       answer, and the process model decides what happens next (block 3).
+ *       answer, and the process model decides what happens next (block 4).
  *   <li>Anything else throws: the job fails, the engine tries again and finally raises an
  *       incident for a person to look at.
  * </ul>

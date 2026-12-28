@@ -9,7 +9,7 @@ import org.springframework.stereotype.Component;
 
 /**
  * Undoes "Book flight". The engine only calls it when the process compensates the booking,
- * which happens in block 3, once there is no hotel.
+ * which happens in block 4, once there is no hotel.
  */
 @Component
 public class CancelFlightWorker {

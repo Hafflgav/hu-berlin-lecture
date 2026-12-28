@@ -1,6 +1,6 @@
-// Screenshots of Tasklist and Operate for blocks 1 to 3, against the local light stack.
-// Usage: node shoot-web.mjs <block1|block1-operate|block2|block3> <out dir> <state file>
-// block1-operate only takes the Operate pictures of block 1, to resume a failed run.
+// Screenshots of Tasklist and Operate for blocks 2 to 4, against the local light stack.
+// Usage: node shoot-web.mjs <block2|block2-operate|block3|block4> <out dir> <state file>
+// block2-operate only takes the Operate pictures of block 2, to resume a failed run.
 // The state file carries the process instance keys from one block to the next.
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { c8Session, shooter } from './lib/browser.mjs';
@@ -39,7 +39,7 @@ async function showVariables(filter) {
 }
 
 try {
-  if (step === 'block1') {
+  if (step === 'block2') {
     // start a trip from the start form
     await page.goto(`${BASE}/tasklist/processes`);
     await page.waitForLoadState('networkidle');
@@ -54,7 +54,7 @@ try {
     await page.getByText('Vienna', { exact: true }).last().click();
     await form.getByLabel('Nights').fill('3');
     await form.getByLabel('Estimated costs').fill('840');
-    await shot('1-tasklist-start-form', { clip: { x: 300, y: 150, width: 840, height: 600 } });
+    await shot('2-tasklist-start-form', { clip: { x: 300, y: 150, width: 840, height: 600 } });
     await form.getByRole('button', { name: 'Start process' }).click();
     const instance = await waitFor('the new trip', async () =>
       (await search('process-instances', { processDefinitionId: 'business-trip', state: 'ACTIVE' }))[0]);
@@ -69,7 +69,7 @@ try {
     const approve = page.getByLabel('I approve this trip');
     await waitFor('the form to become editable', async () => (await approve.getAttribute('readonly')) === null);
     await approve.check();
-    await shot('1-tasklist-task');
+    await shot('2-tasklist-task');
     await page.getByRole('button', { name: /Complete/ }).click();
     await page.waitForTimeout(1500);
 
@@ -78,29 +78,29 @@ try {
     save();
   }
 
-  if (step === 'block1' || step === 'block1-operate') {
+  if (step === 'block2' || step === 'block2-operate') {
     // the stub of "Book hotel" fails three times, 10 s apart
     await incidentOf(state.approved);
     await openInstance(state.approved);
     await showIncidents();
-    await shot('1-operate-incident');
+    await shot('2-operate-incident');
     await openInstance(state.waiting);
     await showVariables();
-    await shot('1-operate-waiting');
+    await shot('2-operate-waiting');
     save();
   }
 
-  if (step === 'block2') {
-    // the app now runs the finished worker: retry the incident from block 1
+  if (step === 'block3') {
+    // the app now runs the finished worker: retry the incident from block 2
     await openInstance(state.approved);
     await showIncidents();
     await page.getByRole('button', { name: 'Retry Incident' }).first().hover(); // highlights the icon the text points to
-    await shot('2-operate-retry');
+    await shot('3-operate-retry');
     await page.getByRole('button', { name: 'Retry Incident' }).first().click();
     await waitUntilCompleted(state.approved);
     await openInstance(state.approved);
     await showVariables('BookingId');
-    await shot('2-operate-booked');
+    await shot('3-operate-booked');
 
     // Paris has no room: the BPMN error is not caught yet
     state.paris = await startTrip(trip('Paris', { employee: 'Sam Example', department: 'Marketing' }));
@@ -109,16 +109,16 @@ try {
     console.log('  incident:', incident.errorType, incident.errorMessage);
     await openInstance(state.paris);
     await showIncidents();
-    await shot('2-operate-unhandled-error');
+    await shot('3-operate-unhandled-error');
     save();
   }
 
-  if (step === 'block3') {
-    // cancel the stuck Paris trip of block 2
+  if (step === 'block4') {
+    // cancel the stuck Paris trip of block 3
     await openInstance(state.paris);
     await page.getByRole('button', { name: /^Cancel Instance/ }).first().click();
     await page.getByRole('button', { name: 'Apply', exact: true }).waitFor();
-    await shot('3-operate-cancel');
+    await shot('4-operate-cancel');
     await page.getByRole('button', { name: 'Apply', exact: true }).click();
     await waitFor('the cancellation', async () =>
       (await search('process-instances', { processInstanceKey: state.paris }))[0]?.state === 'TERMINATED');
@@ -130,7 +130,7 @@ try {
     const elements = await search('element-instances', { processInstanceKey: state.paris2 });
     console.log('  path:', elements.map(e => `${e.elementId}:${e.state}`).join(', '));
     await openInstance(state.paris2);
-    await shot('3-operate-compensated');
+    await shot('4-operate-compensated');
 
     // extra E1: a destination the airline does not know, fixed in Operate
     state.atlantis = await startTrip(trip('Atlantis', { employee: 'Alex Example', department: 'Finance' }));

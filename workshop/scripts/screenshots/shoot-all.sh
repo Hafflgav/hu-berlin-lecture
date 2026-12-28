@@ -8,7 +8,7 @@
 #   EXTENSION     the extension to install (default: the version the pictures show)
 #   MVN_SETTINGS  a settings.xml for Maven, if your ~/.m2/settings.xml routes downloads through a mirror you cannot reach
 #   OUT           where the pictures go (default: ../../docs/img)
-#   FROM, WORK    resume after a failure: FROM=2 WORK=<the scratch folder the failed run printed> starts at block 2
+#   FROM, WORK    resume after a failure: FROM=3 WORK=<the scratch folder the failed run printed> starts at block 3
 # Stops and resets the workshop stacks (docker compose down -v): run it on a machine without workshop data you need.
 set -euo pipefail
 
@@ -16,7 +16,7 @@ here=$(cd "$(dirname "$0")" && pwd)
 ws=$(cd "$here/../.." && pwd)
 out=${OUT:-$ws/docs/img}
 work=${WORK:-$(mktemp -d)}
-start_at=${FROM:-0}
+start_at=${FROM:-1}
 vscode_cli=${VSCODE_CLI:-/Applications/Visual Studio Code.app/Contents/Resources/app/bin/code}
 extension=${EXTENSION:-miragon-gmbh.vs-code-bpmn-modeler@1.29.0}
 copy="$work/workshop" # VS Code opens this folder, as students open their workshop folder
@@ -72,39 +72,39 @@ catch_up() {
   rm -rf "$copy/.catch-up-backup" # keeps the Explorer in the pictures as a student sees it
 }
 
-if from 0; then
-  step "Block 0: fresh light stack, deploy the stub and both forms from the Modeler"
-  (cd "$ws/stack" && docker compose -f docker-compose-optimize.yaml down -v && docker compose down -v && docker compose up -d --wait)
-  node "$here/shoot-modeler.mjs" block0 "$copy" "$out" "$profile"
-fi
-
 if from 1; then
-  step "Block 1: link the form, deploy, request and approve a trip"
-  start_app
+  step "Block 1: fresh light stack, deploy the stub and both forms from the Modeler"
+  (cd "$ws/stack" && docker compose -f docker-compose-optimize.yaml down -v && docker compose down -v && docker compose up -d --wait)
   node "$here/shoot-modeler.mjs" block1 "$copy" "$out" "$profile"
-  node "$here/shoot-web.mjs" block1 "$out" "$state"
-  stop_app block1
 fi
 
 if from 2; then
-  step "Block 2: catch up with the finished worker"
-  catch_up 2
+  step "Block 2: link the form, deploy, request and approve a trip"
   start_app
+  node "$here/shoot-modeler.mjs" block2 "$copy" "$out" "$profile"
   node "$here/shoot-web.mjs" block2 "$out" "$state"
   stop_app block2
 fi
 
 if from 3; then
-  step "Block 3: catch up with the finished model"
+  step "Block 3: catch up with the finished worker"
   catch_up 3
   start_app
-  node "$here/shoot-modeler.mjs" block3 "$copy" "$out" "$profile"
   node "$here/shoot-web.mjs" block3 "$out" "$state"
   stop_app block3
 fi
 
 if from 4; then
-  step "Block 4: switch to the stack with Optimize, keep the data, generate trips"
+  step "Block 4: catch up with the finished model"
+  catch_up 4
+  start_app
+  node "$here/shoot-modeler.mjs" block4 "$copy" "$out" "$profile"
+  node "$here/shoot-web.mjs" block4 "$out" "$state"
+  stop_app block4
+fi
+
+if from 5; then
+  step "Block 5: switch to the stack with Optimize, keep the data, generate trips"
   (cd "$ws/stack" && docker compose down && docker compose -f docker-compose-optimize.yaml up -d --wait)
   versions=$(curl -s -X POST localhost:8080/v2/process-definitions/search -H 'Content-Type: application/json' \
     -d '{"filter":{"processDefinitionId":"business-trip"}}' | grep -o '"version":[0-9]*' | wc -l | tr -d ' ')

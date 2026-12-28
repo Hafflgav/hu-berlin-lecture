@@ -1,4 +1,4 @@
-// Screenshots of Optimize for block 4 and of the batch retry (extra E3), against the stack with Optimize
+// Screenshots of Optimize for block 5 and of the batch retry (extra E3), against the stack with Optimize
 // after the traffic generator has run. Usage: node shoot-optimize.mjs <out dir>
 import { optimizeSession, c8Session, shooter, OPTIMIZE } from './lib/browser.mjs';
 import { BASE } from './lib/c8.mjs';
@@ -38,24 +38,24 @@ async function pickProcess(page) {
   try {
     await page.goto(`${OPTIMIZE}/#/`);
     await page.getByRole('link', { name: PROCESS }).waitFor();
-    await shot('4-optimize-home');
+    await shot('5-optimize-home');
 
     await page.goto(`${OPTIMIZE}/#/dashboard/instant/business-trip-sim/`);
     await page.waitForLoadState('networkidle');
-    await shot('4-optimize-instant', { settle: 5000 });
+    await shot('5-optimize-instant', { settle: 5000 });
     const bottlenecks = page.locator('.react-grid-item', { hasText: 'Bottlenecks in the process ended in the last 6 months' });
     await bottlenecks.scrollIntoViewIfNeeded();
-    await shot('4-optimize-bottlenecks', { locator: bottlenecks, settle: 3000 });
+    await shot('5-optimize-bottlenecks', { locator: bottlenecks, settle: 3000 });
 
     await page.goto(`${OPTIMIZE}/#/analysis`);
     await page.waitForLoadState('networkidle');
     await pickProcess(page);
-    await shot('4-optimize-heatmap');
+    await shot('5-optimize-heatmap');
     await page.getByRole('row', { name: /Book hotel/ }).getByRole('button', { name: 'View details' }).click();
     await page.getByText('Common significant variables').waitFor();
     await page.mouse.move(10, 890);
     await page.evaluate(() => document.activeElement?.blur()); // hides the tooltip of the focused close button
-    await shot('4-optimize-task-analysis', { settle: 2500 });
+    await shot('5-optimize-task-analysis', { settle: 2500 });
 
     // report: trips by destination, then only those that ran "Cancel flight"
     await page.goto(`${OPTIMIZE}/#/collections`);
@@ -95,11 +95,11 @@ async function pickProcess(page) {
     await page.getByText('Flow node execution', { exact: true }).last().click();
     const dialog = page.locator('.cds--modal-container').last();
     await dialog.locator('[data-element-id="Task_CancelFlight"]').last().click();
-    await shot('4-optimize-filter');
+    await shot('5-optimize-filter');
     await dialog.getByRole('button', { name: 'Add filter' }).click();
     await page.getByRole('button', { name: 'Run', exact: true }).click();
     await page.getByText(/Displaying data from \d+ of \d+ instances/).first().waitFor();
-    await shot('4-optimize-report', { settle: 3000 });
+    await shot('5-optimize-report', { settle: 3000 });
   } finally {
     await browser.close();
   }

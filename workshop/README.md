@@ -2,9 +2,9 @@
 
 In the lecture you saw the business trip break in four quiet places: lost state, missing retries, no way back, no overview. In this workshop you run the same trip on a process engine and see each of those four places handled. You link a form, write one job worker, model the way back and look at a month of trips in Optimize.
 
-You work in pairs: one person types, both think. Coding experience helps in block 2, but one coder per pair is enough.
+You work in pairs: one person types, both think. Coding experience helps in block 3, but one coder per pair is enough.
 
-![The finished process: Trip requested, Approve trip (a 2 days timer on it starts Remind approver), the gateway Approved? (No ends in Trip rejected), Book flight, Book hotel, Trip booked. The error boundary event No hotel available on Book hotel leads to the compensation end event Trip cancelled, which runs Cancel flight](docs/img/model-block-3.svg)
+![The finished process: Trip requested, Approve trip (a 2 days timer on it starts Remind approver), the gateway Approved? (No ends in Trip rejected), Book flight, Book hotel, Trip booked. The error boundary event No hotel available on Book hotel leads to the compensation end event Trip cancelled, which runs Cancel flight](docs/img/model-block-4.svg)
 
 ## Requirements
 
@@ -27,11 +27,11 @@ You need neither Maven nor Node: the Maven wrapper in this folder (`mvnw`) downl
 - **VS Code:** open the Extensions view (Ctrl+Shift+X, macOS: Cmd+Shift+X), search for `miragon-gmbh.vs-code-bpmn-modeler` and install **BPMN Modeler** by Miragon. VSCodium and Cursor get it from Open VSX.
 - **IntelliJ IDEA:** **Settings > Plugins > Marketplace**, search for **Miragon BPMN Modeler**, install it and restart the IDE. It does not run on Windows on ARM: use VS Code there.
 
-**Optional: the Camunda Desktop Modeler.** If you prefer it, the [Desktop Modeler](https://camunda.com/download/modeler/) 5.52 or newer works as well. [Block 0](docs/0-setup.md#5-deploy-the-process) says how to deploy with it; the pictures show the BPMN Modeler in VS Code.
+**Optional: the Camunda Desktop Modeler.** If you prefer it, the [Desktop Modeler](https://camunda.com/download/modeler/) 5.52 or newer works as well. [Block 1](docs/1-setup.md#5-deploy-the-process) says how to deploy with it; the pictures show the BPMN Modeler in VS Code.
 
-**Optional, for block 4 on your own laptop:** the stack with Optimize. It also needs the ports 8083 and 18080. Without it you follow block 4 on the instructor's screen.
+**Optional, for block 5 on your own laptop:** the stack with Optimize. It also needs the ports 8083 and 18080. Without it you follow block 5 on the instructor's screen.
 
-**No Docker on your laptop?** Use a free Camunda SaaS trial instead (30 days, no engine to install): [SaaS fallback](docs/0-setup-saas.md). It is a fallback, not the main path.
+**No Docker on your laptop?** Use a free Camunda SaaS trial instead (30 days, no engine to install): [SaaS fallback](docs/1-setup-saas.md). It is a fallback, not the main path.
 
 ## Check your setup before the lecture
 
@@ -57,30 +57,30 @@ Something fails? [Troubleshooting](docs/troubleshooting.md) covers the usual sus
 
 | Block | You | Tools | Code |
 |---|---|---|---|
-| [0 Check in](docs/0-setup.md) | Start the engine and the app, deploy the process | Docker, IDE, Modeler | run only |
-| [1 Request and approve](docs/1-request-and-approve.md) | Link the approval form, request a trip, approve it, follow it in Operate | Modeler, Tasklist, Operate | none |
+| [1 Check in](docs/1-setup.md) | Start the engine and the app, deploy the process | Docker, IDE, Modeler | run only |
+| [2 Request and approve](docs/2-request-and-approve.md) | Link the approval form, request a trip, approve it, follow it in Operate | Modeler, Tasklist, Operate | none |
 | Checkpoint | Compare with the instructor's screen. With the stack with Optimize: start the traffic generator | | |
-| [2 Book the hotel](docs/2-book-the-hotel.md) | Write the hotel booking worker, retry the failed trip | IDE, Modeler, Tasklist, Operate | about 10 lines of Java |
-| [3 No hotel](docs/3-no-hotel.md) | Model what happens when no room is free: the flight gets cancelled | Modeler, Tasklist, Operate | none |
-| [4 A month of trips](docs/4-optimize.md) | Find the problem in 300 simulated trips | Optimize | none |
+| [3 Book the hotel](docs/3-book-the-hotel.md) | Write the hotel booking worker, retry the failed trip | IDE, Modeler, Tasklist, Operate | about 10 lines of Java |
+| [4 No hotel](docs/4-no-hotel.md) | Model what happens when no room is free: the flight gets cancelled | Modeler, Tasklist, Operate | none |
+| [5 A month of trips](docs/5-optimize.md) | Find the problem in 300 simulated trips | Optimize | none |
 | [Extras](docs/extras.md) | For pairs who finish early | | |
 
 Each block replays one of the four places from the lecture:
 
 | In the lecture | In the workshop | Who handles it |
 |---|---|---|
-| State gets lost | Block 1: the trip waits for the approval, for days if needed | The engine keeps every running trip |
-| Retries are missing | Block 1 and 2: the hotel booking fails three times, then waits for you | The engine retries and raises an incident |
-| No way back | Block 3: no hotel, so the flight gets cancelled | The model describes the way back |
-| No overview | Block 4: which trips fail, and why | Operate and Optimize show it |
+| State gets lost | Block 2: the trip waits for the approval, for days if needed | The engine keeps every running trip |
+| Retries are missing | Block 2 and 3: the hotel booking fails three times, then waits for you | The engine retries and raises an incident |
+| No way back | Block 4: no hotel, so the flight gets cancelled | The model describes the way back |
+| No overview | Block 5: which trips fail, and why | Operate and Optimize show it |
 
 ## Stuck?
 
 - Load the solution of a block and go on from there:
   ```bash
-  ./mvnw -pl trip-app antrun:run@catch-up -Dblock=2
+  ./mvnw -pl trip-app antrun:run@catch-up -Dblock=3
   ```
-  Use `-Dblock=1`, `2` or `3`. Your own files are kept in `.catch-up-backup/`. Each block page says what to do after the catch-up.
+  Use `-Dblock=2`, `3` or `4`. Your own files are kept in `.catch-up-backup/`. Each block page says what to do after the catch-up.
 - [Troubleshooting](docs/troubleshooting.md)
 - Ask in the chat. Pairs help pairs.
 
@@ -92,7 +92,7 @@ Each block replays one of the four places from the lecture:
 | `stack/` | The local Camunda 8.10 engine: `docker-compose.yaml` (light, the default) and `docker-compose-optimize.yaml` (with Optimize) |
 | `trip-app/` | The Spring Boot app with the job workers and the process. **The only folder you change** |
 | `trip-app/src/main/resources/process/` | The process and its two forms. Open `business-trip.bpmn` from here in the Modeler |
-| `traffic-generator/` | Starts 300 simulated trips for block 4. Ready-made, see [PATTERNS.md](traffic-generator/PATTERNS.md) after block 4 |
+| `traffic-generator/` | Starts 300 simulated trips for block 5. Ready-made, see [PATTERNS.md](traffic-generator/PATTERNS.md) after block 5 |
 | `solutions/` | The solution of each block, used by the catch-up command |
 | `saas.properties.example` | Template for the SaaS fallback |
 | `docs/` | The block pages and troubleshooting |

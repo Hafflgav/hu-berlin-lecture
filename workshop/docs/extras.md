@@ -1,6 +1,6 @@
 # Extras
 
-For pairs who finish early. Each extra stands on its own; pick what interests you. They expect the state after block 3: if you are not there, run the catch-up of [block 3](3-no-hotel.md#catch-up) first.
+For pairs who finish early. Each extra stands on its own; pick what interests you. They expect the state after block 4: if you are not there, run the catch-up of [block 4](4-no-hotel.md#catch-up) first.
 
 | Extra | You learn | Tools | Code |
 |---|---|---|---|
@@ -37,7 +37,7 @@ The app logs the flight to Lisbon, and the trip ends in *Trip booked*. You repai
 
 In E1 the engine tried a hopeless booking three times. The worker can tell the engine instead that retrying will not help, so the incident appears at once.
 
-In `BookFlightWorker`, catch the `UnknownAirportException` that `airline.book(...)` throws, and turn it into a job error without retries: `CamundaError.jobError(message, variables, retries)`, the same `CamundaError` you used for the BPMN error in block 2. Restart the app and repeat steps 1 to 3 of E1.
+In `BookFlightWorker`, catch the `UnknownAirportException` that `airline.book(...)` throws, and turn it into a job error without retries: `CamundaError.jobError(message, variables, retries)`, the same `CamundaError` you used for the BPMN error in block 3. Restart the app and repeat steps 1 to 3 of E1.
 
 <details>
 <summary>Solution</summary>
@@ -70,7 +70,7 @@ You now know three answers a worker can give when something goes wrong:
 
 ## E3 Retry many trips at once
 
-The traffic generator from [block 4](4-optimize.md#1-start-the-traffic-generator) also works on the light stack. One of its two airlines, Tinwing Air, fails now and then, and a few of its trips end in an incident at *Book flight*. Start the generator if it does not run yet, and wait until it reports `incidents raised` greater than 0.
+The traffic generator from [block 5](5-optimize.md#1-start-the-traffic-generator) also works on the light stack. One of its two airlines, Tinwing Air, fails now and then, and a few of its trips end in an incident at *Book flight*. Start the generator if it does not run yet, and wait until it reports `incidents raised` greater than 0.
 
 1. In Operate, open **Processes**. Under **Name**, pick *Business trip (simulated)*.
 2. Under **Instances States**, tick only **Incidents**.
@@ -86,7 +86,7 @@ The boundary timer on *Approve trip* reminds the approver after 2 days. Nobody w
 
 1. In the Modeler, select the timer event *2 days* on *Approve trip*.
 2. In the properties panel, under **Timer**, **Type** is *Duration*. Change **Value** from `P2D` to `PT1M`, an ISO 8601 duration of one minute. Rename the event to `1 minute`.
-3. Save and deploy, as in block 3.
+3. Save and deploy, as in block 4.
 4. Request a trip in Tasklist, and do not approve it.
 
 After one minute, the app logs `Reminder sent: the trip of ... still waits for approval`. In Operate, the trip has passed *Remind approver* and *Approver reminded*, and still waits in *Approve trip*: the timer does not interrupt the task (its circle is dashed). Approve the trip, and it goes on as usual.
@@ -112,7 +112,7 @@ The reminder rule lives in the model. Changing it took no code, and Operate show
 <details>
 <summary>Why</summary>
 
-The boundary event catches only the code `NO_HOTEL_AVAILABLE`. Nothing catches `NO_HOTEL`, so the trip stops in an incident, as in block 2, and never completes. The error code is a contract between the model and the code, and the test checks both together.
+The boundary event catches only the code `NO_HOTEL_AVAILABLE`. Nothing catches `NO_HOTEL`, so the trip stops in an incident, as in block 3, and never completes. The error code is a contract between the model and the code, and the test checks both together.
 </details>
 
 Undo the change and run the test once more: all four pass.

@@ -22,7 +22,7 @@ Sorted by where it hurts. Each entry names the symptom first, then the fix. All 
 
 - **Start over with an empty engine**
 
-  `docker compose -f stack/docker-compose.yaml down -v` deletes all trips and deployments (`-v` removes the data volumes). Start the stack again and deploy the process with both forms, as in [block 0](0-setup.md#5-deploy-the-process).
+  `docker compose -f stack/docker-compose.yaml down -v` deletes all trips and deployments (`-v` removes the data volumes). Start the stack again and deploy the process with both forms, as in [block 1](1-setup.md#5-deploy-the-process).
 
 - **Switching between the light stack and the stack with Optimize**
 
@@ -70,7 +70,7 @@ Sorted by where it hurts. Each entry names the symptom first, then the fix. All 
 
 - **The trip has a `FORM_NOT_FOUND` incident at *Approve trip***
 
-  The form is not on the engine, for example after you started over with `down -v`. Deploy again with both forms under **Include additional files**, as in [block 0](0-setup.md#5-deploy-the-process). Then click **Retry** on the incident: the task appears in Tasklist with its form.
+  The form is not on the engine, for example after you started over with `down -v`. Deploy again with both forms under **Include additional files**, as in [block 1](1-setup.md#5-deploy-the-process). Then click **Retry** on the incident: the task appears in Tasklist with its form.
 
 - **I saved, but the engine still runs the old model**
 

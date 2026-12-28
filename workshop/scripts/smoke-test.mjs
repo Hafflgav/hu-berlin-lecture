@@ -1,5 +1,5 @@
 // End-to-end check of the finished workshop against a running light stack. CI runs it; you can too.
-//   node scripts/smoke-test.mjs              three trips through the solution of block 3 (the trip app must run it)
+//   node scripts/smoke-test.mjs              three trips through the solution of block 4 (the trip app must run it)
 //   node scripts/smoke-test.mjs generator N  the traffic generator has started N trips and finishes most of them
 import { search, waitFor, startTrip, approveTrip, waitUntilCompleted, trip } from './screenshots/lib/c8.mjs';
 

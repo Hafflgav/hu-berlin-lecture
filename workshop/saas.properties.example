@@ -1,4 +1,4 @@
-# Only for the SaaS fallback (docs/0-setup-saas.md). Copy this file to saas.properties in this folder
+# Only for the SaaS fallback (docs/1-setup-saas.md). Copy this file to saas.properties in this folder
 # and fill in the values of your API client. Git ignores saas.properties, so your secret stays on your laptop.
 #
 # Where to find the values: Camunda Hub > Environments > Clusters > your cluster > API > Create new client,
