@@ -14,7 +14,7 @@ The lecture runs remotely via MS Teams, in three parts:
 
 The audience: about 20 to 25 master's students who know BPMN and bring different amounts of coding experience. The theory part therefore keeps the core simple, shows Event Storming and t.BPM with real photos instead of doing them live, and uses two Kahoots to make joining in easy.
 
-This is the **first draft** of the theory deck. The Kahoot links and the workshop introduction are visible placeholders on the slides (see [Placeholders](#placeholders)).
+This is the **first draft** of the theory deck. The Kahoot links are visible placeholders on the slides (see [Placeholders](#placeholders)).
 
 ## Run and present
 
@@ -56,7 +56,7 @@ The design system is the npm package `@miragon/slidev-toolkit`; the deck only fi
 | 04 | When a process engine pays off (the core), and what AI changes | 14 | Token demo; Camunda 8 demo (the finished trip from [`workshop/`](workshop/README.md)) |
 | 05 | Wrap-up: Kahoot, takeaways, questions, break | 6 | Kahoot "Process engine, yes or no?" |
 | | Break | | |
-| 06 | Workshop: automating a process with Camunda 8 (placeholder) | 1 | |
+| 06 | Workshop: automating a process with Camunda 8 | 2 | Exercise in pairs ([`workshop/`](workshop/README.md)) |
 | | Closing | 1 | |
 
 The red thread: projects start with vague wishes (01), automation changes a socio-technical system (02), so the process is discovered together first (03), and only then decided whether a process engine pays off (04). One example runs through the whole deck: a generic business trip with a request, an approval, flight and hotel bookings and expenses. Near the end of chapter 04 it runs as an executable Camunda 8 model.
@@ -78,4 +78,3 @@ Visible on the slides, so nothing incomplete goes unnoticed in a rehearsal.
 |---|---|
 | 03, "Your turn: discovery" | The link of Kahoot 1: `href` points to `https://create.kahoot.it/` until the Kahoot exists |
 | 05, "Your turn" | The same for Kahoot 2 |
-| 06, "Workshop" | The slides that introduce the workshop. The exercise itself is ready in [`workshop/`](workshop/README.md) |

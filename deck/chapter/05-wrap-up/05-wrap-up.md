@@ -56,14 +56,17 @@ accent: blue
 
 ---
 id: s-73688142
-layout: hero
-eyebrow: 05 · Wrap-up
-accent: blue
+layout: interactive
+icon: i-lucide-message-circle-question-mark
+kicker: Over to you
 ---
 
-# What **questions** do you have?
+# What questions do you have?
 
-Unmute or write in the chat.
+::content::
+
+<Chip icon="i-lucide-mic">Unmute and ask</Chip>
+<Chip icon="i-lucide-message-square-text">Write in the chat</Chip>
 
 ---
 id: s-2d317e22
