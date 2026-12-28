@@ -1,10 +1,10 @@
 ---
 id: s-6ac290f6
 layout: section
-title: Wrap-up
+title: Quiz, takeaways, questions
 index: "05"
 icon: i-lucide-list-checks
-eyebrow: Chapter 05
+eyebrow: 05 · Wrap-up
 accent: blue
 ---
 
@@ -34,7 +34,7 @@ accent: blue
 |---|:--:|---|
 | Loan application that takes weeks | **Yes** | It waits for people and documents |
 | Nightly table export | **No** | A script or batch job is enough |
-| Order fails at payment | **Yes** | Undo across services (saga) |
+| Order fails at payment | **Yes** | It must undo steps across services |
 | Web form that sends one email | **No** | One step, nothing to wait for |
 | Leave request in HR software | **No** | A standard product covers it |
 | Insurance claim with an assessor | **Yes** | It needs reminders and escalation |
@@ -56,22 +56,14 @@ accent: blue
 
 ---
 id: s-73688142
-layout: hero
-eyebrow: 05 · Wrap-up
-accent: blue
+layout: interactive
+icon: i-lucide-message-circle-question-mark
+kicker: Over to you
 ---
 
-# What **questions** do you have?
+# What questions do you have?
 
-Unmute or write in the chat.
+::content::
 
----
-id: s-2d317e22
-layout: hero
-eyebrow: 05 · Wrap-up
-accent: blue
----
-
-# Ready to **run** it yourself?
-
-10-minute break, then you automate the business trip with Camunda 8.
+<Chip icon="i-lucide-mic">Unmute and ask</Chip>
+<Chip icon="i-lucide-message-square-text">Write in the chat</Chip>

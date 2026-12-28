@@ -16,7 +16,7 @@ import org.springframework.boot.test.context.SpringBootTest;
 
 /**
  * Runs the whole process with the real workers against a Camunda engine in Docker
- * (Camunda Process Test). It expects the state after block 3:
+ * (Camunda Process Test). It expects the state after block 4:
  *
  * <pre>./mvnw -pl trip-app test -Dtest=BusinessTripProcessTest</pre>
  */
@@ -66,7 +66,7 @@ class BusinessTripProcessTest {
         assertThat(trip)
                 .isCompleted()
                 .hasTerminatedElements("Task_BookHotel")
-                // the end event you add in block 3 gets its id from the Modeler, so find it by its name
+                // the end event you add in block 4 gets its id from the Modeler, so find it by its name
                 .hasCompletedElements(byId("Task_BookFlight"), byId("Task_CancelFlight"), byName("Trip cancelled"));
     }
 

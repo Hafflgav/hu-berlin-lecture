@@ -14,7 +14,7 @@ import java.util.List;
 import org.springframework.stereotype.Component;
 
 /**
- * Builds the generator's own copy of the finished process (solutions/block-3, copied in at build
+ * Builds the generator's own copy of the finished process (solutions/block-4, copied in at build
  * time) and deploys it: other process id, job types with the prefix "sim.", a short reminder
  * timer and no forms, because the simulated approver needs none.
  */

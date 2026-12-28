@@ -1,4 +1,4 @@
-# Block 0: check in
+# Block 1: check in
 
 > **Tools:** Docker, your IDE with the Modeler · **Code:** none, you only run it
 
@@ -20,7 +20,7 @@ docker compose -f stack/docker-compose.yaml up -d --wait
 
 After about 30 seconds the command ends with `Container camunda-workshop-orchestration-1 Healthy`. This light stack is one container: the engine (Zeebe) together with Operate, Tasklist and the REST API on port 8080, and the gRPC API on port 26500, which the trip app uses.
 
-Do you want Optimize in block 4? Then start the stack with Optimize instead. It contains everything the light stack has:
+Do you want Optimize in block 5? Then start the stack with Optimize instead. It contains everything the light stack has:
 
 ```bash
 docker compose -f stack/docker-compose-optimize.yaml up -d --wait
@@ -57,10 +57,10 @@ and the same for `trip.bookHotel`, `trip.cancelFlight` and `trip.remindApprover`
 
 In your IDE, open `trip-app/src/main/resources/process/business-trip.bpmn`. It opens as a diagram in the Modeler, with the properties panel on the right. In VS Code, the Modeler stays off while the status bar shows **Restricted Mode**: click it and trust the folder.
 
-![The process in the Modeler in VS Code](img/0-modeler-project.png)
+![The process in the Modeler in VS Code](img/1-modeler-project.png)
 
 - `Camunda 8 (8.10.0)` in the status bar at the bottom is the engine version the Modeler checks your model against.
-- The **Lint** counts at the bottom of the canvas show `0` errors and `1` warning. The rules come with the workshop, in `.camunda/.bpmnlintrc`. The warning is your task in block 1. Ignore it for now.
+- The **Lint** counts at the bottom of the canvas show `0` errors and `1` warning. The rules come with the workshop, in `.camunda/.bpmnlintrc`. The warning is your task in block 2. Ignore it for now.
 
 The file opens as XML text? See [Troubleshooting](troubleshooting.md#modeler).
 
@@ -74,7 +74,7 @@ Open the **Deploy** view: in VS Code, click the rocket in the activity bar on th
 
 The view reports `Deployment 'business-trip' succeeded.`:
 
-![The Deploy view with the target local, both forms and the success message](img/0-modeler-deploy.png)
+![The Deploy view with the target local, both forms and the success message](img/1-modeler-deploy.png)
 
 In the picture, the sections **Connection** and **Authentication** are folded away: they only show what the target `local` fills in. In Operate, **Processes** now lists *Business trip* in version 1. Did you deploy in the setup check already? It stays version 1: the engine keeps a file that has not changed, and only adds the two forms.
 
@@ -113,4 +113,4 @@ Usually the JDK is older than 21, or your IDE uses an older one: look for `Unsup
 
 ## Next
 
-[Block 1: request and approve](1-request-and-approve.md)
+[Block 2: request and approve](2-request-and-approve.md)

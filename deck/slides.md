@@ -1,12 +1,10 @@
 ---
 id: s-f7bae0f9
-title: From vague wish to running process
+title: From requirements to a running process
 theme: '@miragon/slidev-toolkit'
 colorSchema: light
 highlighter: shiki
 transition: slide-up
-# The footer shows this date in the toolkit's own format (4 January 2027).
-eventDate: 2027-01-04
 # PDF export (download: true) stays off: it needs a Chromium on the build host.
 # Export locally with `npm run export` instead.
 addons:
@@ -15,22 +13,13 @@ addons:
   # see .slidev-profiles/README.md.
   - '@miragon/slidev-speaker-profiles'
 layout: cover
-eyebrow: Guest lecture · HU Berlin
-footer: Thomas Heinrichs · Miragon · 4 January 2027
+eyebrow: HU Berlin
+footer: Thomas Heinrichs · 04.01.2027
 ---
 
 # From vague wish to **running process**
 
 Process automation in practice
-
----
-id: s-576e6150
-layout: default
-title: Agenda
-class: agenda-slide
----
-
-<Agenda eyebrow="Today" title="Agenda" accent="mixed"></Agenda>
 
 ---
 src: ./chapter/00-welcome/00-welcome.md
@@ -64,9 +53,17 @@ src: ./chapter/06-workshop/06-workshop.md
 id: s-ce073f0c
 layout: closing
 eyebrow: Thank you
-contact: hello@miragon.io
 ---
+
+<SplitView ratio="1/2.1" reverse>
+<template #visual>
+<DiagramFrame padding="compact">
+<Figure src="/resources/00-welcome/linkedin-qr.png" alt="QR code that opens the LinkedIn profile of Thomas Heinrichs" caption="**Connect on LinkedIn**"></Figure>
+</DiagramFrame>
+</template>
 
 # Understand the process before you **automate** it.
 
-Write to us if a question comes up later.
+[thomas.heinrichs@miragon.io](mailto:thomas.heinrichs@miragon.io)
+
+</SplitView>

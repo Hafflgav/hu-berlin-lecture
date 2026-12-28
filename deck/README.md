@@ -6,8 +6,10 @@ This is the part you edit. The deck consumes the [`@miragon/slidev-toolkit`](htt
 
 ## Structure
 
-- **`slides.md`**: the entry. Deck headmatter (theme, addons, event date), the `cover` slide, the Agenda, one `src:` import per chapter, and the `closing` slide.
-- **`chapter/NN-name/`**: one folder per chapter, holding `NN-name.md` (the slides; each opens with a `section` divider, except `00-welcome`, which holds the speaker intro before the first chapter) and a **`resources/`** subfolder with that chapter's own assets (images, photos, `.bpmn`, `.storm`, `.excalidraw.svg`).
+- **`slides.md`**: the entry. Deck headmatter (theme, addons), the `cover` slide, one `src:` import per chapter, and the `closing` slide.
+- **`chapter/NN-name/`**: one folder per chapter, holding `NN-name.md` (the slides; each opens with a `section` divider, except `00-welcome`, which holds the speaker intro and the Agenda before the first chapter) and a **`resources/`** subfolder with that chapter's own assets (images, photos, `.bpmn`, `.storm`, `.excalidraw.svg`).
+- **`global/SlideNumber.vue`**: the footer, only the slide number. `vite.config.ts` swaps it in for the toolkit's footer.
+- **`style.css`**: hides the small grey line above the chapter names on the Agenda, and `class: large-table` for a short table with room to spare.
 - **`public/`**: deck-wide static assets (currently none).
 - **`vite.config.ts`**: serves each chapter's `resources/` at `/resources/<chapter>/<file>` and pre-bundles the shader for a stable PDF export.
 

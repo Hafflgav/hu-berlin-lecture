@@ -54,8 +54,8 @@ jobs:
           distribution: temurin
           java-version: '21'
           cache: maven
-      - name: Load the solution of block 3
-        run: ./mvnw -B -ntp -pl trip-app antrun:run@catch-up -Dblock=3
+      - name: Load the solution of block 4
+        run: ./mvnw -B -ntp -pl trip-app antrun:run@catch-up -Dblock=4
       - name: Test the worker and the process
         run: ./mvnw -B -ntp -pl trip-app test -Dtest=BookHotelWorkerTest,BusinessTripProcessTest
 
@@ -71,9 +71,9 @@ jobs:
           cache: maven
       - name: Start the light stack
         run: docker compose -f stack/docker-compose.yaml up -d --wait
-      - name: Load the solution of block 3 and build
+      - name: Load the solution of block 4 and build
         run: |
-          ./mvnw -B -ntp -pl trip-app antrun:run@catch-up -Dblock=3
+          ./mvnw -B -ntp -pl trip-app antrun:run@catch-up -Dblock=4
           ./mvnw -B -ntp -DskipTests package
       - name: Start the trip app, which deploys the process
         run: |

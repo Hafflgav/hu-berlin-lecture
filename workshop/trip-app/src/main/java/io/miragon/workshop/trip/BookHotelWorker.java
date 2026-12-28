@@ -11,7 +11,7 @@ import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Component;
 
 /**
- * Block 2: book the hotel.
+ * Block 3: book the hotel.
  *
  * <p>The service task "Book hotel" creates a job of type {@code trip.bookHotel} for every trip,
  * and this method picks it up. Right now it always throws, so the job fails, the engine tries
@@ -40,7 +40,7 @@ public class BookHotelWorker {
 
     @JobWorker(type = "trip.bookHotel")
     public Map<String, Object> bookHotel(@Variable String destination, @Variable int nights) {
-        // TODO Block 2: replace the next line with your code
-        throw new UnsupportedOperationException("TODO Block 2: book the hotel");
+        // TODO Block 3: replace the next line with your code
+        throw new UnsupportedOperationException("TODO Block 3: book the hotel");
     }
 }

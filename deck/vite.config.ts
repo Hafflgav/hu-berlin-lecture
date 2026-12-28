@@ -2,7 +2,7 @@
 // config object (no `defineConfig` import) so the file needs no direct `vite`
 // dependency — Slidev brings its own Vite and merges this in.
 //
-// Two things happen here:
+// Three things happen here:
 //
 // 1. `@paper-design/shaders` (used by the BrandMeshBackground) is otherwise
 //    discovered and optimized lazily on first page load. During `slidev export`
@@ -16,6 +16,8 @@
 //    /resources/<chapter>/<...> in dev, and copies them into the build output at
 //    the same path. Layouts resolve asset paths through BASE_URL, so the
 //    frontmatter just points at /resources/<chapter>/<file>.
+//
+// 3. The footer swap: only the slide number, see slideNumberFooter below.
 
 import { readdirSync, statSync, readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs'
 import { resolve, join, relative, dirname, extname, sep } from 'node:path'
@@ -118,8 +120,22 @@ function chapterResources() {
   }
 }
 
+// The toolkit's footer shows date, chapter and position, without an option to
+// change that. This deck wants only the slide number, so the toolkit's import of
+// ChapterFooter.vue resolves to our own component instead.
+function slideNumberFooter() {
+  const footer = resolve(CHAPTER_DIR, '../global/SlideNumber.vue')
+  return {
+    name: 'deck-slide-number-footer',
+    enforce: 'pre',
+    resolveId(source) {
+      if (source.endsWith('/global/ChapterFooter.vue')) return footer
+    },
+  }
+}
+
 export default {
-  plugins: [chapterResources()],
+  plugins: [chapterResources(), slideNumberFooter()],
   optimizeDeps: {
     include: ['@paper-design/shaders', 'randomcolor'],
   },

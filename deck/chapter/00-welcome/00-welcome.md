@@ -2,23 +2,30 @@
 id: s-9bc476a9
 layout: person
 title: Hi, I'm **Thomas**
-eyebrow: Your speaker today
+eyebrow: Introduction
 accent: blue
 speakers:
   - name: Thomas Heinrichs
-    role: Growth & Smart Automation Lead · Miragon
+    role: Solution Architecture Lead · Miragon
     photo: /resources/00-welcome/thomas-heinrichs.jpg
-    bio: I lead the Solution Architecture squad at Miragon in Augsburg, train teams and speak at BPM events. I'm also a Camunda Champion.
+    bio: I design process architectures that scale and connect very different
+      systems, with governance, compliance and operations in view from the
+      start. My background spans classic process management, BPM training and
+      automation in large organizations. I'm a Camunda Champion and speak
+      regularly at conferences.
 ---
+
+For over eight years, I've helped organizations digitize and automate their processes.
 
 ---
 id: s-ebd4dd1d
 layout: content-image
 title: Miragon in a nutshell
-eyebrow: Welcome
+eyebrow: Introduction
 accent: blue
 image: /resources/00-welcome/miragon-workshop.jpg
-imageAlt: A Miragon colleague in a green sweater leads a workshop and holds up a card while a participant listens in the foreground
+imageAlt: A Miragon colleague in a green sweater leads a workshop and holds up a
+  card while a participant listens in the foreground
 side: right
 ---
 
@@ -27,13 +34,13 @@ We speed up process automation by building the know-how **in our clients' teams*
 - Solution architecture and socio-technical analysis
 - AI-supported automation, open to any technology
 - Platform engineering for process engines
-- Our own tools, one of which you will use today
+- Requirements engineering and process analysis
 
 ---
 id: s-61543049
 layout: content
-title: Three ways we work with teams
-eyebrow: Welcome
+title: Three ways we support teams
+eyebrow: Introduction
 accent: blue
 ---
 
@@ -43,16 +50,15 @@ accent: blue
 
 <MediaCard title="Consulting" image="/resources/00-welcome/consulting.jpg" image-alt="Two people seen from behind follow a presentation on a large screen" image-fit="crop" accent="blue-mid">We start with the problem, then help the team choose architecture and tools.</MediaCard>
 
-<MediaCard title="Professional services" image="/resources/00-welcome/services.jpg" image-alt="Two laptops side by side, one showing a BPMN model in the browser and one a development environment, hands on the keyboard" image-fit="crop" accent="blue">We build and run process platforms with the team that owns them.</MediaCard>
+<MediaCard title="Tools and blueprints" image="/resources/00-welcome/services.jpg" image-alt="Two laptops side by side, one showing a BPMN model in the browser and one a development environment, hands on the keyboard" image-fit="crop" accent="blue">Our BPMN Modeler and our process engine blueprints help teams deliver faster.</MediaCard>
 
 </CardGrid>
 
 ---
-id: s-e34196b9
-layout: content
-title: Before we start
-eyebrow: Welcome
-accent: blue
+id: s-576e6150
+layout: default
+title: Agenda
+class: agenda-slide
 ---
 
-<QuizTime name="What do you bring?" href="https://create.kahoot.it/" join="https://kahoot.it" kicker="Kahoot quiz" questions="3">Three quick questions, no points. Kahoot link: placeholder.</QuizTime>
+<Agenda eyebrow="Today" title="Agenda" accent="mixed" preview="none" gap="4rem"></Agenda>

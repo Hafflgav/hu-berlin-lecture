@@ -1,4 +1,4 @@
-// Drives VS Code with the Miragon BPMN Modeler extension, for the Modeler pictures of blocks 0, 1 and 3.
+// Drives VS Code with the Miragon BPMN Modeler extension, for the Modeler pictures of blocks 1, 2 and 4.
 // VS Code runs in a throwaway profile (settings, extensions and a fake HOME in one folder), so your own
 // VS Code, its settings and its extensions stay untouched.
 import { mkdirSync, rmSync, writeFileSync } from 'node:fs';

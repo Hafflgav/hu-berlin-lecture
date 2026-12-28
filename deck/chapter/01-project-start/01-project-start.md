@@ -1,16 +1,16 @@
 ---
 id: s-a8bd3003
 layout: section
-title: Project start
+title: How automation projects start
 index: "01"
 icon: i-lucide-flag
-eyebrow: Chapter 01
+eyebrow: 01 · Project start
 accent: blue
 ---
 
-# How automation projects **really start**
+# How automation projects **usually start**
 
-With a vague wish, rarely with a clear requirement.
+With a vague wish, rarely with a clear goal or requirements.
 
 ---
 id: s-dc53db55
@@ -69,69 +69,38 @@ title: What we find
 eyebrow: 01 · Project start
 accent: blue
 diagram: resources/01-project-start/isolated-solutions.excalidraw.svg
-alt: "Four unconnected systems: a travel request form, a booking portal, accounting and an HR system. Data is copied between them by hand, and email serves as the interface."
+alt: "Four unconnected systems: a travel request form, a booking portal,
+  accounting and an HR system. Data is copied between them by hand, and email
+  serves as the interface."
 side: left
 ratio: "1.6/1"
 height: 22rem
 ---
 
-- Many people, no big picture
+- Work happens in functional silos
+- No unambiguous language between them
 - Old systems without an API
 - Excel and email as glue
 - No one can track a request
 
 ---
-id: s-6c578bc6
-layout: compare
-title: Can't we just use AI for this?
-eyebrow: 01 · Project start
-accent: blue
-leftTitle: What AI changes
-rightTitle: What stays
----
-
-AI changes the tools. **The organizational work remains.**
-
-::left::
-
-- Receipts and emails become data
-- More steps can be automated
-- Drafts come fast but can be wrong
-- Some results become probabilistic
-
-::right::
-
-- A goal and an accountable owner
-- A process worth automating
-- Shared understanding of the work
-- Someone who checks the result
-
----
 id: s-a034789e
-layout: hero
-eyebrow: 01 · Project start
-accent: blue
----
-
-# What do we want to **automate**?
-
----
-id: s-481ea063
 layout: content
-title: "Placeholder: a real project start"
+title: What do we want to automate?
 eyebrow: 01 · Project start
 accent: blue
 ---
 
-<Card title="Project story" accent="blue" icon="i-lucide-pencil">To be filled in by Thomas: an anonymized story of how a real project started, the vague wish it began with, and what the team actually needed.</Card>
+Our example today is a business trip. We cannot automate a wish.
 
----
-id: s-80417f5f
-layout: hero
-eyebrow: 01 · Project start
-accent: blue
----
+<CardGrid cols="3">
 
-# Is automation ever just an **IT project**?
+<Card title="The wish" accent="blue" icon="i-lucide-message-circle">“Business trips should go digital.” Everyone agrees, because everyone imagines something different.</Card>
 
-Every automation decision is also an organizational decision.
+<Card title="The problem" accent="blue-mid" icon="i-lucide-hourglass">One trip takes half a year from request to reimbursement. Most of that time, it waits.</Card>
+
+<Card title="The goal" accent="blue" icon="i-lucide-target">Travellers see where their request stands. The travel office handles only the exceptions.</Card>
+
+</CardGrid>
+
+**Every automation decision is also an organizational decision.**

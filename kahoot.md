@@ -1,17 +1,13 @@
 # Kahoots for the guest lecture
 
-Two Kahoots for the theory part of "From vague wish to running process". Neither exists yet: this file is the source for creating both later via the Kahoot MCP.
+Two Kahoots for the theory part of the lecture. Neither exists yet: this file is the source for creating both later via the Kahoot MCP.
 
 ## How Thomas uses them
 
-- **Kahoot 1, "What do you bring?"**, runs right after the Miragon intro (slide "Before we start" in 00-welcome). It is a poll without points. Thomas reads the answers live and tailors the workshop after the break: how much code to show, how much BPMN to recap and how much engine background to give.
+- **Kahoot 1, "How do you discover a process?"**, closes the discovery chapter (slide "Your turn: discovery" in 03-discovery). Six questions on what the chapter has just shown: shared language, Event Storming, context boundaries and t.BPM.
 - **Kahoot 2, "Process engine, yes or no?"**, opens the wrap-up (slide "Your turn" in 05-wrap-up). Six typical cases, each answered with "Yes, a process engine" or "No, something simpler". The next slide, "The answers", walks through the same six cases with their reasons, so its table and this file must stay in sync.
 - Thomas starts both from a second browser tab and shares the Kahoot host screen in the call. The students join at kahoot.it with their phones.
-- Once a Kahoot exists, replace the placeholder link `https://create.kahoot.it/` in the `href` of its quiz slide with the real start link.
-
-## Poll type
-
-The Poll question type may need a paid Kahoot plan. Fallback if the account has no Poll type: create Kahoot 1 as a Quiz, mark every answer as correct and set every question to no points.
+- Once a Kahoot exists, replace the placeholder link `https://create.kahoot.it/` in the `href` of its quiz slide with the real start link, and drop "Kahoot link: placeholder." from its text.
 
 ## Format
 
@@ -19,40 +15,79 @@ The Poll question type may need a paid Kahoot plan. Fallback if the account has 
 - Answers: at most 75 characters each. " (correct)" follows a correct answer and is not part of the answer text.
 - Why: one short reason, shown after the question.
 
-## Kahoot 1: What do you bring?
+## Kahoot 1: How do you discover a process?
 
-- Type: Poll, no points
-- Timer: 20 s per question
-- Slide: "Before we start" (00-welcome)
+- Type: Quiz, standard points
+- Timer: 30 s per question
+- Slide: "Your turn: discovery" (03-discovery)
 
 ### Question 1
 
-Do you write code?
+The business said “That's not our process.” What was wrong with the prototype?
 
-- Regularly
-- A little
-- Not yet
+- The process logic was completely different
+- IT had chosen the wrong technology
+- It used other words than the business (correct)
+- The business had changed the process
 
-Why: Tells Thomas how much code the workshop can assume.
+Why: The logic was almost the same. The prototype said “Check application”, the business says “Pre-entry”.
 
 ### Question 2
 
-Have you used BPMN outside your courses?
+What do you write on an orange sticky note in Event Storming?
 
-- Yes
-- No
+- Something that happened: “Trip approved” (correct)
+- Something to do: “Approve trip”
+- Someone who acts: “Line manager”
+- Something that hurts: “Nobody approves”
 
-Why: Tells Thomas whether to recap the basics or go straight to executable models.
+Why: Orange notes are events, in the past tense. People rarely argue about them: it happened or it did not.
 
 ### Question 3
 
-Have you ever worked with a process engine?
+Two people disagree in the middle of an Event Storming. What now?
 
-- Yes, Camunda
-- Yes, another one
-- Not yet
+- Discuss it until everyone agrees
+- Let the most senior person decide
+- Leave the topic out
+- Mark it with a pink hotspot and move on (correct)
 
-Why: Tells Thomas how much engine background to give before the Camunda 8 workshop.
+Why: The hotspot keeps the question visible without stopping the group.
+
+### Question 4
+
+For one team a “trip” is a request, for another a stack of receipts. What have you found?
+
+- A mistake in the glossary
+- A boundary between two contexts (correct)
+- A team that needs training
+- A word that nobody may use any more
+
+Why: Where a word changes its meaning, one bounded context ends and the next one begins.
+
+### Question 5
+
+The big picture shows which part needs the most improvement. What comes next?
+
+- Another Big Picture with more people
+- A prototype of the whole process
+- A t.BPM workshop with the people who know that part (correct)
+- A process engine for everything
+
+Why: Now one process in detail, with a smaller group.
+
+### Question 6
+
+In t.BPM you have agreed on scope, start and end. What do you lay out next?
+
+- All exceptions
+- Only the happy path (correct)
+- Roles and documents
+- The database tables
+
+Why: Frame, approach, enrich, validate: roles, documents and exceptions follow in phase 3.
+
+Optional: the question to drop if time runs short. Then also set `questions="5"` on the quiz slide and change "Six questions" to "Five questions" in its text.
 
 ## Kahoot 2: Process engine, yes or no?
 
@@ -86,7 +121,7 @@ An order runs across several services. Payment fails, so the stock reservation m
 - Yes, a process engine (correct)
 - No, something simpler
 
-Why: Undo across services (saga). The engine knows which steps are done and compensates them.
+Why: It must undo steps across services. The engine knows which steps are done and compensates them.
 
 ### Question 4
 

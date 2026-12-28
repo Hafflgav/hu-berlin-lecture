@@ -1,4 +1,4 @@
-// Renders the target model of block 3 as SVG, with the elements that block 3 adds in blue.
+// Renders the target model of block 4 as SVG, with the elements that block 4 adds in blue.
 // Usage: node render-bpmn.mjs <out dir>
 import { chromium } from 'playwright';
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -12,7 +12,7 @@ const BLUE = '#335DE5';
 
 const models = [
   {
-    src: 'solutions/block-3/src/main/resources/process/business-trip.bpmn', out: 'model-block-3.svg',
+    src: 'solutions/block-4/src/main/resources/process/business-trip.bpmn', out: 'model-block-4.svg',
     highlight: ['BoundaryEvent_NoHotel', 'EndEvent_TripCancelled', 'Flow_NoHotelToCancelled'],
   },
 ];

@@ -49,7 +49,7 @@
             <!--
                 ./mvnw verify runs only the tests that pass on the starting state. The two below are
                 started by name, which overrides these excludes:
-                  ./mvnw -pl trip-app test -Dtest=BookHotelWorkerTest      self-check for block 2
+                  ./mvnw -pl trip-app test -Dtest=BookHotelWorkerTest      self-check for block 3
                   ./mvnw -pl trip-app test -Dtest=BusinessTripProcessTest  whole process, needs Docker
             -->
             <plugin>
@@ -65,7 +65,7 @@
 
             <!--
                 Catch-up: copies the solution of a block over your files.
-                  ./mvnw -pl trip-app antrun:run@catch-up -Dblock=2
+                  ./mvnw -pl trip-app antrun:run@catch-up -Dblock=3
                 Your current files are saved to workshop/.catch-up-backup/<time> first.
             -->
             <plugin>
@@ -77,10 +77,10 @@
                         <phase>none</phase>
                         <configuration>
                             <target>
-                                <fail unless="block" message="Which block? Add -Dblock=1, -Dblock=2 or -Dblock=3."/>
+                                <fail unless="block" message="Which block? Add -Dblock=2, -Dblock=3 or -Dblock=4."/>
                                 <property name="solution" location="${project.basedir}/../solutions/block-${block}"/>
                                 <available file="${solution}" type="dir" property="solution.exists"/>
-                                <fail unless="solution.exists" message="There is no solution for block ${block}. Use 1, 2 or 3."/>
+                                <fail unless="solution.exists" message="There is no solution for block ${block}. Use 2, 3 or 4."/>
                                 <tstamp>
                                     <format property="catch-up.time" pattern="yyyy-MM-dd_HH-mm-ss"/>
                                 </tstamp>
