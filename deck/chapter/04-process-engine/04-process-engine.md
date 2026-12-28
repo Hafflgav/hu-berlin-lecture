@@ -269,3 +269,25 @@ AI is more than a new tool. **Like any digital transformation, it changes how we
 - A process worth automating
 - Shared understanding of the work
 - Someone who checks the result
+
+---
+id: s-cf650fd2
+layout: content
+title: Where AI helps in the BPM lifecycle
+eyebrow: 04 · Process engine
+accent: blue
+---
+
+<SplitView ratio="1/1.15">
+<template #visual>
+<Figure src="/resources/04-process-engine/bpm-lifecycle.excalidraw.svg" alt="The BPM lifecycle as a circle of four phases: 1 Model, 2 Implement, 3 Execute, 4 Optimize, and back to Model"></Figure>
+</template>
+<StepList>
+<Step label="Model">AI drafts a model from workshop notes, the experts correct it</Step>
+<Step label="Implement">AI drafts forms and tests, developers review them</Step>
+<Step label="Execute">AI reads the receipts as one step, the process stays in control</Step>
+<Step label="Optimize">AI finds patterns in past trips, the process owner decides what changes</Step>
+</StepList>
+</SplitView>
+
+**Documenting gets automated. Designing becomes more important.**
