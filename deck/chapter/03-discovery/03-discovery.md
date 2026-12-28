@@ -1,16 +1,16 @@
 ---
 id: s-39399cc4
 layout: section
-title: Discovery
+title: Conducting a process discovery
 index: "03"
 icon: i-lucide-search
-eyebrow: Chapter 03
+eyebrow: 03 · Discovery
 accent: blue
 ---
 
-# From vague wish to **concrete process**
+# From vague requirements to **concrete processes**
 
-Discover the process together before anyone builds it.
+How do we get every perspective into one room?
 
 ---
 id: s-0d8fa76f
@@ -19,17 +19,23 @@ title: Our path through discovery
 eyebrow: 03 · Discovery
 accent: blue
 diagram: resources/03-discovery/discovery-path.excalidraw.svg
-alt: "The discovery path from left to right: a vague wish leads to Strategic DDD with three bounded contexts, then to a Big Picture Event Storming board, and one cluster of that board is zoomed into a t.BPM process model that yields automation candidates."
+alt: "The discovery path from left to right: vague requirements lead to a Big
+  Picture Event Storming board, which helps to understand the domain. One
+  cluster of the board is zoomed into a process model, made with t.BPM or
+  Process Event Storming to look closely at one subdomain. Its steps become the
+  top row of a feature map that collects requirements and features."
 ---
 
-Three methods take you from a **vague wish** to processes worth automating.
+First the whole domain, then one part of it, then the **features** that part needs.
 
 ---
 id: s-70b4cbba
-layout: content
+layout: content-image
 title: The classic workshop
 eyebrow: 03 · Discovery
 accent: blue
+image: /resources/03-discovery/frustrated-at-laptop.jpg
+imageAlt: "A man in a blue jacket sits at his laptop and holds his head in both hands."
 ---
 
 Many process models are made like this, and they **go out of date** fast.
@@ -104,19 +110,19 @@ eyebrow: 03 · Discovery
 accent: blue
 ---
 
-# Strategic **domain-driven design**
+# What we want to **find out together**
 
-A shared language, and where it ends.
+Three goals: one language, clear boundaries, and where to invest.
 
 ---
 id: s-64062b6c
 layout: content
-title: Ubiquitous language
+title: "Goal 1: one shared language"
 eyebrow: 03 · Discovery
 accent: blue
 ---
 
-In a **ubiquitous language** (Eric Evans, 2003), business and IT use the same words: in conversation, in the model and in the software.
+In a **ubiquitous language**, business and IT use the same words: in conversation, in the model and in the software.
 
 <CardGrid cols="3">
 
@@ -131,7 +137,7 @@ In a **ubiquitous language** (Eric Evans, 2003), business and IT use the same wo
 ---
 id: s-bafc1052
 layout: content
-title: One word, three meanings
+title: "Goal 2: clear boundaries"
 eyebrow: 03 · Discovery
 accent: blue
 ---
@@ -149,7 +155,7 @@ A **bounded context** is where one model applies and every word has one meaning.
 ---
 id: s-280b102b
 layout: content
-title: Core, supporting, generic
+title: "Goal 3: know where to invest"
 eyebrow: 03 · Discovery
 accent: blue
 ---
@@ -223,9 +229,9 @@ eyebrow: 03 · Discovery
 accent: blue
 ---
 
-<SplitView ratio="1/2">
+<SplitView ratio="1.15/1">
 <template #visual>
-<Figure src="resources/03-discovery/es-floor.jpg" alt="About twenty orange event sticky notes with handwritten events, scattered on a wooden floor." max-height="290px" caption="After step 1: no order yet."></Figure>
+<Figure src="resources/03-discovery/es-window.jpg" alt="Two workshop participants, seen from behind, sort about twenty orange event sticky notes on a large window." max-height="320px" caption="Sorting the events together."></Figure>
 </template>
 
 <StepList>
@@ -278,6 +284,30 @@ Write the steps around a hotspot as when-then rules (policies): “When the trip
 **If the answer needs memory, the process is a candidate for an engine.**
 
 ---
+id: s-dc42d313
+layout: compare
+title: From the big picture to one process
+eyebrow: 03 · Discovery
+accent: blue
+leftTitle: Big Picture Event Storming
+rightTitle: t.BPM workshop
+---
+
+We go deeper where the domain **needs the most improvement**.
+
+::left::
+
+- The whole business trip
+- Everyone who is involved
+- Shows where the problems are
+
+::right::
+
+- One part of it, such as booking
+- Only the people who know that part
+- Shows each step and exception
+
+---
 id: s-f3361a75
 layout: subsection
 index: "3.3"
@@ -322,23 +352,18 @@ The process in the photos: building a house, from “Plot acquired” to “Move
 </CardGrid>
 
 ---
-id: s-9f5a4af3
+id: s-e45d41b9
 layout: content
-title: From the table to BPMN
+title: Feature map with process context
 eyebrow: 03 · Discovery
 accent: blue
 ---
 
-Only automate a validated process. **A wrong model becomes wrong software.**
+In this bike leasing example, every feature has **its place in the process**.
 
-| On the table | In BPMN | In the trip |
-|---|---|---|
-| Activity card | Task | Approve trip |
-| Event card | Start, intermediate or end event | Trip requested |
-| Gateway card | Exclusive or parallel gateway | Approved? |
-| Document card | Data object | Travel request form |
-| Role | Lane | Travel office |
-| Outside party | Pool | Hotel |
+<DiagramFrame>
+<Figure src="resources/03-discovery/feature-map.png" alt="Bike leasing process as a BPMN model, from Leasing application received to Leasing active or Application rejected, with five orange feature notes: the app skeleton on the pool, application validation on Validate application, credit check and decision on Check credit rating, contract services on Send contract and contract partners on Order bike." max-height="260px"></Figure>
+</DiagramFrame>
 
 ---
 id: s-4d11b9ab
@@ -353,9 +378,10 @@ We combine them: each one answers a different question.
 | You want to know | Reach for | You get |
 |---|---|---|
 | What happens end to end? | Big Picture Event Storming | Timeline, hotspots |
-| Who does what in one process? | t.BPM workshop | A validated model |
-| What does one expert know? | Interview | One view, in depth |
-| What happened in real cases? | Documents, event logs | Facts, not reasons |
+| How does one process run? | t.BPM or Process Event Storming | Validated model |
+| What do we have to build? | Feature map | Features per step |
+| What does an expert know? | Interview | One view, in depth |
+| What really happened? | Documents, event logs | Facts, not reasons |
 
 **One person typing while the others watch is still an interview.**
 

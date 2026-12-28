@@ -1,16 +1,16 @@
 ---
 id: s-220f3355
 layout: section
-title: Socio-technical systems
+title: How people, processes and technology interact
 index: "02"
 icon: i-lucide-users
-eyebrow: Chapter 02
+eyebrow: 02 · Socio-technical systems
 accent: blue
 ---
 
 # We automate in **socio-technical systems**
 
-People, tasks, structure and technology depend on each other.
+People, processes, structure and technology depend on each other.
 
 ---
 id: s-1e5f0231
@@ -19,42 +19,58 @@ title: Technology never changes alone
 eyebrow: 02 · Socio-technical systems
 accent: blue
 diagram: resources/02-socio-technical/sts-model.excalidraw.svg
-alt: "Technology changed, and arrows lead from it to the other three elements: people (new skills, new fears), tasks and processes (new hand-offs), structure and culture (new roles and rules)."
+alt: "Four elements that all influence each other: new tools need new skills
+  (technology to people), fear of automation creates workarounds (people to
+  processes), end-to-end processes need cross-functional teams (processes to
+  structure and culture), silos lead to fragmented systems (structure and
+  culture to technology). Dashed arrows link the diagonals."
 ---
 
-Change the technology and **the other three shift**, on purpose or as a side effect. After Leavitt (1965).
+Change one of them and **the others shift**, on purpose or as a side effect.
 
 ---
 id: s-7b9ddb71
-layout: content
+layout: content-image
 title: Lessons from a coal mine
 eyebrow: 02 · Socio-technical systems
 accent: blue
+image: /resources/02-socio-technical/coal-face-1942.jpg
+imageAlt: A miner kneels in a low tunnel between wooden props and loads coal
+  onto a conveyor by the light of a lamp
+side: right
+ratio: "1/1.25"
 ---
 
-British coal mines in the late 1940s: new machines, disappointing results.
+British mines, late 1940s: new machines, weak results.
 
 <StepList>
-<Step label="Study">Trist and Bamforth ask how mechanization changed the work underground.</Step>
-<Step label="Observation">Mechanized longwall mining replaces small, self-organized teams with rigid shifts. Output falls short, absenteeism rises.</Step>
-<Step label="Insight">Improve the social and the technical system together. This was later called joint optimization.</Step>
+<Step label="Study">Trist and Bamforth ask how machines changed the work.</Step>
+<Step label="Observation">Rigid shifts replace small, self-organized teams. Output falls short, absenteeism rises.</Step>
+<Step label="Insight">Improve the social and the technical system together: joint optimization.</Step>
 </StepList>
 
 *Source: Trist & Bamforth (1951), Human Relations 4(1).*
 
 ---
 id: s-85116793
-layout: content
+layout: excalidraw
 title: Conway’s Law
 eyebrow: 02 · Socio-technical systems
 accent: blue
+diagram: resources/02-socio-technical/conway.excalidraw.svg
+alt: "Three departments, travel office, accounting and HR, are only loosely
+  connected. The systems they build show the same pattern: booking portal,
+  accounting system and HR system, just as loosely connected."
+side: left
+ratio: "1.35/1"
+height: 22rem
 ---
 
-<Card title="Melvin Conway, 1968" accent="blue" icon="i-lucide-quote" class="mb-6">“Organizations which design systems (in the broad sense used here) are constrained to produce designs which are copies of the communication structures of these organizations.”</Card>
+<Card title="Melvin Conway, 1968" accent="blue" class="mb-4">“Organizations which design systems […] are constrained to produce designs which are copies of the communication structures of these organizations.”</Card>
 
-In plain words: **your system mirrors how your teams talk to each other.**
-
-Team boundaries become process boundaries. We come back to this in chapter 4.
+- Close teams build tightly coupled systems
+- Separate departments build interfaces
+- Want another architecture? **Reshape the teams**
 
 ---
 id: s-189c563f
@@ -98,6 +114,7 @@ Are we automating the right process, or only the existing one?
 id: s-1d88ad5d
 layout: content
 title: After go-live, roles change
+class: large-table
 eyebrow: 02 · Socio-technical systems
 accent: blue
 ---
@@ -109,14 +126,3 @@ One business trip, before and after automation.
 | Traveller | Emails a PDF, then waits | Submits online, sees the status |
 | Line manager | Weighs trust and context | Can only approve or reject |
 | Travel office | Types up requests, chases details | Handles only the exceptions |
-
-The system records who did what and when. **Measure the process, not the people.**
-
----
-id: s-f82983f8
-layout: hero
-eyebrow: 02 · Socio-technical systems
-accent: blue
----
-
-# How do we get **every perspective** into one room?

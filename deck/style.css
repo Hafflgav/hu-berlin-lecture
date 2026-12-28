@@ -1,0 +1,15 @@
+/* The agenda shows only the chapter names. The toolkit's <Agenda> has no prop
+   to drop the small grey line above them, and falls back to "Chapter 01". */
+.agenda-slide .step-eyebrow {
+  display: none;
+}
+
+/* A short table with room to spare: `class: large-table` in the frontmatter.
+   #print-container is Slidev's export view. */
+:is(#slideshow, #print-container) .large-table table {
+  width: 100%;
+  font-size: 1.1rem;
+}
+:is(#slideshow, #print-container) .large-table :is(th, td) {
+  padding: 0.9rem 1.25rem;
+}

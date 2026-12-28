@@ -1,13 +1,13 @@
 # Kahoots for the guest lecture
 
-Two Kahoots for the theory part of "From vague wish to running process". Neither exists yet: this file is the source for creating both later via the Kahoot MCP.
+Two Kahoots for "From vague wish to running process", one in use and one parked. Neither exists yet: this file is the source for creating them later via the Kahoot MCP.
 
 ## How Thomas uses them
 
-- **Kahoot 1, "What do you bring?"**, runs right after the Miragon intro (slide "Before we start" in 00-welcome). It is a poll without points. Thomas reads the answers live and tailors the workshop after the break: how much code to show, how much BPMN to recap and how much engine background to give.
+- **Kahoot 1, "What do you bring?"**, is parked: the lecture no longer opens with a quiz, so no slide uses it. The questions stay here in case Thomas wants them later, for example before the workshop.
 - **Kahoot 2, "Process engine, yes or no?"**, opens the wrap-up (slide "Your turn" in 05-wrap-up). Six typical cases, each answered with "Yes, a process engine" or "No, something simpler". The next slide, "The answers", walks through the same six cases with their reasons, so its table and this file must stay in sync.
-- Thomas starts both from a second browser tab and shares the Kahoot host screen in the call. The students join at kahoot.it with their phones.
-- Once a Kahoot exists, replace the placeholder link `https://create.kahoot.it/` in the `href` of its quiz slide with the real start link.
+- Thomas starts it from a second browser tab and shares the Kahoot host screen in the call. The students join at kahoot.it with their phones.
+- Once Kahoot 2 exists, replace the placeholder link `https://create.kahoot.it/` in the `href` of its quiz slide with the real start link.
 
 ## Poll type
 
@@ -23,7 +23,7 @@ The Poll question type may need a paid Kahoot plan. Fallback if the account has 
 
 - Type: Poll, no points
 - Timer: 20 s per question
-- Slide: "Before we start" (00-welcome)
+- Slide: none (parked)
 
 ### Question 1
 
@@ -86,7 +86,7 @@ An order runs across several services. Payment fails, so the stock reservation m
 - Yes, a process engine (correct)
 - No, something simpler
 
-Why: Undo across services (saga). The engine knows which steps are done and compensates them.
+Why: It must undo steps across services. The engine knows which steps are done and compensates them.
 
 ### Question 4
 

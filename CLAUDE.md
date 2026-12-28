@@ -8,11 +8,12 @@ This repo is the guest lecture "From vague wish to running process" (process aut
 - **No speaker notes.** No `<!-- … -->` blocks in slide files, no `Transition:` lines. This overrides the pre-flight checklist below and the `slides` skill's notes convention.
 - **Never name a customer or client**, in no slide, file name, BPMN or `.storm` id, label, comment, commit message or image. Project stories stay anonymized ("a large insurer"). The business trip is a generic example without an origin story.
 - **Placeholders stay visible on the slide** (title "Placeholder: …", body "To be filled in by Thomas: …") and are listed in `README.md`.
-- **`deck/chapter/00-welcome/` has no `section` slide on purpose**: the speaker intro, Miragon and the first Kahoot sit before the first chapter, so the Agenda keeps six chapters with previews.
+- **`deck/chapter/00-welcome/` has no `section` slide on purpose**: the speaker intro, Miragon and the Agenda sit before the first chapter, so the Agenda keeps six chapters. The Agenda comes after the intro and shows only the timeline (`preview="none"`, no slide miniatures). It takes the chapter names from the `title` of the `section` slides; `deck/style.css` hides the small grey `eyebrow` above them.
+- **The footer shows only the slide number**, no date and no chapter: `deck/global/SlideNumber.vue` replaces the toolkit's footer via `deck/vite.config.ts`.
 - **No code on slides.** The lecture explains job workers without code; code belongs to the workshop.
-- **Photos**: only from Miragon sources, metadata (EXIF/GPS) stripped, no stock photos with strangers.
+- **Photos**: only from Miragon sources, metadata (EXIF/GPS) stripped, no stock photos with strangers. Two exceptions, both credited in `README.md`: the public domain coal mine photo in chapter 02 and the CC0 photo of the frustrated man at a laptop in chapter 03, which Thomas asked for.
 - The toolkit is the npm package in `node_modules/@miragon/slidev-toolkit/` (the `packages/toolkit/` paths below refer to the template's source repo). There is no `scripts/shot.mjs`: screenshot slides with `npx slidev export deck/slides.md --format png --range <n> --output <dir>`.
-- Kahoot questions live in `kahoot.md`; the `<QuizTime>` links are placeholders until the Kahoots exist.
+- Kahoot questions live in `kahoot.md`; the `<QuizTime>` link is a placeholder until the Kahoot exists.
 
 > This file is read automatically by Claude Code on every task.
 > It is intentionally short. **The authoring guide is the `slides` skill**, shipped by the auto-installed `miragon-slidev` Claude Code plugin (invoked as `miragon-slidev:slides`); the rendering truth is the code in `packages/toolkit/` (`styles/theme.css`, `layouts/*.vue`, `components/*.vue`).

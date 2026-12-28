@@ -1,10 +1,10 @@
 ---
 id: s-1cd8bc65
 layout: section
-title: Workshop
+title: Automating a process with Camunda 8
 index: "06"
 icon: i-lucide-laptop
-eyebrow: Chapter 06
+eyebrow: 06 · Workshop
 accent: blue
 ---
 

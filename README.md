@@ -12,9 +12,9 @@ The lecture runs remotely via MS Teams, in three parts:
 | Break | |
 | Workshop: automating a process with Camunda 8 | `workshop/` |
 
-The audience: about 20 to 25 master's students who know BPMN and bring different amounts of coding experience. The theory part therefore keeps the core simple, shows Event Storming and t.BPM with real photos instead of doing them live, and uses two Kahoots to make joining in easy.
+The audience: about 20 to 25 master's students who know BPMN and bring different amounts of coding experience. The theory part therefore keeps the core simple, shows Event Storming and t.BPM with real photos instead of doing them live, and uses a Kahoot to make joining in easy.
 
-This is the **first draft** of the theory deck. Missing project stories and the Kahoot links are visible placeholders on the slides (see [Placeholders](#placeholders)).
+This is the **first draft** of the theory deck. The Kahoot link and the workshop introduction are visible placeholders on the slides (see [Placeholders](#placeholders)).
 
 ## Run and present
 
@@ -29,15 +29,15 @@ npm run verify:ci  # brand and layout checks per slide (starts its own Slidev an
 npm run export     # local PDF, one page per click step
 ```
 
-When presenting: press `p` for presenter mode and `o` for the overview. Keep the Kahoot host screen in a second tab; the two quiz slides say when to switch.
+When presenting: press `p` for presenter mode and `o` for the overview. Keep the Kahoot host screen in a second tab; the quiz slide says when to switch.
 
 ## Repository layout
 
 | Path | What it is |
 |---|---|
-| `deck/slides.md` | Entry: headmatter, cover, Agenda, one import per chapter, closing |
+| `deck/slides.md` | Entry: headmatter, cover, one import per chapter, closing |
 | `deck/chapter/NN-name/` | One folder per chapter: `NN-name.md` (the slides) and `resources/` (photos, diagrams, BPMN, Event Storming board) |
-| `kahoot.md` | Both Kahoots as plain lists, ready to be created via MCP |
+| `kahoot.md` | The Kahoot questions as plain lists, ready to be created via MCP |
 | `workshop/` | The Camunda 8 workshop: block pages, local stack, trip app, traffic generator, solutions ([README](workshop/README.md)) |
 | `CLAUDE.md` | Rules for working on this deck with Claude Code (deck-specific rules first) |
 | `slidev-validator.config.mjs` | Configuration of the brand checks (`npm run verify`) |
@@ -48,13 +48,13 @@ The design system is the npm package `@miragon/slidev-toolkit`; the deck only fi
 
 | # | Chapter | Slides | Live parts |
 |---|---|---:|---|
-| | Cover, Agenda | 2 | |
-| 00 | Welcome: speaker, Miragon, Kahoot 1 | 4 | Kahoot 1 "What do you bring?" |
-| 01 | How automation projects really start | 8 | Project story |
-| 02 | We automate in socio-technical systems | 8 | |
-| 03 | From vague wish to concrete process (strategic DDD, Big Picture Event Storming, t.BPM) | 22 | Insurance story |
-| 04 | When a process engine pays off (the core) | 19 | Token demo; project story |
-| 05 | Wrap-up: Kahoot 2, takeaways, questions, break | 6 | Kahoot 2 "Process engine, yes or no?" |
+| | Cover | 1 | |
+| 00 | Welcome: speaker, Miragon, Agenda | 4 | |
+| 01 | How automation projects usually start | 5 | |
+| 02 | We automate in socio-technical systems | 7 | |
+| 03 | From vague requirements to concrete processes (goals, Big Picture Event Storming, t.BPM, feature map) | 23 | Insurance story |
+| 04 | When a process engine pays off (the core), and what AI changes | 13 | Token demo |
+| 05 | Wrap-up: Kahoot, takeaways, questions, break | 6 | Kahoot "Process engine, yes or no?" |
 | | Break | | |
 | 06 | Workshop: automating a process with Camunda 8 (placeholder) | 1 | |
 | | Closing | 1 | |
@@ -63,7 +63,10 @@ The red thread: projects start with vague wishes (01), automation changes a soci
 
 ## Rights
 
-This repository carries no licence. Its texts, diagrams and photos are published for this lecture and may not be reused without permission; this applies especially to the photos of people. Quotes and references belong to their authors.
+This repository carries no licence. Its texts, diagrams and photos are published for this lecture and may not be reused without permission; this applies especially to the photos of people. Quotes and references belong to their authors. Two photos are not ours:
+
+- Coal mine (chapter 02): Ministry of Information, 1942, public domain, [Imperial War Museums D 8268 via Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Men_of_the_Mine-_Life_at_the_Coal_Face,_Britain,_1942_D8268.jpg)
+- Frustrated man at a laptop (chapter 03): “Business Man” by Direct Media, CC0 1.0, [StockSnap](https://stocksnap.io/photo/business-man-VISYYURYFA)
 
 The exception is `workshop/`: it is under the MIT licence ([`workshop/LICENSE`](workshop/LICENSE)), so students may keep and reuse their code. Its stack files, derived from Camunda's Docker Compose distribution, and the Maven Wrapper are under the Apache License 2.0 ([`workshop/NOTICE`](workshop/NOTICE)).
 
@@ -73,8 +76,5 @@ Visible on the slides, so nothing incomplete goes unnoticed in a rehearsal.
 
 | Slide | What is missing |
 |---|---|
-| 01, "Placeholder: a real project start" | An anonymized story of how a real project started, the vague wish it began with, and what the team actually needed |
-| 04, "Placeholder: when an engine paid off" | An anonymized project where a process engine paid off, or where something simpler was the better call |
-| 00, "Before we start" (Kahoot 1) | The Kahoot link: `href` points to `https://create.kahoot.it/` until the Kahoot exists |
-| 05, "Your turn" (Kahoot 2) | The same for the second Kahoot |
+| 05, "Your turn" | The Kahoot link: `href` points to `https://create.kahoot.it/` until the Kahoot exists |
 | 06, "Workshop" | The slides that introduce the workshop. The exercise itself is ready in [`workshop/`](workshop/README.md) |

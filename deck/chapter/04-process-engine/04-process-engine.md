@@ -1,10 +1,10 @@
 ---
 id: s-38037d29
 layout: section
-title: Process engine
+title: When a process engine pays off
 index: "04"
 icon: i-lucide-workflow
-eyebrow: Chapter 04
+eyebrow: 04 · Process engine
 accent: blue
 ---
 
@@ -45,52 +45,25 @@ An engine coordinates the steps. An API or a bot connects one step to a system.
 
 ---
 id: s-dfc4aa69
-layout: compare
-title: Orchestration or choreography?
+layout: excalidraw
+title: What orchestration means
 eyebrow: 04 · Process engine
 accent: blue
-leftTitle: Orchestration
-rightTitle: Choreography
+diagram: resources/04-process-engine/orchestration.excalidraw.svg
+alt: "The process engine starts three steps one after the other: Approve trip,
+  done by the line manager, Book flight, done by the airline API, and Book
+  hotel, done by the hotel API."
+side: left
+ratio: "1.35/1"
+height: 20rem
 ---
 
-Orchestration is command-driven. Choreography is event-driven.
+People and systems do the work. The engine is the **conductor**.
 
-::left::
-
-- A conductor decides what runs next
+- It decides which step comes next
 - “Book flight” is a command
+- Each system knows only its own job
 - One place shows the whole flow
-- Risk: a central bottleneck
-
-::right::
-
-- Services react to what has happened
-- “Trip completed” is an event
-- Teams stay autonomous
-- Risk: nobody sees the whole flow
-
----
-id: s-993322e6
-layout: window
-title: Orchestrate inside, choreograph between
-eyebrow: 04 · Process engine
-accent: blue
-tabs:
-  - label: Inside a context
-    icon: i-lucide-workflow
-    caption: "**Inside Booking and travel:** one engine issues the commands Book flight and Book hotel."
-  - label: Between contexts
-    icon: i-lucide-megaphone
-    caption: "**Between contexts:** Booking and travel emits Trip completed; Expense reimbursement reacts."
----
-
-<Figure src="resources/04-process-engine/orchestrate-inside.excalidraw.svg" max-height="200px" alt="Inside the Booking and travel context, a process engine commands the two steps Book flight and Book hotel, which run one after the other"></Figure>
-
-<Figure src="resources/04-process-engine/choreograph-between.excalidraw.svg" max-height="200px" alt="The Booking and travel context emits the event Trip completed, and the Expense reimbursement context reacts to it on its own"></Figure>
-
-::lead::
-
-Conway again: each team orchestrates its own context and publishes events to the others.
 
 ---
 id: s-9805140d
@@ -99,9 +72,9 @@ eyebrow: 04 · Process engine
 accent: blue
 ---
 
-# Three weeks per business trip. How do you **keep track**?
+# What does a process engine give you **out of the box**?
 
-Most of the time the process just waits.
+Let's follow one business trip.
 
 ---
 id: s-f77604be
@@ -112,36 +85,14 @@ accent: blue
 ---
 
 <DiagramFrame class="mb-4">
-<Figure src="resources/04-process-engine/timeline-fail.excalidraw.svg" alt="Timeline of one business trip over twenty days with lanes for traveller, approver and travel office, a long wait for approval, the reimbursement at the end, and four numbered failure points"></Figure>
+<Figure src="resources/04-process-engine/trip-breaks.excalidraw.svg" alt="One business trip as six steps: request trip, approve trip, book flight, book hotel, travel and reimburse expenses. Four of them carry a numbered failure point: 1 at approve trip, 2 at book flight, 3 at book hotel and 4 at reimburse expenses."></Figure>
 </DiagramFrame>
 
 <StepList>
-<Step label="State">the request waits for days and must survive a restart</Step>
+<Step label="State">the request waits for the approver and must survive a restart</Step>
 <Step label="Retry">the airline API is down; try again, but book only once</Step>
 <Step label="Compensation">no hotel, so cancel the flight</Step>
 <Step label="Visibility">the traveller asks where the reimbursement is</Step>
-</StepList>
-
----
-id: s-dfdb3e67
-layout: content
-title: Build it yourself?
-eyebrow: 04 · Process engine
-accent: blue
----
-
-<DiagramFrame class="mb-4">
-<Figure src="resources/04-process-engine/roll-your-own.excalidraw.svg" alt="A hand-built workflow: a scheduled job runs every five minutes, a status table holds each trip request with its status and retry count, and a service with one big switch on the status calls the airline API and the hotel API and writes to an audit table"></Figure>
-</DiagramFrame>
-
-<StepList>
-<Step label="Happy path">a scheduled job, a status table and a switch work fine</Step>
-<Step label="In production">you add timers, retries, undo, audit, versions and locking</Step>
-<Step label="In the end">
-
-you have built **most of an engine, badly**
-
-</Step>
 </StepList>
 
 ---
@@ -165,53 +116,6 @@ accent: blue
 </CardGrid>
 
 The engine executes **the BPMN file** itself.
-
----
-id: s-20abf236
-layout: excalidraw
-title: "Saga: undo instead of rollback"
-eyebrow: 04 · Process engine
-accent: blue
-diagram: resources/04-process-engine/saga.excalidraw.svg
-alt: "Saga for booking a trip: book flight, book hotel, then book car fails; the compensations cancel the hotel first and the flight last"
----
-
-The bookings share no transaction. If the car booking fails, the saga undoes the others, **most recent first**.
-
----
-id: s-6725363a
-layout: bpmn
-title: Timers and escalation
-eyebrow: 04 · Process engine
-accent: blue
-diagram: /resources/04-process-engine/approval-timers.bpmn
-diagramAlt: "Approve trip with two timers: after two days a non-interrupting timer reminds the approver, after five days an interrupting timer lets a deputy decide"
-mode: static
-side: right
-ratio: "1.4/1"
-height: 320px
----
-
-- **Non-interrupting:** sends a reminder and keeps the task open
-- **Interrupting:** ends the task and lets a deputy decide
-- Durations use ISO 8601: `P2D` is two days
-
----
-id: s-b66b7693
-layout: content
-title: Retries, then an incident
-eyebrow: 04 · Process engine
-accent: blue
----
-
-<DiagramFrame class="mb-4">
-<Figure src="resources/04-process-engine/retry-loop.excalidraw.svg" alt="Retry loop: the job runs and fails with its state kept, then the engine checks whether retries are left; if yes, the job runs again after an optional delay, if no, it raises an incident"></Figure>
-</DiagramFrame>
-
-- Most failures we see are temporary
-- Retries are **limited**, three attempts by default
-- An **incident** pauses the trip until someone fixes the cause
-- Then a retry continues the trip where it stopped
 
 ---
 id: s-6a1cd1de
@@ -246,7 +150,10 @@ title: How code meets the engine
 eyebrow: 04 · Process engine
 accent: blue
 diagram: resources/04-process-engine/job-worker.excalidraw.svg
-alt: "Job worker in four steps: the service task Book hotel with job type trip.bookHotel makes the process engine create a job (1), the worker, your code, activates it (2), calls the hotel API (3) and completes the job (4)."
+alt: "Job worker in four numbered steps: 1, the service task Book hotel with job
+  type trip.bookHotel creates a job in the process engine. 2, the worker, your
+  code, fetches the job. 3, it calls the hotel API. 4, it reports back to the
+  engine."
 ---
 
 The engine never calls your code: a worker **asks for jobs** of its type, does the work and reports back.
@@ -267,7 +174,7 @@ Every worker answers the engine in one of three ways.
 
 <Card title="Business error" accent="blue-mid" icon="i-lucide-git-branch">“No hotel available” is a BPMN error. A boundary event catches it, and the model decides what follows.</Card>
 
-<Card title="Technical failure" accent="blue" icon="i-lucide-server-crash">The hotel API is down. The engine tries again, then raises an incident.</Card>
+<Card title="Technical failure" accent="blue" icon="i-lucide-server-crash">The hotel API is down. The engine tries again. If that fails too, it raises an incident and waits for someone to fix it.</Card>
 
 </CardGrid>
 
@@ -300,36 +207,6 @@ An engine is a platform you have to run. It pays off when there is a lot to coor
 - The rules are still unclear
 
 ---
-id: s-1a8fe2eb
-layout: goodbad
-title: A three-page form on the engine?
-eyebrow: 04 · Process engine
-prompt: "A traveller fills in a three-page trip request. Where does it belong?"
-leftIsGood: true
-accent: blue
----
-
-::left::
-
-**A web form first**, then the engine
-
-- Three pages in one go
-- Submit starts the process
-- The engine takes over from there
-
-::right::
-
-**On the engine:** three user tasks
-
-- Every form page is a user task
-- The same traveller does all three
-- Back to the task list after every page
-
-::legend::
-
-If there is nothing to coordinate, BPMN is **decoration**.
-
----
 id: s-6a31e610
 layout: bpmn
 title: The business trip, executable
@@ -346,11 +223,27 @@ height: 360px
 For the demo, approval and booking share one model, with **compensation** when no hotel is available.
 
 ---
-id: s-e459c1f8
-layout: content
-title: "Placeholder: when an engine paid off"
+id: s-6c578bc6
+layout: compare
+title: So, can't we just use AI for this?
 eyebrow: 04 · Process engine
 accent: blue
+leftTitle: What AI changes
+rightTitle: What stays
 ---
 
-<Card title="Project story" accent="blue" icon="i-lucide-pencil">To be filled in by Thomas: an anonymized project where a process engine paid off, or where something simpler was the better call.</Card>
+AI is more than a new tool. **Like any digital transformation, it changes how we work.**
+
+::left::
+
+- Who does what, human or agent
+- Receipts and emails become data
+- More steps can be automated
+- Some results become probabilistic
+
+::right::
+
+- A goal and an accountable owner
+- A process worth automating
+- Shared understanding of the work
+- Someone who checks the result
