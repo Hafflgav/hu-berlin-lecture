@@ -64,6 +64,6 @@ eyebrow: Thank you
 
 # Understand the process before you **automate** it.
 
-Questions later? Write to me: [thomas.heinrichs@miragon.io](mailto:thomas.heinrichs@miragon.io)
+[thomas.heinrichs@miragon.io](mailto:thomas.heinrichs@miragon.io)
 
 </SplitView>
