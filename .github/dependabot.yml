@@ -1,0 +1,45 @@
+# Weekly version updates for every ecosystem in this repository.
+# Minor and patch updates arrive as one pull request per ecosystem,
+# every major update as a pull request of its own.
+version: 2
+updates:
+  # The deck and the screenshot scripts of the workshop
+  - package-ecosystem: npm
+    directories:
+      - /
+      - /workshop/scripts/screenshots
+    schedule:
+      interval: weekly
+    groups:
+      npm-minor-patch:
+        patterns: ['*']
+        update-types: [minor, patch]
+
+  # The parent pom, which also covers trip-app and traffic-generator
+  - package-ecosystem: maven
+    directory: /workshop
+    schedule:
+      interval: weekly
+    groups:
+      maven-minor-patch:
+        patterns: ['*']
+        update-types: [minor, patch]
+
+  # docker-compose.yaml and docker-compose-optimize.yaml
+  - package-ecosystem: docker-compose
+    directory: /workshop/stack
+    schedule:
+      interval: weekly
+    groups:
+      docker-compose-minor-patch:
+        patterns: ['*']
+        update-types: [minor, patch]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      github-actions-minor-patch:
+        patterns: ['*']
+        update-types: [minor, patch]
