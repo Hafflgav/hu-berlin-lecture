@@ -280,7 +280,7 @@ accent: blue
 
 <SplitView ratio="1/1.15">
 <template #visual>
-<Figure src="/resources/04-process-engine/bpm-lifecycle.excalidraw.svg" alt="The BPM lifecycle as a circle of four phases: 1 Model, 2 Implement, 3 Execute, 4 Optimize, and back to Model"></Figure>
+<Figure src="/resources/04-process-engine/bpm-lifecycle.svg" max-height="318px" alt="The BPM lifecycle as a small solar system: the phases 1 Model, 2 Implement, 3 Execute and 4 Optimize circle around the process"></Figure>
 </template>
 <StepList>
 <Step label="Model">AI drafts a model from workshop notes, the experts correct it</Step>
