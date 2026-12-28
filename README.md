@@ -18,7 +18,7 @@ This is the **first draft** of the theory deck. Missing project stories and the 
 
 ## Run and present
 
-Needs Node 22.22+ (Node 24+ for `npm run dev`).
+Needs Node 26 or newer.
 
 ```bash
 npm install

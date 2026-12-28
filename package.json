@@ -3,7 +3,7 @@
   "type": "module",
   "private": true,
   "engines": {
-    "node": ">=22.22.0"
+    "node": ">=26"
   },
   "scripts": {
     "dev": "portless",
@@ -21,14 +21,14 @@
     "verify:source": "SLIDEV_PROFILE=none slidev-validator"
   },
   "dependencies": {
-    "@miragon/slidev-speaker-profiles": "0.3.7",
-    "@miragon/slidev-toolkit": "2.16.0",
+    "@miragon/slidev-speaker-profiles": "0.4.0",
+    "@miragon/slidev-toolkit": "3.0.2",
     "@slidev/cli": "53.5.2",
     "slidev-addon-diagram-js": "2.19.2",
     "vue": "3.5.48"
   },
   "devDependencies": {
-    "@miragon/slidev-validator": "0.11.2",
+    "@miragon/slidev-validator": "0.12.1",
     "portless": "0.19.0"
   },
   "overrides": {
