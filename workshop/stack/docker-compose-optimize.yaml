@@ -22,7 +22,7 @@ name: camunda-workshop
 services:
   # One-shot helper: makes the H2 data volume writable for the engine's user.
   camunda-data-init:
-    image: camunda/camunda:8.10.14
+    image: camunda/camunda:8.10.15
     user: "0:0"
     entrypoint: ["/bin/sh", "-c", "chown -R 1001:1001 /usr/local/camunda/camunda-data && chmod 775 /usr/local/camunda/camunda-data"]
     volumes:
@@ -31,7 +31,7 @@ services:
 
   # Zeebe + Operate + Tasklist + REST API, plus the exporter that feeds Optimize
   orchestration:
-    image: camunda/camunda:8.10.14
+    image: camunda/camunda:8.10.15
     ports:
       # on localhost only: the API needs no credentials, so nobody else on your network may reach it
       - "127.0.0.1:8080:8080"   # Operate, Tasklist, REST API (/v2)
@@ -57,7 +57,7 @@ services:
         condition: service_healthy
 
   elasticsearch:
-    image: docker.elastic.co/elasticsearch/elasticsearch:8.19.26
+    image: docker.elastic.co/elasticsearch/elasticsearch:8.19.27
     environment:
       - discovery.type=single-node
       - xpack.security.enabled=false
@@ -80,7 +80,7 @@ services:
       - elastic:/usr/share/elasticsearch/data
 
   optimize:
-    image: camunda/optimize:8.10.14
+    image: camunda/optimize:8.10.15
     ports:
       - "127.0.0.1:8083:8090"   # Optimize
     environment:
@@ -125,7 +125,7 @@ services:
         condition: service_healthy
 
   keycloak:
-    image: camunda/keycloak:quay-26.6.4
+    image: camunda/keycloak:quay-26.8.4
     command: [start]
     ports:
       # on all interfaces: Identity and Optimize reach Keycloak through host.docker.internal
