@@ -17,4 +17,4 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: Miragon/pin-npm-dependencies@94ec11e19732bacce84a7efc362daff96c8e43a8 # v1.2.4
+      - uses: Miragon/actions/pin-npm-dependencies@5a09154b8f3160116b1a0a3f7f6f65b0bcf1a3e1 # v2.1.1

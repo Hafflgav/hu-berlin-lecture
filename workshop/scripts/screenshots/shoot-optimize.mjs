@@ -1,7 +1,6 @@
-// Screenshots of Optimize for block 5 and of the batch retry (extra E3), against the stack with Optimize
-// after the traffic generator has run. Usage: node shoot-optimize.mjs <out dir>
-import { optimizeSession, c8Session, shooter, OPTIMIZE } from './lib/browser.mjs';
-import { BASE } from './lib/c8.mjs';
+// Screenshots of Optimize for block 5, against the stack with Optimize after the traffic generator has run.
+// Usage: node shoot-optimize.mjs <out dir>
+import { optimizeSession, shooter, OPTIMIZE } from './lib/browser.mjs';
 
 const [outDir] = process.argv.slice(2);
 const PROCESS = 'Business trip (simulated)';
@@ -100,23 +99,6 @@ async function pickProcess(page) {
     await page.getByRole('button', { name: 'Run', exact: true }).click();
     await page.getByText(/Displaying data from \d+ of \d+ instances/).first().waitFor();
     await shot('5-optimize-report', { settle: 3000 });
-  } finally {
-    await browser.close();
-  }
-}
-
-{
-  const { browser, page } = await c8Session();
-  const shot = shooter(page, outDir);
-  try {
-    await page.goto(`${BASE}/operate/processes?process=business-trip-sim&version=1&incidents=true`);
-    await page.waitForLoadState('networkidle');
-    await page.waitForTimeout(2000);
-    await page.locator('thead input[type=checkbox]').first().check({ force: true });
-    await shot('e3-operate-batch-retry');
-    await page.getByRole('button', { name: 'Retry', exact: true }).click();
-    await page.getByRole('dialog').getByRole('button', { name: 'Apply' }).click();
-    await page.waitForTimeout(3000);
   } finally {
     await browser.close();
   }

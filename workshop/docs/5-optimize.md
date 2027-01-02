@@ -136,5 +136,4 @@ There is nothing to catch up: this block changes no code and no model. If Optimi
 
 ## Next
 
-- [Extras](extras.md), if you want more.
-- After the debrief: [what the generator builds in](../traffic-generator/PATTERNS.md).
+After the debrief: [what the generator builds in](../traffic-generator/PATTERNS.md).

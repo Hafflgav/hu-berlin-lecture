@@ -115,7 +115,6 @@ if from 5; then
   until grep -q 'All 300 trips are started' "$work/generator.log"; do sleep 5; done
   sleep 90 # Optimize imports in the background: give the last trips time to arrive
   node "$here/shoot-optimize.mjs" "$out"
-  sleep 10 # lets the retried airline bookings finish
   pkill -f "$copy/traffic-generator/target/classes" || true
   wait "$generator_pid" 2>/dev/null || true
 fi
