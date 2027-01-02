@@ -131,23 +131,6 @@ try {
     console.log('  path:', elements.map(e => `${e.elementId}:${e.state}`).join(', '));
     await openInstance(state.paris2);
     await shot('4-operate-compensated');
-
-    // extra E1: a destination the airline does not know, fixed in Operate
-    state.atlantis = await startTrip(trip('Atlantis', { employee: 'Alex Example', department: 'Finance' }));
-    await approveTrip(state.atlantis);
-    await incidentOf(state.atlantis);
-    await openInstance(state.atlantis);
-    await showVariables();
-    await page.locator('button[aria-label="Edit variable destination"]').click();
-    await page.getByRole('row', { name: /destination/ }).first().locator('[contenteditable=true]').first().click();
-    await page.keyboard.press('ControlOrMeta+A');
-    await page.keyboard.type('"Lisbon"');
-    await shot('e1-operate-edit-variable');
-    await page.locator('button[aria-label="Save variable"]').click();
-    await waitFor('the new destination', async () =>
-      (await search('variables', { processInstanceKey: state.atlantis, name: 'destination' }))[0]?.value === '"Lisbon"');
-    await page.locator(`button[aria-label="Retry Instance ${state.atlantis}"]`).click();
-    await waitUntilCompleted(state.atlantis);
     save();
   }
 } finally {

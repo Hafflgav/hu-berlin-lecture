@@ -55,6 +55,5 @@ Open your cluster in Camunda Hub: the links to Operate and Tasklist are there. Y
   ```
   In Optimize the variables then appear as `business_destination`, `business_airline` and so on. Optimize in SaaS can take a few minutes until the first trips show up.
 - **Catch-up:** works the same; afterwards restart the app with the profile `saas`, which also deploys.
-- **Extras:** skip E1 and E2, which start a trip from the Modeler's Deploy view and would need a deployment target for your cluster, and E5, which needs Docker.
 
 Something does not work? Ask in the chat, and follow the blocks on your partner's screen in the meantime. One working setup per pair is enough.

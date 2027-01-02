@@ -63,7 +63,6 @@ Something fails? [Troubleshooting](docs/troubleshooting.md) covers the usual sus
 | [3 Book the hotel](docs/3-book-the-hotel.md) | Write the hotel booking worker, retry the failed trip | IDE, Modeler, Tasklist, Operate | about 10 lines of Java |
 | [4 No hotel](docs/4-no-hotel.md) | Model what happens when no room is free: the flight gets cancelled | Modeler, Tasklist, Operate | none |
 | [5 A month of trips](docs/5-optimize.md) | Find the problem in 300 simulated trips | Optimize | none |
-| [Extras](docs/extras.md) | For pairs who finish early | | |
 
 Each block replays one of the four places from the lecture:
 
@@ -88,7 +87,7 @@ Each block replays one of the four places from the lecture:
 
 | Path | What it is |
 |---|---|
-| `.camunda/` | Settings the Modeler reads: the deployment target `local`, the lint rules, and a trip to start in the extras |
+| `.camunda/` | Settings the Modeler reads: the deployment target `local` and the lint rules |
 | `stack/` | The local Camunda 8.10 engine: `docker-compose.yaml` (light, the default) and `docker-compose-optimize.yaml` (with Optimize) |
 | `trip-app/` | The Spring Boot app with the job workers and the process. **The only folder you change** |
 | `trip-app/src/main/resources/process/` | The process and its two forms. Open `business-trip.bpmn` from here in the Modeler |
